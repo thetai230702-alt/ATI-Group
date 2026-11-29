@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import "./Flashcards.css";
 import { recordLearningActivity } from "../services/learningActivity";
+import { createSpeechUtterance, resetSpeechEngine } from "../services/speech";
 
 interface Flashcard {
   id: string;
@@ -66,28 +67,9 @@ function speakWord(
     return;
   }
 
-  window.speechSynthesis.cancel();
-
-  const utterance = new SpeechSynthesisUtterance(text);
-  const voices = window.speechSynthesis.getVoices();
-
-  const preferredVoice = voices.find((voice) => {
-    const lang = voice.lang.toLowerCase();
-
-    if (voiceType === "uk") {
-      return lang === "en-gb";
-    }
-
-    return lang === "en-us";
-  });
-
-  if (preferredVoice) {
-    utterance.voice = preferredVoice;
-  }
-
-  utterance.lang = voiceType === "uk" ? "en-GB" : "en-US";
-  utterance.rate = speed;
-
+  resetSpeechEngine();
+  const locale = voiceType === "uk" ? "en-GB" : "en-US";
+  const utterance = createSpeechUtterance(text, { lang: locale, rate: speed });
   window.speechSynthesis.speak(utterance);
 }
 

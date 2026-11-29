@@ -8,6 +8,7 @@ import { auth, db } from "../firebase";
 import { addDoc, collection, getDocs, serverTimestamp } from "firebase/firestore";
 import { recordCheckedSentence as recordStudyAttempt } from "../services/studyGoals";
 import "./UnitPractice.css";
+import { createSpeechUtterance, isIOSWebKit, refreshSpeechVoices, resetSpeechEngine } from "../services/speech";
 
 interface UnitPracticeProps {
   unit: Unit;
@@ -127,7 +128,7 @@ function UnitPractice({ unit, onBack }: UnitPracticeProps) {
 
   useEffect(() => {
     if (!("speechSynthesis" in window)) return;
-    const loadVoices = () => { voicesRef.current = window.speechSynthesis.getVoices(); };
+    const loadVoices = () => { voicesRef.current = refreshSpeechVoices(); };
     loadVoices();
     window.speechSynthesis.addEventListener?.("voiceschanged", loadVoices);
     return () => {
@@ -179,28 +180,22 @@ function UnitPractice({ unit, onBack }: UnitPracticeProps) {
     runIdRef.current += 1;
     const runId = runIdRef.current;
     clearDelay();
-    window.speechSynthesis.cancel();
+    resetSpeechEngine();
     setPlaying(false);
     setPaused(false);
     setAudioMessage("Đang chuẩn bị phát...");
 
-    delayTimerRef.current = window.setTimeout(() => {
+    const beginSpeaking = () => {
       delayTimerRef.current = null;
       if (runId !== runIdRef.current) return;
       const spokenText = `Number ${currentIndex + 1}. ${sentence.english.trim()}`;
-      const utterance = new SpeechSynthesisUtterance(spokenText);
       const language = voiceType === "US" ? "en-US" : "en-GB";
-      const exactVoice = voicesRef.current.find(
-        voice => voice.lang.toLowerCase() === language.toLowerCase()
-      );
-      const regionalVoice = voicesRef.current.find(
-        voice => voice.lang.toLowerCase().startsWith(language.slice(0, 2))
-      );
-      utterance.voice = exactVoice || regionalVoice || null;
-      utterance.lang = language;
-      utterance.rate = speed;
-      utterance.pitch = 1;
-      utterance.volume = 1;
+      const utterance = createSpeechUtterance(spokenText, {
+        lang: language,
+        rate: speed,
+        pitch: 1,
+        volume: 1,
+      });
       utterance.onstart = () => {
         if (runId !== runIdRef.current) return;
         setPlaying(true);
@@ -221,7 +216,11 @@ function UnitPractice({ unit, onBack }: UnitPracticeProps) {
         setAudioMessage("Không thể phát âm thanh. Bạn hãy thử lại.");
       };
       window.speechSynthesis.speak(utterance);
-    }, START_DELAY);
+    };
+
+    // Preserve iOS Safari's user activation by speaking directly from the tap.
+    if (isIOSWebKit()) beginSpeaking();
+    else delayTimerRef.current = window.setTimeout(beginSpeaking, START_DELAY);
   }
 
   function pauseAudio() {

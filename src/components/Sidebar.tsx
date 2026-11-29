@@ -4,6 +4,7 @@ import {
   BookPlus,
   BookMarked,
   ClipboardCheck,
+  Sparkles,
   ChevronDown,
   ChartNoAxesCombined,
   GraduationCap,
@@ -19,6 +20,7 @@ import "./Sidebar.css";
 export type TabType =
   | "dashboard"
   | "learning-dashboard"
+  | "learning-1000"
   | "checklist"
   | "statistics"
   | "units"
@@ -49,7 +51,7 @@ type LearningItem = {
 };
 
 type LearningGroup = {
-  id: "intro" | "theory" | "sentences";
+  id: "intro" | "theory" | "sentences" | "vocabulary1000";
   label: string;
   items: LearningItem[];
 };
@@ -74,6 +76,13 @@ const learningGroups: LearningGroup[] = [
     ],
   },
   {
+    id: "vocabulary1000",
+    label: "HỌC 1.000 TỪ · 50 NGÀY",
+    items: [
+      { id: "learning-1000", label: "Học 1.000 từ", description: "Lộ trình nghe hiểu 50 ngày", icon: Sparkles },
+    ],
+  },
+  {
     id: "sentences",
     label: "1500 CÂU PHẢN XẠ TIẾNG ANH",
     items: [
@@ -93,6 +102,7 @@ function Sidebar({ activeTab, onTabChange, collapsed, onToggle, language = "vi" 
     intro: true,
     theory: true,
     sentences: true,
+    vocabulary1000: true,
   });
 
   const activeGroup = learningGroups.find((group) =>
@@ -125,6 +135,7 @@ function Sidebar({ activeTab, onTabChange, collapsed, onToggle, language = "vi" 
       "my-vocabulary": "Từ vựng của tôi",
       information: "Giới thiệu ATI Group",
       "ati-introduction": "Giới thiệu ATI Learn English",
+      "learning-1000": "Học 1.000 từ",
     };
     const label = isEnglish ? item.label : (vietnameseLabels[item.id] ?? item.label);
     return (
@@ -224,7 +235,7 @@ function Sidebar({ activeTab, onTabChange, collapsed, onToggle, language = "vi" 
                       aria-expanded={groupIsOpen}
                       aria-controls={`learning-group-${group.id}`}
                     >
-                      <span>{isEnglish ? ({ intro: "INTRODUCTION", theory: "THEORY", sentences: "1,500 ENGLISH RESPONSE SENTENCES" } as const)[group.id] : group.label}</span>
+                      <span>{isEnglish ? ({ intro: "INTRODUCTION", theory: "THEORY", vocabulary1000: "1,000 WORDS · 50 DAYS", sentences: "1,500 ENGLISH RESPONSE SENTENCES" } as const)[group.id] : group.label}</span>
                       <ChevronDown size={13} className={groupIsOpen ? "group-chevron open" : "group-chevron"} />
                     </button>
                   )}

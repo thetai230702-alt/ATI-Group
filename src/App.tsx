@@ -24,6 +24,7 @@ import LearningDashboard from "./components/LearningDashboard";
 import Statistics from "./components/Statistics";
 import Tenses from "./components/Tenses";
 import IrregularVerbs from "./components/IrregularVerbs";
+import Learning1000 from "./components/Learning1000";
 import { useLearningProgressSync } from "./services/learningProgressSync";
 import { flushPendingLearningActivities } from "./services/learningActivity";
 
@@ -39,6 +40,7 @@ import "./ATIUnifiedSystem.css";
 const VALID_TABS: TabType[] = [
   "dashboard",
   "learning-dashboard",
+  "learning-1000",
   "checklist",
   "statistics",
   "units",
@@ -57,6 +59,7 @@ const VALID_TABS: TabType[] = [
 const TAB_ROUTES: Record<TabType, string> = {
   dashboard: "/dashboard",
   "learning-dashboard": "/hoc-tieng-anh",
+  "learning-1000": "/hoc-tieng-anh/hoc-1000-tu-50-ngay",
   checklist: "/hoc-tieng-anh/tong-quan",
   statistics: "/hoc-tieng-anh/thong-ke",
   units: "/hoc-tieng-anh/luyen-tap-1500-cau",
@@ -357,6 +360,7 @@ function App() {
     flashcards: "Flashcard từ vựng",
     cefr: "Flashcard CEFR",
     "my-vocabulary": "Từ vựng của tôi",
+    "learning-1000": "Học 1.000 từ trong 50 ngày",
     information: "Giới thiệu",
     "ati-introduction": "Giới thiệu ATI Learn English",
     profile: "Hồ sơ tài khoản",
@@ -675,6 +679,7 @@ function App() {
           {activeTab === "learning-dashboard" && (
             <LearningDashboard displayName={user.displayName || "bạn"} userId={user.uid} onNavigate={setActiveTab} language={language} />
           )}
+          {activeTab === "learning-1000" && <Learning1000 />}
           {activeTab === "checklist" && <Checklist onNavigate={setActiveTab} language={language} />}
           {activeTab === "statistics" && <Statistics language={language} />}
           {activeTab === "units" && <Units language={language} />}

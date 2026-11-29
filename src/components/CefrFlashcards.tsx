@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import "./CefrFlashcards.css";
 import { recordLearningActivity } from "../services/learningActivity";
+import { createSpeechUtterance, resetSpeechEngine } from "../services/speech";
 
 type LevelName = "A1" | "A2" | "B1";
 
@@ -240,12 +241,8 @@ function CefrFlashcards({ language = "vi" }: { language?: "vi" | "en" }) {
       return;
     }
 
-    window.speechSynthesis.cancel();
-
-    const utterance = new SpeechSynthesisUtterance(currentCard.word);
-    utterance.lang = "en-US";
-    utterance.rate = 0.85;
-
+    resetSpeechEngine();
+    const utterance = createSpeechUtterance(currentCard.word, { lang: "en-US", rate: 0.85 });
     window.speechSynthesis.speak(utterance);
   }
 
