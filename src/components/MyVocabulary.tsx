@@ -39,7 +39,6 @@ import {
 
 import { auth, db } from "../firebase";
 import { recordLearningActivity } from "../services/learningActivity";
-import { createSpeechUtterance, isIOSWebKit, resetSpeechEngine, refreshSpeechVoices } from "../services/speech";
 
 type StudyMode = "flashcard" | "typing" | "quiz";
 
@@ -513,11 +512,19 @@ function MyVocabulary({ language = "vi" }: { language?: "vi" | "en" }) {
       return;
     }
 
-    resetSpeechEngine();
-    const utterance = createSpeechUtterance(text, {
-      lang: voiceType === "UK" ? "en-GB" : "en-US",
-      rate: speechSpeed,
-    });
+    window.speechSynthesis.cancel();
+
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = voiceType === "UK" ? "en-GB" : "en-US";
+    utterance.rate = speechSpeed;
+
+    const voices = window.speechSynthesis.getVoices();
+    const preferredVoice = voices.find((voice) =>
+      voice.lang.toLowerCase() === (voiceType === "UK" ? "en-gb" : "en-us")
+    );
+
+    if (preferredVoice) utterance.voice = preferredVoice;
+
     window.speechSynthesis.speak(utterance);
   }, [voiceType, speechSpeed]);
 
@@ -557,16 +564,15 @@ function MyVocabulary({ language = "vi" }: { language?: "vi" | "en" }) {
     let gapTimer: ReturnType<typeof setTimeout> | undefined;
     setListeningNotice("");
     synth.cancel();
-    synth.resume();
 
-    const voices = refreshSpeechVoices();
+    const voices = synth.getVoices();
     const englishLocale = listeningVoiceType === "UK" ? "en-GB" : "en-US";
     const englishVoices = voices.filter(v => v.lang.toLowerCase() === englishLocale.toLowerCase());
     const englishVoice = englishVoices.find(v => /female|aria|jenny|ava|sara|zira|samantha/i.test(v.name)) || englishVoices[0];
     const vietnameseVoices = voices.filter(v => v.lang.toLowerCase().startsWith("vi"));
     const vietnameseVoice = vietnameseVoices.find(v => /female|hoai.?my|an|linh|google.*vi/i.test(v.name)) || vietnameseVoices[0];
 
-    if (listeningContent === "both" && !vietnameseVoice && !isIOSWebKit()) {
+    if (listeningContent === "both" && !vietnameseVoice) {
       setListeningNotice("Thiết bị chưa có giọng tiếng Việt (vi-VN). Hãy cài giọng Vietnamese trên hệ điều hành hoặc dùng trình duyệt có hỗ trợ giọng Việt.");
     }
 
@@ -604,11 +610,11 @@ function MyVocabulary({ language = "vi" }: { language?: "vi" | "en" }) {
 
     const speakMeaning = () => {
       if (cancelled || listeningContent !== "both") { finishCurrentWord(); return; }
-      const meaningUtterance = createSpeechUtterance(listeningWord.meaning, {
-        lang: "vi-VN",
-        rate: Math.min(1, Math.max(0.82, listeningSpeed)),
-      });
-      if (vietnameseVoice && !isIOSWebKit()) meaningUtterance.voice = vietnameseVoice;
+      const meaningUtterance = new SpeechSynthesisUtterance(listeningWord.meaning);
+      meaningUtterance.lang = "vi-VN";
+      meaningUtterance.rate = Math.min(1, Math.max(0.82, listeningSpeed));
+      meaningUtterance.pitch = 1;
+      if (vietnameseVoice) meaningUtterance.voice = vietnameseVoice;
       meaningUtterance.onend = finishCurrentWord;
       meaningUtterance.onerror = () => {
         if (!cancelled) {
@@ -621,11 +627,11 @@ function MyVocabulary({ language = "vi" }: { language?: "vi" | "en" }) {
 
     const runCycle = () => {
       if (cancelled || cycle >= listeningRepeat) return;
-      const englishUtterance = createSpeechUtterance(listeningWord.english, {
-        lang: englishLocale,
-        rate: listeningSpeed,
-      });
-      if (englishVoice && !isIOSWebKit()) englishUtterance.voice = englishVoice;
+      const englishUtterance = new SpeechSynthesisUtterance(listeningWord.english);
+      englishUtterance.lang = englishLocale;
+      englishUtterance.rate = listeningSpeed;
+      englishUtterance.pitch = 1;
+      if (englishVoice) englishUtterance.voice = englishVoice;
       englishUtterance.onend = () => schedule(speakMeaning, 500);
       englishUtterance.onerror = () => {
         if (!cancelled) {

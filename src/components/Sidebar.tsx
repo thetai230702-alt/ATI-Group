@@ -28,6 +28,7 @@ export type TabType =
   | "flashcards"
   | "cefr"
   | "tenses"
+  | "passive-voice"
   | "irregular-verbs"
   | "my-vocabulary"
   | "information"
@@ -71,6 +72,7 @@ const learningGroups: LearningGroup[] = [
     label: "LÝ THUYẾT",
     items: [
       { id: "tenses", label: "12 thì tiếng Anh", description: "Ngữ pháp và ví dụ", icon: BookMarked },
+      { id: "passive-voice", label: "Câu bị động", description: "Công thức, cách dùng và bài tập", icon: BookOpen },
       { id: "cefr", label: "Từ vựng CEFR", description: "Từ vựng theo cấp độ A1–C2", icon: Award },
       { id: "irregular-verbs", label: "Động từ bất quy tắc", description: "Học V1, V2 và V3", icon: BookOpen },
     ],
@@ -129,6 +131,7 @@ function Sidebar({ activeTab, onTabChange, collapsed, onToggle, language = "vi" 
       units: "Luyện tập 1.500 câu",
       listening: "Luyện nghe",
       tenses: "12 thì tiếng Anh",
+      "passive-voice": "Câu bị động",
       "irregular-verbs": "Động từ bất quy tắc",
       flashcards: "Từ vựng",
       cefr: "Từ vựng CEFR",

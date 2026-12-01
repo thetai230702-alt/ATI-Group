@@ -22,7 +22,6 @@ import { getUnits } from "../services/unitService";
 import type { Unit } from "../types/unit";
 import "./Listening.css";
 import { recordLearningActivity } from "../services/learningActivity";
-import { createSpeechUtterance, findSpeechVoice, isIOSWebKit, refreshSpeechVoices, resetSpeechEngine } from "../services/speech";
 
 type RepeatMode = "1" | "2" | "3" | "infinite";
 type VoiceType = "US" | "UK";
@@ -206,11 +205,11 @@ function Listening({ language = "vi" }: { language?: "vi" | "en" }) {
       .finally(() => setLoading(false));
 
     const loadVoices = () => {
-      voicesRef.current = refreshSpeechVoices();
+      voicesRef.current = window.speechSynthesis.getVoices();
     };
 
     loadVoices();
-    window.speechSynthesis.addEventListener?.("voiceschanged", loadVoices);
+    window.speechSynthesis.onvoiceschanged = loadVoices;
 
     return () => {
       runIdRef.current += 1;
@@ -218,7 +217,7 @@ function Listening({ language = "vi" }: { language?: "vi" | "en" }) {
       playingRef.current = false;
       window.speechSynthesis.cancel();
       void releaseScreenWakeLock();
-      window.speechSynthesis.removeEventListener?.("voiceschanged", loadVoices);
+      window.speechSynthesis.onvoiceschanged = null;
     };
   }, []);
 
@@ -269,7 +268,16 @@ function Listening({ language = "vi" }: { language?: "vi" | "en" }) {
     const language =
       voiceTypeRef.current === "UK" ? "en-GB" : "en-US";
 
-    return findSpeechVoice(voicesRef.current, language as "en-US" | "en-GB");
+    return (
+      voicesRef.current.find(
+        (voice) =>
+          voice.lang.toLowerCase() === language.toLowerCase()
+      ) ||
+      voicesRef.current.find((voice) =>
+        voice.lang.toLowerCase().startsWith(language.slice(0, 2))
+      ) ||
+      null
+    );
   };
 
   const stopAudio = () => {
@@ -355,16 +363,21 @@ function Listening({ language = "vi" }: { language?: "vi" | "en" }) {
     setCurrentIndex(index);
     setActiveWordIndex(-1);
 
-    const locale = voiceTypeRef.current === "UK" ? "en-GB" : "en-US";
-    const utterance = createSpeechUtterance(sentence.english.trim(), {
-      lang: locale,
-      rate: speedRef.current,
-      pitch: 1,
-      volume: 1,
-    });
+    const utterance = new SpeechSynthesisUtterance(
+    `${sentence.english.trim()}`
+    );
+
+    utterance.lang =
+      voiceTypeRef.current === "UK" ? "en-GB" : "en-US";
+    utterance.rate = speedRef.current;
+    utterance.pitch = 1;
+    utterance.volume = 1;
 
     const voice = getSelectedVoice();
-    if (voice && !isIOSWebKit()) utterance.voice = voice;
+
+    if (voice) {
+      utterance.voice = voice;
+    }
 
     utterance.onend = () => {
       if (runId !== runIdRef.current || !playingRef.current) {
@@ -393,9 +406,7 @@ function Listening({ language = "vi" }: { language?: "vi" | "en" }) {
       }
 
       setError(
-        isIOSWebKit()
-          ? "Safari trên iPhone không khởi tạo được giọng đọc. Hãy thử đổi đầu ra âm thanh về iPhone trong Trung tâm điều khiển, sau đó nhấn Nghe lại."
-          : "Không thể phát câu này. Bạn hãy thử nhấn Nghe lại."
+        "Không thể phát câu này. Bạn hãy thử nhấn Nghe lại."
       );
       playingRef.current = false;
       setPlaying(false);
@@ -429,7 +440,8 @@ function Listening({ language = "vi" }: { language?: "vi" | "en" }) {
     playingRef.current = false;
 
     // Hủy hàng đợi cũ và yêu cầu Chrome tiếp tục trạng thái đọc bình thường.
-    resetSpeechEngine();
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.resume();
 
     if (resetRounds) {
       completedRoundsRef.current = 0;
@@ -442,14 +454,8 @@ function Listening({ language = "vi" }: { language?: "vi" | "en" }) {
     void requestScreenWakeLock();
     setError("");
 
-    // iOS Safari is more reliable when the first utterance is started in the
-    // original tap/click handler (a timer can lose the user-activation window).
-    if (isIOSWebKit()) {
-      speakSentence(fromIndex, runId);
-    } else {
-      // Chờ Chrome giải phóng hoàn toàn bộ đọc.
-      scheduleSentence(fromIndex, runId, START_DELAY);
-    }
+    // Chờ Chrome giải phóng hoàn toàn bộ đọc.
+    scheduleSentence(fromIndex, runId, START_DELAY);
   };
 
   const handlePlayPause = () => {

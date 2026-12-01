@@ -23,6 +23,7 @@ import Dashboard from "./components/Dashboard";
 import LearningDashboard from "./components/LearningDashboard";
 import Statistics from "./components/Statistics";
 import Tenses from "./components/Tenses";
+import PassiveVoice from "./components/PassiveVoice";
 import IrregularVerbs from "./components/IrregularVerbs";
 import Learning1000 from "./components/Learning1000";
 import { useLearningProgressSync } from "./services/learningProgressSync";
@@ -46,6 +47,7 @@ const VALID_TABS: TabType[] = [
   "units",
   "listening",
   "tenses",
+  "passive-voice",
   "irregular-verbs",
   "flashcards",
   "cefr",
@@ -65,6 +67,7 @@ const TAB_ROUTES: Record<TabType, string> = {
   units: "/hoc-tieng-anh/luyen-tap-1500-cau",
   listening: "/hoc-tieng-anh/luyen-nghe",
   tenses: "/hoc-tieng-anh/12-thi-tieng-anh",
+  "passive-voice": "/hoc-tieng-anh/cau-bi-dong",
   "irregular-verbs": "/hoc-tieng-anh/dong-tu-bat-quy-tac",
   flashcards: "/hoc-tieng-anh/flashcard-tu-vung",
   cefr: "/hoc-tieng-anh/tu-vung-cefr",
@@ -351,16 +354,17 @@ function App() {
   const pageTitles: Record<TabType, string> = {
     dashboard: "Tổng quan ATI Group",
     "learning-dashboard": "Tổng quan Học tiếng Anh",
+    "learning-1000": "Học 1.000 từ · 50 ngày",
     checklist: "Tổng quan học tập",
     statistics: "Thống kê 1.500 câu",
     units: "Luyện tập 1.500 câu",
     listening: "Luyện nghe",
     tenses: "12 English Tenses",
+    "passive-voice": "Câu bị động (Passive Voice)",
     "irregular-verbs": "Động từ bất quy tắc",
     flashcards: "Flashcard từ vựng",
     cefr: "Flashcard CEFR",
     "my-vocabulary": "Từ vựng của tôi",
-    "learning-1000": "Học 1.000 từ trong 50 ngày",
     information: "Giới thiệu",
     "ati-introduction": "Giới thiệu ATI Learn English",
     profile: "Hồ sơ tài khoản",
@@ -685,6 +689,7 @@ function App() {
           {activeTab === "units" && <Units language={language} />}
           {activeTab === "listening" && <Listening language={language} />}
           {activeTab === "tenses" && <Tenses />}
+          {activeTab === "passive-voice" && <PassiveVoice />}
           {activeTab === "irregular-verbs" && <IrregularVerbs language={language} />}
           {activeTab === "flashcards" && <Flashcards language={language} />}
           {activeTab === "cefr" && <CefrFlashcards language={language} />}
