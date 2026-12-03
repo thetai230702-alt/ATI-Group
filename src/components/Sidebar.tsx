@@ -28,7 +28,13 @@ export type TabType =
   | "flashcards"
   | "cefr"
   | "tenses"
-  | "passive-voice"
+  | "grammar-library"
+  | "grammar-tenses"
+  | "grammar-clauses"
+  | "grammar-comparison"
+  | "grammar-word-types"
+  | "grammar-agreement"
+  | "grammar-structures"
   | "irregular-verbs"
   | "my-vocabulary"
   | "information"
@@ -71,8 +77,13 @@ const learningGroups: LearningGroup[] = [
     id: "theory",
     label: "LÝ THUYẾT",
     items: [
-      { id: "tenses", label: "12 thì tiếng Anh", description: "Ngữ pháp và ví dụ", icon: BookMarked },
-      { id: "passive-voice", label: "Câu bị động", description: "Công thức, cách dùng và bài tập", icon: BookOpen },
+      { id: "grammar-tenses", label: "12 thì tiếng Anh", description: "14 chủ điểm ngữ pháp", icon: BookMarked },
+      { id: "grammar-clauses", label: "Câu & mệnh đề", description: "14 chủ điểm ngữ pháp", icon: BookOpen },
+      { id: "grammar-comparison", label: "So sánh", description: "3 chủ điểm ngữ pháp", icon: GraduationCap },
+      { id: "grammar-word-types", label: "Từ loại khó nhằn", description: "25 chủ điểm ngữ pháp", icon: BookPlus },
+      { id: "grammar-agreement", label: "Hoà hợp & trật tự", description: "3 chủ điểm ngữ pháp", icon: ClipboardCheck },
+      { id: "grammar-structures", label: "Cấu trúc thông dụng", description: "19 chủ điểm ngữ pháp", icon: Sparkles },
+      { id: "tenses", label: "12 thì tiếng Anh (bảng tra)", description: "Bảng tổng hợp 12 thì", icon: BookMarked },
       { id: "cefr", label: "Từ vựng CEFR", description: "Từ vựng theo cấp độ A1–C2", icon: Award },
       { id: "irregular-verbs", label: "Động từ bất quy tắc", description: "Học V1, V2 và V3", icon: BookOpen },
     ],
@@ -130,8 +141,14 @@ function Sidebar({ activeTab, onTabChange, collapsed, onToggle, language = "vi" 
       statistics: "Thống kê học tập",
       units: "Luyện tập 1.500 câu",
       listening: "Luyện nghe",
-      tenses: "12 thì tiếng Anh",
-      "passive-voice": "Câu bị động",
+      tenses: "12 thì tiếng Anh (bảng tra)",
+      "grammar-library": "Thư viện ngữ pháp",
+      "grammar-tenses": "12 thì tiếng Anh",
+      "grammar-clauses": "Câu & mệnh đề",
+      "grammar-comparison": "So sánh",
+      "grammar-word-types": "Từ loại khó nhằn",
+      "grammar-agreement": "Hoà hợp & trật tự",
+      "grammar-structures": "Cấu trúc thông dụng",
       "irregular-verbs": "Động từ bất quy tắc",
       flashcards: "Từ vựng",
       cefr: "Từ vựng CEFR",

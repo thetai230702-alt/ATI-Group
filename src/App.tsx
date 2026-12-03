@@ -23,7 +23,7 @@ import Dashboard from "./components/Dashboard";
 import LearningDashboard from "./components/LearningDashboard";
 import Statistics from "./components/Statistics";
 import Tenses from "./components/Tenses";
-import PassiveVoice from "./components/PassiveVoice";
+import GrammarLibrary from "./components/GrammarLibrary";
 import IrregularVerbs from "./components/IrregularVerbs";
 import Learning1000 from "./components/Learning1000";
 import { useLearningProgressSync } from "./services/learningProgressSync";
@@ -47,7 +47,13 @@ const VALID_TABS: TabType[] = [
   "units",
   "listening",
   "tenses",
-  "passive-voice",
+  "grammar-library",
+  "grammar-tenses",
+  "grammar-clauses",
+  "grammar-comparison",
+  "grammar-word-types",
+  "grammar-agreement",
+  "grammar-structures",
   "irregular-verbs",
   "flashcards",
   "cefr",
@@ -67,7 +73,13 @@ const TAB_ROUTES: Record<TabType, string> = {
   units: "/hoc-tieng-anh/luyen-tap-1500-cau",
   listening: "/hoc-tieng-anh/luyen-nghe",
   tenses: "/hoc-tieng-anh/12-thi-tieng-anh",
-  "passive-voice": "/hoc-tieng-anh/cau-bi-dong",
+  "grammar-library": "/hoc-tieng-anh/ly-thuyet-ngu-phap",
+  "grammar-tenses": "/hoc-tieng-anh/ly-thuyet/12-thi-tieng-anh",
+  "grammar-clauses": "/hoc-tieng-anh/ly-thuyet/cau-va-menh-de",
+  "grammar-comparison": "/hoc-tieng-anh/ly-thuyet/so-sanh",
+  "grammar-word-types": "/hoc-tieng-anh/ly-thuyet/tu-loai-kho-nhan",
+  "grammar-agreement": "/hoc-tieng-anh/ly-thuyet/hoa-hop-va-trat-tu",
+  "grammar-structures": "/hoc-tieng-anh/ly-thuyet/cau-truc-thong-dung",
   "irregular-verbs": "/hoc-tieng-anh/dong-tu-bat-quy-tac",
   flashcards: "/hoc-tieng-anh/flashcard-tu-vung",
   cefr: "/hoc-tieng-anh/tu-vung-cefr",
@@ -354,13 +366,19 @@ function App() {
   const pageTitles: Record<TabType, string> = {
     dashboard: "Tổng quan ATI Group",
     "learning-dashboard": "Tổng quan Học tiếng Anh",
-    "learning-1000": "Học 1.000 từ · 50 ngày",
+    "learning-1000": "Học 1.000 từ",
     checklist: "Tổng quan học tập",
     statistics: "Thống kê 1.500 câu",
     units: "Luyện tập 1.500 câu",
     listening: "Luyện nghe",
     tenses: "12 English Tenses",
-    "passive-voice": "Câu bị động (Passive Voice)",
+    "grammar-library": "Thư viện ngữ pháp tiếng Anh",
+    "grammar-tenses": "12 thì tiếng Anh",
+    "grammar-clauses": "Câu & mệnh đề",
+    "grammar-comparison": "So sánh",
+    "grammar-word-types": "Từ loại khó nhằn",
+    "grammar-agreement": "Hoà hợp & trật tự",
+    "grammar-structures": "Cấu trúc thông dụng",
     "irregular-verbs": "Động từ bất quy tắc",
     flashcards: "Flashcard từ vựng",
     cefr: "Flashcard CEFR",
@@ -689,7 +707,13 @@ function App() {
           {activeTab === "units" && <Units language={language} />}
           {activeTab === "listening" && <Listening language={language} />}
           {activeTab === "tenses" && <Tenses />}
-          {activeTab === "passive-voice" && <PassiveVoice />}
+          {activeTab === "grammar-library" && <GrammarLibrary />}
+          {activeTab === "grammar-tenses" && <GrammarLibrary initialGroup="tenses" />}
+          {activeTab === "grammar-clauses" && <GrammarLibrary initialGroup="clauses" />}
+          {activeTab === "grammar-comparison" && <GrammarLibrary initialGroup="comparison" />}
+          {activeTab === "grammar-word-types" && <GrammarLibrary initialGroup="word-types" />}
+          {activeTab === "grammar-agreement" && <GrammarLibrary initialGroup="agreement" />}
+          {activeTab === "grammar-structures" && <GrammarLibrary initialGroup="structures" />}
           {activeTab === "irregular-verbs" && <IrregularVerbs language={language} />}
           {activeTab === "flashcards" && <Flashcards language={language} />}
           {activeTab === "cefr" && <CefrFlashcards language={language} />}
