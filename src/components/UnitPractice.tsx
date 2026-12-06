@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import {
-  ArrowLeft, ArrowRight, Volume2, Pause, Play, Eye, EyeOff,
-  CheckCircle2, XCircle, RotateCcw, SkipForward, BookmarkPlus, X,
+  ArrowLeft, ArrowRight, Volume2, Pause, Eye, EyeOff,
+  CheckCircle2, RotateCcw, BookmarkPlus, X, List,
+  Settings2, Maximize, Minimize,
 } from "lucide-react";
 import type { Unit } from "../types/unit";
 import { auth, db } from "../firebase";
@@ -22,7 +23,6 @@ function normalizeText(value: string) {
 }
 
 const START_DELAY = 180;
-const SPEEDS = [0.5, 0.8, 1, 1.25, 1.5, 2];
 const CHECKLIST_STORAGE_KEY = "english-master-checklist";
 const PRACTICE_PROGRESS_KEY = "ntt-unit-practice-progress-v1";
 
@@ -94,12 +94,18 @@ function UnitPractice({ unit, onBack }: UnitPracticeProps) {
   const [showAnswer, setShowAnswer] = useState(false);
   const [checked, setChecked] = useState(false);
   const [speed, setSpeed] = useState(1);
+  const [fontScale, setFontScale] = useState(100);
+  const [showSettings, setShowSettings] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [autoSpeak, setAutoSpeak] = useState(false);
+  const [showIpa, setShowIpa] = useState(true);
   const [voiceType, setVoiceType] = useState<"US" | "UK">("US");
   const [playing, setPlaying] = useState(false);
   const [paused, setPaused] = useState(false);
   const [audioMessage, setAudioMessage] = useState("");
   const [checkedResults, setCheckedResults] = useState<Record<number, boolean>>(() => readUnitPracticeProgress(unit.unitNumber));
   const [showSummary, setShowSummary] = useState(false);
+  const [showQuestionMap, setShowQuestionMap] = useState(false);
   const [selectedWord, setSelectedWord] = useState("");
   const [showVocabularyModal, setShowVocabularyModal] = useState(false);
   const [vocabularyTopics, setVocabularyTopics] = useState<VocabularyTopicOption[]>([]);
@@ -111,12 +117,16 @@ function UnitPractice({ unit, onBack }: UnitPracticeProps) {
 
 
   const runIdRef = useRef(0);
+  const wordInputRefs = useRef<Array<HTMLInputElement | null>>([]);
   const delayTimerRef = useRef<number | null>(null);
   const voicesRef = useRef<SpeechSynthesisVoice[]>([]);
   const sentence = unit.sentences[currentIndex];
   const total = unit.sentences.length;
-  const isCorrect = answer.trim().length > 0 &&
-    normalizeText(answer) === normalizeText(sentence?.english ?? "");
+  const targetAnswer = sentence?.english ?? "";
+  const hasTypedAnswer = answer.trim().length > 0;
+  const isCorrect = hasTypedAnswer && normalizeText(answer) === normalizeText(targetAnswer);
+  const typedWords = answer.split(" ");
+  const targetWords = targetAnswer.trim().split(/\s+/);
 
   function clearDelay() {
     if (delayTimerRef.current !== null) {
@@ -149,6 +159,12 @@ function UnitPractice({ unit, onBack }: UnitPracticeProps) {
     runIdRef.current += 1;
     clearDelay();
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+
+    // Focus the first underline on every new question so typing can start immediately.
+    const focusTimer = window.setTimeout(() => {
+      wordInputRefs.current[0]?.focus({ preventScroll: true });
+    }, 80);
+    return () => window.clearTimeout(focusTimer);
   }, [currentIndex, unit.unitNumber]);
 
   function stopAudio() {
@@ -243,12 +259,36 @@ function UnitPractice({ unit, onBack }: UnitPracticeProps) {
     setAnswer("");
     setChecked(false);
     setShowAnswer(false);
+    window.requestAnimationFrame(() => wordInputRefs.current[0]?.focus({ preventScroll: true }));
   }
 
-  function skipQuestion() {
-    if (currentIndex < total - 1) goTo(currentIndex + 1);
-    else setAudioMessage("Bạn đã đến câu cuối cùng của Unit.");
+  async function toggleFullscreen() {
+    const root = document.querySelector(".practice-page.practice-focus-mode");
+    try {
+      if (!document.fullscreenElement && root instanceof HTMLElement) {
+        await root.requestFullscreen();
+        setIsFullscreen(true);
+      } else if (document.fullscreenElement) {
+        await document.exitFullscreen();
+        setIsFullscreen(false);
+      }
+    } catch (error) {
+      console.warn("Không thể chuyển chế độ toàn màn hình:", error);
+      setAudioMessage("Trình duyệt không hỗ trợ chế độ toàn màn hình.");
+    }
   }
+
+  useEffect(() => {
+    const syncFullscreen = () => setIsFullscreen(Boolean(document.fullscreenElement));
+    document.addEventListener("fullscreenchange", syncFullscreen);
+    return () => document.removeEventListener("fullscreenchange", syncFullscreen);
+  }, []);
+
+  useEffect(() => {
+    if (autoSpeak && currentIndex > 0) playAnswer();
+    // Chỉ tự phát khi chuyển sang câu tiếp theo, không tự phát lúc mở bài.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentIndex]);
 
   async function openVocabularyPicker(word: string) {
     const currentUser = auth.currentUser;
@@ -319,22 +359,22 @@ function UnitPractice({ unit, onBack }: UnitPracticeProps) {
     function handleGlobalShortcuts(event: KeyboardEvent) {
       if (showSummary) return;
 
-      if (event.altKey && !event.ctrlKey && !event.metaKey) {
-        const key = event.key.toLowerCase();
-        if (key === "l") {
-          event.preventDefault();
-          if (playing) pauseAudio();
-          else playAnswer();
-        } else if (key === "a") {
-          event.preventDefault();
-          setShowAnswer(value => !value);
-        } else if (key === "r") {
-          event.preventDefault();
-          resetAnswer();
-        } else if (key === "s") {
-          event.preventDefault();
-          skipQuestion();
-        }
+      if (event.ctrlKey && !event.altKey && event.code === "Space") {
+        event.preventDefault();
+        if (playing) pauseAudio();
+        else playAnswer();
+        return;
+      }
+
+      if (event.altKey && !event.ctrlKey && !event.metaKey && event.key.toLowerCase() === "a") {
+        event.preventDefault();
+        setShowAnswer(value => !value);
+        return;
+      }
+
+      if (event.ctrlKey && event.altKey && !event.metaKey && event.key.toLowerCase() === "r") {
+        event.preventDefault();
+        resetAnswer();
         return;
       }
 
@@ -346,6 +386,17 @@ function UnitPractice({ unit, onBack }: UnitPracticeProps) {
           target.tagName === "SELECT");
 
       if (isEditable || event.altKey || event.ctrlKey || event.metaKey) return;
+
+      if (event.key === "Enter") {
+        event.preventDefault();
+        if (checked || showAnswer) {
+          if (currentIndex === total - 1) setShowSummary(true);
+          else goTo(currentIndex + 1);
+        } else {
+          handleCheck();
+        }
+        return;
+      }
 
       if (event.key === "ArrowLeft") {
         event.preventDefault();
@@ -359,7 +410,7 @@ function UnitPractice({ unit, onBack }: UnitPracticeProps) {
 
     window.addEventListener("keydown", handleGlobalShortcuts);
     return () => window.removeEventListener("keydown", handleGlobalShortcuts);
-  }, [currentIndex, total, showSummary]);
+  }, [currentIndex, total, showSummary, checked, showAnswer, playing]);
 
   const progress = total > 0 ? ((currentIndex + 1) / total) * 100 : 0;
   const attemptedCount = Object.keys(checkedResults).length;
@@ -380,7 +431,7 @@ function UnitPractice({ unit, onBack }: UnitPracticeProps) {
 
   function handleCheck() {
     setChecked(true);
-    if (answer.trim()) {
+    if (hasTypedAnswer) {
       if (!Object.prototype.hasOwnProperty.call(checkedResults, currentIndex)) {
         recordStudyAttempt();
       }
@@ -403,221 +454,253 @@ function UnitPractice({ unit, onBack }: UnitPracticeProps) {
 
 
   return (
-    <div className="practice-page">
-      <div className="practice-topbar">
+    <div className="practice-page practice-focus-mode">
+      <header className="practice-focus-header">
         <button className="practice-back-button" type="button" onClick={() => {
           stopAudio();
           onBack();
         }}>
-          <ArrowLeft size={18} /> Danh sách Unit
+          <ArrowLeft size={18} /> <span>Danh sách Unit</span>
         </button>
-        <div className="practice-unit-title">
-          <span>UNIT {String(unit.unitNumber).padStart(2, "0")}</span>
+
+        <div className="practice-focus-title">
+          <div className="practice-breadcrumb">ATI ENGLISH <span>/</span> LUYỆN TẬP CÂU <span>/</span> UNIT {unit.unitNumber}</div>
           <h2>{unit.title}</h2>
         </div>
-      </div>
 
-      <div className="practice-progress-card">
-        <div className="practice-progress-info">
-          <div className="practice-progress-labels">
-            <span>Tiến độ luyện tập</span>
-            <small>{attemptedCount} câu đã làm · {correctCount} câu chính xác</small>
+        <div className="practice-header-progress">
+          <div><strong>Câu {currentIndex + 1}</strong><span> / {total}</span></div>
+          <div className="practice-header-track" role="progressbar" aria-valuenow={currentIndex + 1} aria-valuemin={1} aria-valuemax={total}>
+            <span style={{ width: `${progress}%` }} />
           </div>
-          <strong>{currentIndex + 1} / {total}</strong>
-        </div>
-        <div className="practice-progress-track" role="progressbar"
-          aria-valuenow={currentIndex + 1} aria-valuemin={1} aria-valuemax={total}>
-          <div className="practice-progress-fill" style={{ width: `${progress}%` }} />
-        </div>
-      </div>
-
-      <nav className="practice-question-map" aria-label="Chọn câu luyện tập">
-        <div className="practice-question-map-heading">
-          <span>TIẾN ĐỘ CÂU HỎI</span>
-          <small>{attemptedCount}/{total} đã làm</small>
-        </div>
-        <div className="practice-question-map-list">
-          {unit.sentences.map((item, index) => {
-            const result = checkedResults[index];
-            const current = index === currentIndex;
-            return (
-              <button
-                key={item.id ?? index}
-                type="button"
-                className={`practice-question-dot ${current ? "current" : ""} ${result === true ? "correct" : result === false ? "incorrect" : ""}`}
-                onClick={() => goTo(index)}
-                aria-label={`Đến câu ${index + 1}${result === true ? ", chính xác" : result === false ? ", cần xem lại" : ""}`}
-                aria-current={current ? "step" : undefined}
-              >
-                {index + 1}
-              </button>
-            );
-          })}
-        </div>
-      </nav>
-
-      <section className="practice-combined-card">
-        <div className="practice-combined-heading">
-          <div className="practice-vietnamese">{sentence.vietnamese}</div>
-          <span className="practice-answer-language">English</span>
         </div>
 
-        <div className="practice-audio-row">
-          <div className="practice-audio-label">
-            <Volume2 size={18} />
-            <span>Nghe câu mẫu</span>
-          </div>
-          <button className="practice-play-button" type="button"
-            onClick={playing ? pauseAudio : playAnswer}
-            title={playing ? "Tạm dừng" : paused ? "Tiếp tục phát" : "Nghe câu mẫu"}
-            aria-label={playing ? "Tạm dừng" : paused ? "Tiếp tục phát" : "Nghe câu mẫu"}>
-            {playing ? <Pause size={17} /> : <Play size={17} />}
-          </button>
-          <label className="practice-select-wrap" aria-label="Giọng đọc">
-            <select value={voiceType} onChange={event => {
-              stopAudio();
-              setVoiceType(event.target.value as "US" | "UK");
-            }}>
-              <option value="US">English (US)</option>
-              <option value="UK">English (UK)</option>
-            </select>
-          </label>
-          <label className="practice-select-wrap practice-speed-select" aria-label="Tốc độ đọc">
-            <select value={speed} onChange={event => {
-              stopAudio();
-              setSpeed(Number(event.target.value));
-            }}>
-              {SPEEDS.map(value => <option key={value} value={value}>{value}x</option>)}
-            </select>
-          </label>
-          <span className="practice-audio-status" aria-live="polite">{audioMessage}</span>
-        </div>
+        <div className="practice-header-done">Đã làm <strong>{attemptedCount}</strong> câu</div>
+        <button className={`practice-map-toggle ${showQuestionMap ? "active" : ""}`} type="button" onClick={() => setShowQuestionMap(value => !value)} aria-label="Hiện danh sách câu hỏi" title="Danh sách câu hỏi">
+          <List size={20} />
+        </button>
+        <button className="practice-map-toggle" type="button" onClick={() => setShowSettings(true)} aria-label="Cài đặt luyện tập" title="Cài đặt">
+          <Settings2 size={20} />
+        </button>
+        <button className="practice-map-toggle" type="button" onClick={toggleFullscreen} aria-label={isFullscreen ? "Thoát toàn màn hình" : "Toàn màn hình"} title={isFullscreen ? "Thoát toàn màn hình" : "Toàn màn hình"}>
+          {isFullscreen ? <Minimize size={20} /> : <Maximize size={20} />}
+        </button>
+      </header>
 
-        <div className="practice-answer-section">
-          <textarea id="english-answer" value={answer}
-            onChange={event => {
-              const nextAnswer = event.target.value;
-              setAnswer(nextAnswer);
-              setChecked(false);
-
-              // Automatically mark a sentence correct as soon as the typed
-              // answer matches the reference sentence. No manual check needed.
-              const matches = nextAnswer.trim().length > 0 &&
-                normalizeText(nextAnswer) === normalizeText(sentence?.english ?? "");
-              if (matches && checkedResults[currentIndex] !== true) {
-                if (!Object.prototype.hasOwnProperty.call(checkedResults, currentIndex)) {
-                  recordStudyAttempt();
-                }
-                setCheckedResults(current => {
-                  const next = { ...current, [currentIndex]: true };
-                  saveUnitPracticeProgress(unit.unitNumber, next);
-                  return next;
-                });
-              }
-            }}
-            onKeyDown={event => {
-              if (event.key !== "Enter" || event.shiftKey || event.ctrlKey || event.metaKey) return;
-              event.preventDefault();
-
-              // Enter checks the current answer first. Once checked or revealed,
-              // Enter advances to the next sentence.
-              if (checked || showAnswer) {
-                if (currentIndex === total - 1) setShowSummary(true);
-                else goTo(currentIndex + 1);
-              } else {
-                handleCheck();
-              }
-            }}
-            placeholder="Type your English answer here..." rows={3}
-            aria-label="Your English translation"
-            className={answer.trim() ? (isCorrect ? "answer-correct" : checked ? "answer-incorrect" : "") : ""} />
-
-          {checked && !answer.trim() && (
-            <div className="practice-result incorrect">
-              <XCircle size={19} /> Bạn hãy nhập câu trả lời trước khi kiểm tra.
+      {showQuestionMap && (
+        <div className="practice-map-backdrop" role="presentation" onMouseDown={event => {
+          if (event.target === event.currentTarget) setShowQuestionMap(false);
+        }}>
+          <section className="practice-map-dialog" role="dialog" aria-modal="true" aria-labelledby="practice-map-title">
+            <div className="practice-map-dialog-head">
+              <div>
+                <h2 id="practice-map-title">Mục lục bài học</h2>
+                <p>{attemptedCount}/{total} câu đã làm</p>
+              </div>
+              <button type="button" className="practice-map-close" onClick={() => setShowQuestionMap(false)} aria-label="Đóng mục lục"><X size={20}/></button>
             </div>
-          )}
-          {answer.trim() && isCorrect && (
-            <div className="practice-result correct">
-              <CheckCircle2 size={19} /> Chính xác! Bạn làm rất tốt.
-            </div>
-          )}
-          {checked && answer.trim() && !isCorrect && (
-            <div className="practice-result incorrect">
-              <XCircle size={19} /> Chưa khớp hoàn toàn. Hãy thử lại hoặc xem đáp án mẫu.
-            </div>
-          )}
-
-          <div className="practice-actions">
-            <button className="practice-check-button" type="button" onClick={handleCheck}
-              disabled={isCorrect}>
-              <CheckCircle2 size={18} /> {isCorrect ? "Đã trả lời chính xác" : "Kiểm tra đáp án"}
-            </button>
-            <button className="practice-skip-button" type="button" onClick={skipQuestion}>
-              <SkipForward size={18} /> Bỏ qua
-            </button>
-            <button className="practice-reset-button" type="button" onClick={resetAnswer}>
-              <RotateCcw size={17} /> Làm lại
-            </button>
-            <button className="practice-show-button" type="button"
-              onClick={() => setShowAnswer(value => !value)}>
-              {showAnswer ? <EyeOff size={17} /> : <Eye size={17} />}
-              {showAnswer ? "Ẩn đáp án" : "Xem đáp án"}
-            </button>
-          </div>
-          <div className="practice-shortcut-hints" aria-label="Phím tắt">
-            <span><kbd>Alt</kbd> + <kbd>L</kbd> Nghe câu mẫu</span>
-            <span><kbd>Enter</kbd> Kiểm tra / Câu tiếp</span>
-            <span><kbd>Alt</kbd> + <kbd>A</kbd> Xem đáp án</span>
-            <span><kbd>Alt</kbd> + <kbd>R</kbd> Làm lại</span>
-            <span><kbd>Alt</kbd> + <kbd>S</kbd> Bỏ qua</span>
-            <span><kbd>←</kbd> <kbd>→</kbd> Chuyển câu</span>
-            <span><kbd>Shift</kbd> + <kbd>Enter</kbd> Xuống dòng</span>
-          </div>
-        </div>
-
-        {showAnswer && (
-          <div className="practice-inline-answer">
-            <span>ĐÁP ÁN TIẾNG ANH THAM KHẢO</span>
-            <h3 className="practice-selectable-answer">
-              {sentence.english.split(/(\s+)/).map((part, index) => {
-                if (!part.trim()) return <span key={index}>{part}</span>;
-                const cleanWord = part.replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, "");
-                if (!cleanWord) return <span key={index}>{part}</span>;
-                const punctuationStart = part.match(/^[^A-Za-z]+/)?.[0] ?? "";
-                const punctuationEnd = part.match(/[^A-Za-z]+$/)?.[0] ?? "";
+            <div className="practice-map-dialog-list">
+              {unit.sentences.map((item, index) => {
+                const result = checkedResults[index];
+                const current = index === currentIndex;
                 return (
-                  <span key={index}>
-                    {punctuationStart}
-                    <button type="button" className="practice-word-pick"
-                      onClick={() => openVocabularyPicker(cleanWord)}
-                      title={`Thêm "${cleanWord}" vào Từ vựng của tôi`}>
-                      {cleanWord}
+                  <div key={item.id ?? index} className={`practice-map-row ${current ? "current" : ""} ${result === true ? "correct" : result === false ? "incorrect" : ""}`}>
+                    <button type="button" className="practice-map-row-main" onClick={() => { goTo(index); setShowQuestionMap(false); }} aria-current={current ? "step" : undefined}>
+                      <span className="practice-map-row-status">
+                        {result === true ? <CheckCircle2 size={17}/> : <b>{index + 1}</b>}
+                      </span>
+                      <span className="practice-map-row-copy">
+                        <strong>{item.english}</strong>
+                        <small>{item.vietnamese}</small>
+                      </span>
+                      {current && <span className="practice-map-row-current-label">Đang học</span>}
                     </button>
-                    {punctuationEnd}
+                    <button type="button" className="practice-map-row-audio" aria-label={`Phát âm câu ${index + 1}`} title="Phát âm" onClick={() => {
+                      if (!("speechSynthesis" in window)) return;
+                      window.speechSynthesis.cancel();
+                      const utterance = new SpeechSynthesisUtterance(item.english);
+                      const language = voiceType === "US" ? "en-US" : "en-GB";
+                      const voice = voicesRef.current.find(candidate => candidate.lang.toLowerCase() === language.toLowerCase())
+                        || voicesRef.current.find(candidate => candidate.lang.toLowerCase().startsWith(language.slice(0, 2)));
+                      utterance.voice = voice || null;
+                      utterance.lang = language;
+                      utterance.rate = speed;
+                      window.speechSynthesis.speak(utterance);
+                    }}><Volume2 size={18}/></button>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        </div>
+      )}
+
+      <main className="practice-focus-stage">
+        <div className="practice-focus-topline">
+          <div className="practice-focus-heading-tools">
+            <span className="practice-focus-level">LUYỆN DỊCH CÂU</span>
+          </div>
+          <div className="practice-focus-stats">
+            <span><strong>{correctCount}</strong><small>CHÍNH XÁC</small></span>
+            <span><strong>{attemptedCount > 0 ? accuracy : "—"}{attemptedCount > 0 ? "%" : ""}</strong><small>ĐỘ CHÍNH XÁC</small></span>
+          </div>
+        </div>
+
+        <section className="practice-focus-card" style={{ "--practice-font-scale": fontScale / 100 } as import("react").CSSProperties}>
+          <div className="practice-focus-prompt-label">DỊCH CÂU SAU SANG TIẾNG ANH</div>
+          <div className="practice-focus-prompt">{sentence.vietnamese}</div>
+          <div className="practice-focus-divider" />
+
+          <div className="practice-focus-input-wrap practice-letter-input-wrap practice-word-slots-wrap">
+            <label id="practice-sentence-answer-label">CÂU TRẢ LỜI TIẾNG ANH</label>
+            <div className="practice-word-slots" role="group" aria-labelledby="practice-sentence-answer-label">
+              {targetWords.map((targetWord, index) => {
+                const leadingPunctuation = targetWord.match(/^[^a-z0-9]+/i)?.[0] ?? "";
+                const trailingPunctuation = targetWord.match(/[^a-z0-9]+$/i)?.[0] ?? "";
+                const cleanTarget = targetWord.replace(/^[^a-z0-9]+|[^a-z0-9]+$/gi, "") || targetWord;
+                const typedWord = typedWords[index] ?? "";
+                const clean = (value: string) => normalizeText(value.replace(/^[^a-z0-9]+|[^a-z0-9]+$/gi, ""));
+                const wordIsCorrect = clean(typedWord) === clean(targetWord) && Boolean(typedWord);
+                const wordState = checked ? (wordIsCorrect ? "is-word-correct" : "is-word-incorrect") : "";
+                return (
+                  <span className="practice-word-slot-group" key={`${index}-${targetWord}`}>
+                    {leadingPunctuation && <span className="practice-word-slot-punctuation">{leadingPunctuation}</span>}
+                    <input
+                      ref={element => { wordInputRefs.current[index] = element; }}
+                      className={`practice-word-slot ${wordState}`}
+                      style={{ width: `calc(${Math.max(2, cleanTarget.length)}ch + .55em)` }}
+                      value={typedWord}
+                      onChange={event => {
+                        const entered = event.target.value;
+                        const parts = entered.trim().split(/\s+/).filter(Boolean);
+                        const nextWords = answer ? answer.split(" ") : [];
+                        if (parts.length > 1) {
+                          parts.forEach((part, partIndex) => { if (index + partIndex < targetWords.length) nextWords[index + partIndex] = part; });
+                          setAnswer(nextWords.join(" "));
+                          const nextIndex = Math.min(index + parts.length, targetWords.length - 1);
+                          wordInputRefs.current[nextIndex]?.focus();
+                        } else {
+                          nextWords[index] = entered.replace(/\s/g, "");
+                          setAnswer(nextWords.join(" "));
+                        }
+                        setChecked(false);
+                        setShowAnswer(false);
+                      }}
+                      onKeyDown={event => {
+                        if (event.key === " " || event.key === "Spacebar") {
+                          event.preventDefault();
+                          wordInputRefs.current[Math.min(index + 1, targetWords.length - 1)]?.focus();
+                        } else if (event.key === "Backspace" && !typedWord && index > 0) {
+                          event.preventDefault();
+                          wordInputRefs.current[index - 1]?.focus();
+                        } else if (event.key === "Enter") {
+                          event.preventDefault();
+                          if (checked || showAnswer) {
+                            if (currentIndex === total - 1) setShowSummary(true);
+                            else goTo(currentIndex + 1);
+                          } else handleCheck();
+                        } else if (event.key === "ArrowLeft" && event.currentTarget.selectionStart === 0 && index > 0) {
+                          wordInputRefs.current[index - 1]?.focus();
+                        } else if (event.key === "ArrowRight" && event.currentTarget.selectionStart === typedWord.length && index < targetWords.length - 1) {
+                          wordInputRefs.current[index + 1]?.focus();
+                        }
+                      }}
+                      autoComplete="off"
+                      autoCapitalize="off"
+                      spellCheck={false}
+                      aria-label={`Từ thứ ${index + 1} trong câu trả lời`}
+                    />
+                    {trailingPunctuation && <span className="practice-word-slot-punctuation">{trailingPunctuation}</span>}
                   </span>
                 );
               })}
-            </h3>
-            <p className="practice-word-pick-hint">Nhấn vào từ bạn chưa biết để thêm vào Từ vựng của tôi.</p>
-            {sentence.ipa && <p><strong>IPA:</strong> {sentence.ipa}</p>}
-            {sentence.vocabulary && <p><strong>Từ vựng:</strong> {sentence.vocabulary}</p>}
+            </div>
           </div>
-        )}
-      </section>
 
-      <div className="practice-navigation">
-        <button className="practice-nav-button" type="button"
-          onClick={() => goTo(currentIndex - 1)} disabled={currentIndex === 0}>
-          <ArrowLeft size={18} /> Câu trước
-        </button>
-        <span>{currentIndex + 1} / {total}</span>
-        <button className="practice-nav-button next" type="button"
-          onClick={() => currentIndex === total - 1 ? setShowSummary(true) : goTo(currentIndex + 1)}>
-          {currentIndex === total - 1 ? "Tổng kết Unit" : "Câu tiếp theo"}
-          {currentIndex === total - 1 ? <CheckCircle2 size={18} /> : <ArrowRight size={18} />}
-        </button>
-      </div>
+
+          {showAnswer && (
+            <div className="practice-inline-answer">
+              <span>ĐÁP ÁN TIẾNG ANH THAM KHẢO</span>
+              <h3 className="practice-selectable-answer">
+                {sentence.english.split(/(\s+)/).map((part, index) => {
+                  if (!part.trim()) return <span key={index}>{part}</span>;
+                  const cleanWord = part.replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, "");
+                  if (!cleanWord) return <span key={index}>{part}</span>;
+                  const punctuationStart = part.match(/^[^A-Za-z]+/)?.[0] ?? "";
+                  const punctuationEnd = part.match(/[^A-Za-z]+$/)?.[0] ?? "";
+                  return <span key={index}>{punctuationStart}<button type="button" className="practice-word-pick" onClick={() => openVocabularyPicker(cleanWord)} title={`Thêm "${cleanWord}" vào Từ vựng của tôi`}>{cleanWord}</button>{punctuationEnd}</span>;
+                })}
+              </h3>
+              <p className="practice-word-pick-hint">Nhấn vào từ bạn chưa biết để thêm vào Từ vựng của tôi.</p>
+              {showIpa && sentence.ipa && <p><strong>IPA:</strong> {sentence.ipa}</p>}
+            </div>
+          )}
+        </section>
+
+        <div className="practice-focus-controls">
+          <button className="practice-round-nav" type="button" onClick={() => goTo(currentIndex - 1)} disabled={currentIndex === 0} aria-label="Câu trước"><ArrowLeft size={20} /></button>
+          <button className="practice-focus-action listen" type="button" onClick={playing ? pauseAudio : playAnswer}>
+            <kbd>Ctrl</kbd><kbd>Space</kbd>{playing ? <Pause size={18} /> : <Volume2 size={18} />} <span>{playing ? "Tạm dừng" : paused ? "Nghe tiếp" : "Phát âm"}</span>
+          </button>
+          <button className="practice-focus-action" type="button" onClick={() => setShowAnswer(value => !value)}><kbd>Alt</kbd><kbd>A</kbd>{showAnswer ? <EyeOff size={18} /> : <Eye size={18} />} <span>{showAnswer ? "Ẩn đáp án" : "Hiện đáp án"}</span></button>
+          <button className="practice-focus-action" type="button" onClick={resetAnswer}><kbd>Ctrl</kbd><kbd>Alt</kbd><RotateCcw size={18} /><span>Làm lại</span></button>
+          <button className="practice-focus-action primary" type="button" onClick={() => {
+            if (!checked && !showAnswer) handleCheck();
+            else if (currentIndex === total - 1) setShowSummary(true);
+            else goTo(currentIndex + 1);
+          }}>
+            <kbd>Enter</kbd><span>{checked || showAnswer ? (currentIndex === total - 1 ? "Hoàn thành" : "Tiếp tục") : "Kiểm tra"}</span> <ArrowRight size={18} />
+          </button>
+          <button className="practice-round-nav" type="button" onClick={() => currentIndex === total - 1 ? setShowSummary(true) : goTo(currentIndex + 1)} aria-label="Câu tiếp theo"><ArrowRight size={20} /></button>
+        </div>
+        <span className="practice-focus-audio-status" aria-live="polite">{audioMessage}</span>
+      </main>
+
+      {showSettings && (
+        <div className="practice-settings-backdrop" role="presentation" onMouseDown={event => {
+          if (event.target === event.currentTarget) setShowSettings(false);
+        }}>
+          <section className="practice-settings-modal" role="dialog" aria-modal="true" aria-labelledby="practice-settings-title">
+            <div className="practice-settings-head">
+              <h2 id="practice-settings-title">Cài đặt luyện tập</h2>
+              <button type="button" onClick={() => setShowSettings(false)} aria-label="Đóng cài đặt"><X size={20}/></button>
+            </div>
+            <label className="practice-settings-section-label">Tốc độ phát</label>
+            <div className="practice-settings-speed" role="group" aria-label="Tốc độ phát">
+              {[0.8, 1, 1.2].map(value => (
+                <button key={value} type="button" className={speed === value ? "active" : ""} onClick={() => { stopAudio(); setSpeed(value); }}>{value}×</button>
+              ))}
+            </div>
+            <div className="practice-settings-options">
+              <label className="practice-settings-option">
+                <span><Volume2 size={18}/> Tự động phát âm khi chuyển câu</span>
+                <input type="checkbox" checked={autoSpeak} onChange={event => setAutoSpeak(event.target.checked)} />
+              </label>
+              <label className="practice-settings-option">
+                <span><Eye size={18}/> Hiển thị phiên âm IPA</span>
+                <input type="checkbox" checked={showIpa} onChange={event => setShowIpa(event.target.checked)} />
+              </label>
+            </div>
+            <label className="practice-settings-section-label">Giọng đọc</label>
+            <div className="practice-settings-voice">
+              <button type="button" className={voiceType === "US" ? "active" : ""} onClick={() => { stopAudio(); setVoiceType("US"); }}>English (US)</button>
+              <button type="button" className={voiceType === "UK" ? "active" : ""} onClick={() => { stopAudio(); setVoiceType("UK"); }}>English (UK)</button>
+            </div>
+            <div className="practice-settings-font">
+              <strong>Cỡ chữ</strong>
+              <div>
+                <button type="button" onClick={() => setFontScale(value => Math.max(80, value - 10))} disabled={fontScale <= 80}>−A</button>
+                <b>{fontScale}%</b>
+                <button type="button" onClick={() => setFontScale(value => Math.min(140, value + 10))} disabled={fontScale >= 140}>+A</button>
+              </div>
+            </div>
+            <div className="practice-settings-footer">
+              <button type="button" onClick={() => { setSpeed(1); setVoiceType("US"); setFontScale(100); setAutoSpeak(false); setShowIpa(true); }}>Đặt lại cài đặt gốc</button>
+              <button type="button" className="primary" onClick={() => setShowSettings(false)}>Xong</button>
+            </div>
+          </section>
+        </div>
+      )}
 
       {showVocabularyModal && (
         <div className="practice-vocabulary-backdrop" role="presentation"
