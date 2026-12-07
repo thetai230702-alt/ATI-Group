@@ -26,6 +26,8 @@ import Tenses from "./components/Tenses";
 import GrammarLibrary from "./components/GrammarLibrary";
 import IrregularVerbs from "./components/IrregularVerbs";
 import Learning1000 from "./components/Learning1000";
+import Dictionary from "./components/Dictionary";
+import AtiQuickMenu from "./components/AtiQuickMenu";
 import { useLearningProgressSync } from "./services/learningProgressSync";
 import { flushPendingLearningActivities } from "./services/learningActivity";
 
@@ -58,6 +60,7 @@ const VALID_TABS: TabType[] = [
   "flashcards",
   "cefr",
   "my-vocabulary",
+  "dictionary",
   "information",
   "ati-introduction",
   "profile",
@@ -84,6 +87,7 @@ const TAB_ROUTES: Record<TabType, string> = {
   flashcards: "/hoc-tieng-anh/flashcard-tu-vung",
   cefr: "/hoc-tieng-anh/tu-vung-cefr",
   "my-vocabulary": "/hoc-tieng-anh/tu-vung-cua-toi",
+  dictionary: "/hoc-tieng-anh/tu-dien",
   profile: "/tai-khoan/ho-so-ca-nhan",
   information: "/gioi-thieu-t-ai-group",
   "ati-introduction": "/ati-learn-english/gioi-thieu",
@@ -364,6 +368,7 @@ function App() {
   };
 
   const pageTitles: Record<TabType, string> = {
+    dictionary: "Từ điển Anh – Việt",
     dashboard: "Tổng quan ATI Group",
     "learning-dashboard": "Tổng quan Học tiếng Anh",
     "learning-1000": "Học 1.000 từ",
@@ -719,6 +724,7 @@ function App() {
           {activeTab === "cefr" && <CefrFlashcards language={language} />}
 
           {activeTab === "my-vocabulary" && <MyVocabulary language={language} />}
+          {activeTab === "dictionary" && <Dictionary />}
 
           {activeTab === "information" && <Information language={language} />}
           {activeTab === "ati-introduction" && <AtiLearnEnglishIntro language={language} onNavigate={setActiveTab} />}
@@ -735,6 +741,7 @@ function App() {
             />
           )}
         </section>
+        <AtiQuickMenu onNavigate={setActiveTab} />
       </main>
     </div>
   );

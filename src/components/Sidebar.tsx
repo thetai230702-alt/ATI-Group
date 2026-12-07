@@ -13,6 +13,7 @@ import {
   Info,
   UserRound,
   Settings as SettingsIcon,
+  Search,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import "./Sidebar.css";
@@ -37,6 +38,7 @@ export type TabType =
   | "grammar-structures"
   | "irregular-verbs"
   | "my-vocabulary"
+  | "dictionary"
   | "information"
   | "ati-introduction"
   | "profile"
@@ -86,6 +88,7 @@ const learningGroups: LearningGroup[] = [
       { id: "tenses", label: "12 thì tiếng Anh (bảng tra)", description: "Bảng tổng hợp 12 thì", icon: BookMarked },
       { id: "cefr", label: "Từ vựng CEFR", description: "Từ vựng theo cấp độ A1–C2", icon: Award },
       { id: "irregular-verbs", label: "Động từ bất quy tắc", description: "Học V1, V2 và V3", icon: BookOpen },
+      { id: "dictionary", label: "Từ điển Anh – Việt", description: "Tra từ, IPA, ví dụ và cụm từ", icon: Search },
     ],
   },
   {
