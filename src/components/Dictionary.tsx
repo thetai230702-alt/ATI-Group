@@ -10,7 +10,7 @@ type Tab = "search" | "history" | "saved";
 type Phrase = { phrase: string; meaning: string };
 type SqlResult = { columns: string[]; values: unknown[][] };
 type DictWorker = { db: { exec: (sql: string, params?: unknown[]) => Promise<SqlResult[]> } };
-const DB_URL = `${import.meta.env.BASE_URL}data/dictionary_en_vi.db`;
+const DB_URL = `${import.meta.env.BASE_URL}data/dictionary_en_vi.bin`;
 const SAVED_KEY = "ati_dictionary_saved_v1";
 const HISTORY_KEY = "ati_dictionary_history_v1";
 
