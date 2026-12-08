@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type PointerEvent } from "react";
-import { createDbWorker } from "sql.js-httpvfs";
 import { Volume2, LoaderCircle } from "lucide-react";
 import { speakText } from "../services/speech";
+import { getDictionaryWorker } from "../services/dictionaryDb";
 import { BookA, ChevronRight, Clock3, Search, X, ArrowUpRight } from "lucide-react";
 import type { TabType } from "./Sidebar";
 import "./AtiQuickMenu.css";
@@ -18,7 +18,6 @@ function readHistory(): string[] {
 type Props = { onNavigate: (tab: TabType) => void };
 
 type QuickDefinition = { definition: string; pos: string | null; example: string | null };
-const DB_URL = `${import.meta.env.BASE_URL}data/dictionary_en_vi.db`;
 
 export default function AtiQuickMenu({ onNavigate }: Props) {
   const [expanded, setExpanded] = useState(false);
@@ -39,11 +38,7 @@ export default function AtiQuickMenu({ onNavigate }: Props) {
     let alive = true;
     (async () => {
       try {
-        const worker = await createDbWorker(
-          [{ from: "inline", config: { serverMode: "full", url: DB_URL, requestChunkSize: 4096 } }],
-          `${import.meta.env.BASE_URL}sqlite.worker.js`,
-          `${import.meta.env.BASE_URL}sql-wasm.wasm`,
-        );
+        const worker = await getDictionaryWorker();
         if (alive) workerRef.current = worker as unknown as typeof workerRef.current;
       } catch (error) {
         if (alive) setDbError(error instanceof Error ? error.message : "Không thể tải dữ liệu từ điển.");

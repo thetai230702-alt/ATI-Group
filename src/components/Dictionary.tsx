@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { createDbWorker } from "sql.js-httpvfs";
 import { Search, Volume2, Bookmark, BookmarkCheck, Clock3, X, ArrowLeft, BookOpen, Languages, LoaderCircle, ChevronRight } from "lucide-react";
 import { speakText } from "../services/speech";
+import { getDictionaryWorker, type DictionaryWorker } from "../services/dictionaryDb";
 import "./Dictionary.css";
 
 type Definition = { text: string; pos: string; examples: string[] };
@@ -9,8 +9,6 @@ type Entry = { id: number; word: string; ipa: string[]; region: string[]; defini
 type Tab = "search" | "history" | "saved";
 type Phrase = { phrase: string; meaning: string };
 type SqlResult = { columns: string[]; values: unknown[][] };
-type DictWorker = { db: { exec: (sql: string, params?: unknown[]) => Promise<SqlResult[]> } };
-const DB_URL = `${import.meta.env.BASE_URL}data/dictionary_en_vi.bin`;
 const SAVED_KEY = "ati_dictionary_saved_v1";
 const HISTORY_KEY = "ati_dictionary_history_v1";
 
@@ -28,7 +26,7 @@ function rows<T>(result: SqlResult[] | undefined): T[] {
 }
 
 export default function Dictionary() {
-  const workerRef = useRef<DictWorker | null>(null);
+  const workerRef = useRef<DictionaryWorker | null>(null);
   const [ready, setReady] = useState(false);
   const [error, setError] = useState("");
   const [query, setQuery] = useState(() => { const pending = localStorage.getItem("ati_dictionary_pending_query") || ""; if (pending) localStorage.removeItem("ati_dictionary_pending_query"); return pending || new URLSearchParams(window.location.search).get("q") || ""; });
@@ -44,15 +42,9 @@ export default function Dictionary() {
     let alive = true;
     (async () => {
       try {
-        const workerUrl = `${import.meta.env.BASE_URL}sqlite.worker.js`;
-        const wasmUrl = `${import.meta.env.BASE_URL}sql-wasm.wasm`;
-        const worker = await createDbWorker(
-          [{ from: "inline", config: { serverMode: "full", url: DB_URL, requestChunkSize: 4096 } }],
-          workerUrl,
-          wasmUrl,
-        );
+        const worker = await getDictionaryWorker();
         if (!alive) return;
-        workerRef.current = worker as unknown as DictWorker;
+        workerRef.current = worker;
         setReady(true);
       } catch (e) {
         if (alive) setError(e instanceof Error ? e.message : "Không thể khởi tạo cơ sở dữ liệu từ điển.");
