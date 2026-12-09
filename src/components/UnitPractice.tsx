@@ -22,6 +22,43 @@ function normalizeText(value: string) {
     .replace(/\s+/g, " ");
 }
 
+interface VocabularyChunk {
+  phrase: string;
+  meaning: string;
+}
+
+/**
+ * Đọc cột vocabulary của từng câu, giữ đúng thứ tự các cụm được khai báo.
+ * Chỉ lấy cụm tiếng Anh thực sự xuất hiện trong câu đích.
+ */
+function parseVocabularyChunks(value: string, englishSentence: string): VocabularyChunk[] {
+  if (!value?.trim() || !englishSentence?.trim()) return [];
+  const normalizedSentence = normalizeText(englishSentence);
+  const seen = new Set<string>();
+
+  return value
+    .split(/[;\n]+/)
+    .map((raw) => raw.trim())
+    .filter(Boolean)
+    .map((raw): VocabularyChunk | null => {
+      const separator = raw.indexOf(":");
+      if (separator < 0) return null;
+      const left = raw.slice(0, separator).trim();
+      const meaning = raw.slice(separator + 1).trim();
+      // Bỏ nhãn từ loại như (v), (n), (phrase) khỏi cụm cần luyện.
+      const phrase = left.replace(/\s*\([^)]*\)\s*$/u, "").trim();
+      if (!phrase || !meaning) return null;
+      const normalizedPhrase = normalizeText(phrase);
+      if (!normalizedPhrase || seen.has(normalizedPhrase)) return null;
+      const escaped = normalizedPhrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const phrasePattern = new RegExp(`(^|\\s)${escaped}(?=$|\\s)`, "i");
+      if (!phrasePattern.test(normalizedSentence)) return null;
+      seen.add(normalizedPhrase);
+      return { phrase, meaning };
+    })
+    .filter((item): item is VocabularyChunk => item !== null);
+}
+
 const START_DELAY = 180;
 const CHECKLIST_STORAGE_KEY = "english-master-checklist";
 const PRACTICE_PROGRESS_KEY = "ntt-unit-practice-progress-v1";
@@ -99,6 +136,8 @@ function UnitPractice({ unit, onBack }: UnitPracticeProps) {
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [autoSpeak, setAutoSpeak] = useState(false);
   const [showIpa, setShowIpa] = useState(true);
+  const [hideVietnamese, setHideVietnamese] = useState(false);
+  const [chunkIndex, setChunkIndex] = useState(0);
   const [voiceType, setVoiceType] = useState<"US" | "UK">("US");
   const [playing, setPlaying] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -123,10 +162,17 @@ function UnitPractice({ unit, onBack }: UnitPracticeProps) {
   const sentence = unit.sentences[currentIndex];
   const total = unit.sentences.length;
   const targetAnswer = sentence?.english ?? "";
+  const vocabularyChunks = parseVocabularyChunks(sentence?.vocabulary ?? "", targetAnswer);
+  // Khi bật ẩn tiếng Việt, bỏ qua bước học cụm và chuyển thẳng sang nghe - chép cả câu.
+  const isChunkStage = !hideVietnamese && chunkIndex < vocabularyChunks.length;
+  const activeTargetAnswer = isChunkStage
+    ? vocabularyChunks[chunkIndex]?.phrase ?? targetAnswer
+    : targetAnswer;
+  const activeChunk = isChunkStage ? vocabularyChunks[chunkIndex] : null;
   const hasTypedAnswer = answer.trim().length > 0;
-  const isCorrect = hasTypedAnswer && normalizeText(answer) === normalizeText(targetAnswer);
+  const isCorrect = hasTypedAnswer && normalizeText(answer) === normalizeText(activeTargetAnswer);
   const typedWords = answer.split(" ");
-  const targetWords = targetAnswer.trim().split(/\s+/);
+  const targetWords = activeTargetAnswer.trim().split(/\s+/);
 
   function clearDelay() {
     if (delayTimerRef.current !== null) {
@@ -153,6 +199,7 @@ function UnitPractice({ unit, onBack }: UnitPracticeProps) {
     setAnswer("");
     setShowAnswer(false);
     setChecked(false);
+    setChunkIndex(0);
     setPlaying(false);
     setPaused(false);
     setAudioMessage("");
@@ -165,7 +212,7 @@ function UnitPractice({ unit, onBack }: UnitPracticeProps) {
       wordInputRefs.current[0]?.focus({ preventScroll: true });
     }, 80);
     return () => window.clearTimeout(focusTimer);
-  }, [currentIndex, unit.unitNumber]);
+  }, [currentIndex, unit.unitNumber, hideVietnamese]);
 
   function stopAudio() {
     runIdRef.current += 1;
@@ -187,8 +234,8 @@ function UnitPractice({ unit, onBack }: UnitPracticeProps) {
       setAudioMessage("Đang tiếp tục phát...");
       return;
     }
-    if (!sentence?.english?.trim()) {
-      setAudioMessage("Câu này chưa có nội dung tiếng Anh.");
+    if (!activeTargetAnswer.trim()) {
+      setAudioMessage("Nội dung luyện tập chưa có dữ liệu.");
       return;
     }
 
@@ -203,7 +250,9 @@ function UnitPractice({ unit, onBack }: UnitPracticeProps) {
     delayTimerRef.current = window.setTimeout(() => {
       delayTimerRef.current = null;
       if (runId !== runIdRef.current) return;
-      const spokenText = `Number ${currentIndex + 1}. ${sentence.english.trim()}`;
+      const spokenText = isChunkStage
+        ? activeTargetAnswer.trim()
+        : `Number ${currentIndex + 1}. ${activeTargetAnswer.trim()}`;
       const utterance = new SpeechSynthesisUtterance(spokenText);
       const language = voiceType === "US" ? "en-US" : "en-GB";
       const exactVoice = voicesRef.current.find(
@@ -353,51 +402,36 @@ function UnitPractice({ unit, onBack }: UnitPracticeProps) {
     }
   }
 
-  // Global shortcuts: Alt+L play sentence, Alt+A reveal answer, Alt+R reset, Alt+S skip,
-  // Left/Right navigate when focus is not inside an editable control.
+  // Phím tắt một phím: giữ/bấm Ctrl để phát âm, bấm Alt để hiện/ẩn đáp án.
   useEffect(() => {
     function handleGlobalShortcuts(event: KeyboardEvent) {
-      if (showSummary) return;
+      if (showSummary || showSettings || showVocabularyModal || showQuestionMap) return;
+      if (event.repeat || event.metaKey) return;
 
-      if (event.ctrlKey && !event.altKey && event.code === "Space") {
+      const target = event.target;
+      const isEditable = target instanceof HTMLElement &&
+        (target.isContentEditable || target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" || target.tagName === "SELECT");
+
+      if (event.key === "Control" && !event.altKey) {
         event.preventDefault();
-        if (playing) pauseAudio();
-        else playAnswer();
+        playAnswer();
         return;
       }
 
-      if (event.altKey && !event.ctrlKey && !event.metaKey && event.key.toLowerCase() === "a") {
+      if (event.key === "Alt" && !event.ctrlKey) {
         event.preventDefault();
         setShowAnswer(value => !value);
         return;
       }
 
-      if (event.ctrlKey && event.altKey && !event.metaKey && event.key.toLowerCase() === "r") {
-        event.preventDefault();
-        resetAnswer();
-        return;
-      }
-
-      const target = event.target;
-      const isEditable = target instanceof HTMLElement &&
-        (target.isContentEditable ||
-          target.tagName === "INPUT" ||
-          target.tagName === "TEXTAREA" ||
-          target.tagName === "SELECT");
-
-      if (isEditable || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (isEditable || event.altKey || event.ctrlKey) return;
 
       if (event.key === "Enter") {
         event.preventDefault();
-        if (checked || showAnswer) {
-          if (currentIndex === total - 1) setShowSummary(true);
-          else goTo(currentIndex + 1);
-        } else {
-          handleCheck();
-        }
+        advancePractice();
         return;
       }
-
       if (event.key === "ArrowLeft") {
         event.preventDefault();
         goTo(currentIndex - 1);
@@ -410,7 +444,7 @@ function UnitPractice({ unit, onBack }: UnitPracticeProps) {
 
     window.addEventListener("keydown", handleGlobalShortcuts);
     return () => window.removeEventListener("keydown", handleGlobalShortcuts);
-  }, [currentIndex, total, showSummary, checked, showAnswer, playing]);
+  }, [currentIndex, total, showSummary, showSettings, showVocabularyModal, showQuestionMap, checked, showAnswer, playing, chunkIndex, hideVietnamese, answer]);
 
   const progress = total > 0 ? ((currentIndex + 1) / total) * 100 : 0;
   const attemptedCount = Object.keys(checkedResults).length;
@@ -431,21 +465,43 @@ function UnitPractice({ unit, onBack }: UnitPracticeProps) {
 
   function handleCheck() {
     setChecked(true);
-    if (hasTypedAnswer) {
-      if (!Object.prototype.hasOwnProperty.call(checkedResults, currentIndex)) {
-        recordStudyAttempt();
-      }
-      setCheckedResults((current) => {
-        const next = { ...current, [currentIndex]: isCorrect };
-        saveUnitPracticeProgress(unit.unitNumber, next);
-        return next;
-      });
+    // Các bước cụm từ chỉ là phần học trước; chỉ ghi kết quả khi làm cả câu.
+    if (isChunkStage || !hasTypedAnswer) return;
+    if (!Object.prototype.hasOwnProperty.call(checkedResults, currentIndex)) {
+      recordStudyAttempt();
     }
+    setCheckedResults((current) => {
+      const next = { ...current, [currentIndex]: isCorrect };
+      saveUnitPracticeProgress(unit.unitNumber, next);
+      return next;
+    });
+  }
+
+  function advancePractice() {
+    if (!checked && !showAnswer) {
+      handleCheck();
+      return;
+    }
+    if (isChunkStage) {
+      stopAudio();
+      setChunkIndex(index => index + 1);
+      setAnswer("");
+      setChecked(false);
+      setShowAnswer(false);
+      window.requestAnimationFrame(() => wordInputRefs.current[0]?.focus({ preventScroll: true }));
+      return;
+    }
+    if (currentIndex === total - 1) setShowSummary(true);
+    else goTo(currentIndex + 1);
   }
 
   function restartUnit() {
     stopAudio();
     setCurrentIndex(0);
+    setChunkIndex(0);
+    setAnswer("");
+    setChecked(false);
+    setShowAnswer(false);
     setCheckedResults({});
     saveUnitPracticeProgress(unit.unitNumber, {});
     setShowSummary(false);
@@ -547,12 +603,31 @@ function UnitPractice({ unit, onBack }: UnitPracticeProps) {
         </div>
 
         <section className="practice-focus-card" style={{ "--practice-font-scale": fontScale / 100 } as import("react").CSSProperties}>
-          <div className="practice-focus-prompt-label">DỊCH CÂU SAU SANG TIẾNG ANH</div>
-          <div className="practice-focus-prompt">{sentence.vietnamese}</div>
+          <div className="practice-focus-prompt-label">
+            {hideVietnamese ? "NGHE CÂU TIẾNG ANH VÀ NHẬP LẠI" : isChunkStage ? `HỌC CỤM TỪ ${chunkIndex + 1}/${vocabularyChunks.length}` : "DỊCH CÂU SAU SANG TIẾNG ANH"}
+          </div>
+          {!hideVietnamese && (
+            <div className="practice-focus-prompt">
+              {isChunkStage ? activeChunk?.meaning : sentence.vietnamese}
+            </div>
+          )}
+          {isChunkStage && activeChunk && (
+            <div className="practice-chunk-context">
+              <span>CỤM TỪ CẦN HỌC</span>
+              <strong>{activeChunk.phrase}</strong>
+            </div>
+          )}
           <div className="practice-focus-divider" />
 
+          {!hideVietnamese && vocabularyChunks.length > 0 && (
+            <div className="practice-chunk-progress" aria-live="polite">
+              {isChunkStage ? `Cụm ${chunkIndex + 1}/${vocabularyChunks.length} · Sau đó luyện toàn bộ câu` : "Bước cuối · Ghép và nhập toàn bộ câu"}
+            </div>
+          )}
           <div className="practice-focus-input-wrap practice-letter-input-wrap practice-word-slots-wrap">
-            <label id="practice-sentence-answer-label">CÂU TRẢ LỜI TIẾNG ANH</label>
+            <label id="practice-sentence-answer-label">
+              {isChunkStage ? "NHẬP LẠI CỤM TỪ" : hideVietnamese ? "NHẬP LẠI CÂU BẠN NGHE ĐƯỢC" : "CÂU TRẢ LỜI TIẾNG ANH"}
+            </label>
             <div className="practice-word-slots" role="group" aria-labelledby="practice-sentence-answer-label">
               {targetWords.map((targetWord, index) => {
                 const leadingPunctuation = targetWord.match(/^[^a-z0-9]+/i)?.[0] ?? "";
@@ -595,10 +670,7 @@ function UnitPractice({ unit, onBack }: UnitPracticeProps) {
                           wordInputRefs.current[index - 1]?.focus();
                         } else if (event.key === "Enter") {
                           event.preventDefault();
-                          if (checked || showAnswer) {
-                            if (currentIndex === total - 1) setShowSummary(true);
-                            else goTo(currentIndex + 1);
-                          } else handleCheck();
+                          advancePractice();
                         } else if (event.key === "ArrowLeft" && event.currentTarget.selectionStart === 0 && index > 0) {
                           wordInputRefs.current[index - 1]?.focus();
                         } else if (event.key === "ArrowRight" && event.currentTarget.selectionStart === typedWord.length && index < targetWords.length - 1) {
@@ -620,9 +692,9 @@ function UnitPractice({ unit, onBack }: UnitPracticeProps) {
 
           {showAnswer && (
             <div className="practice-inline-answer">
-              <span>ĐÁP ÁN TIẾNG ANH THAM KHẢO</span>
+              <span>{isChunkStage ? "ĐÁP ÁN CỤM TỪ" : "ĐÁP ÁN TIẾNG ANH THAM KHẢO"}</span>
               <h3 className="practice-selectable-answer">
-                {sentence.english.split(/(\s+)/).map((part, index) => {
+                {activeTargetAnswer.split(/(\s+)/).map((part, index) => {
                   if (!part.trim()) return <span key={index}>{part}</span>;
                   const cleanWord = part.replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, "");
                   if (!cleanWord) return <span key={index}>{part}</span>;
@@ -631,8 +703,8 @@ function UnitPractice({ unit, onBack }: UnitPracticeProps) {
                   return <span key={index}>{punctuationStart}<button type="button" className="practice-word-pick" onClick={() => openVocabularyPicker(cleanWord)} title={`Thêm "${cleanWord}" vào Từ vựng của tôi`}>{cleanWord}</button>{punctuationEnd}</span>;
                 })}
               </h3>
-              <p className="practice-word-pick-hint">Nhấn vào từ bạn chưa biết để thêm vào Từ vựng của tôi.</p>
-              {showIpa && sentence.ipa && <p><strong>IPA:</strong> {sentence.ipa}</p>}
+              {!isChunkStage && <p className="practice-word-pick-hint">Nhấn vào từ bạn chưa biết để thêm vào Từ vựng của tôi.</p>}
+              {showIpa && !isChunkStage && sentence.ipa && <p><strong>IPA:</strong> {sentence.ipa}</p>}
             </div>
           )}
         </section>
@@ -640,16 +712,12 @@ function UnitPractice({ unit, onBack }: UnitPracticeProps) {
         <div className="practice-focus-controls">
           <button className="practice-round-nav" type="button" onClick={() => goTo(currentIndex - 1)} disabled={currentIndex === 0} aria-label="Câu trước"><ArrowLeft size={20} /></button>
           <button className="practice-focus-action listen" type="button" onClick={playing ? pauseAudio : playAnswer}>
-            <kbd>Ctrl</kbd><kbd>Space</kbd>{playing ? <Pause size={18} /> : <Volume2 size={18} />} <span>{playing ? "Tạm dừng" : paused ? "Nghe tiếp" : "Phát âm"}</span>
+            <kbd>Ctrl</kbd>{playing ? <Pause size={18} /> : <Volume2 size={18} />} <span>{playing ? "Tạm dừng" : paused ? "Nghe tiếp" : "Phát âm"}</span>
           </button>
-          <button className="practice-focus-action" type="button" onClick={() => setShowAnswer(value => !value)}><kbd>Alt</kbd><kbd>A</kbd>{showAnswer ? <EyeOff size={18} /> : <Eye size={18} />} <span>{showAnswer ? "Ẩn đáp án" : "Hiện đáp án"}</span></button>
-          <button className="practice-focus-action" type="button" onClick={resetAnswer}><kbd>Ctrl</kbd><kbd>Alt</kbd><RotateCcw size={18} /><span>Làm lại</span></button>
-          <button className="practice-focus-action primary" type="button" onClick={() => {
-            if (!checked && !showAnswer) handleCheck();
-            else if (currentIndex === total - 1) setShowSummary(true);
-            else goTo(currentIndex + 1);
-          }}>
-            <kbd>Enter</kbd><span>{checked || showAnswer ? (currentIndex === total - 1 ? "Hoàn thành" : "Tiếp tục") : "Kiểm tra"}</span> <ArrowRight size={18} />
+          <button className="practice-focus-action" type="button" onClick={() => setShowAnswer(value => !value)}><kbd>Alt</kbd>{showAnswer ? <EyeOff size={18} /> : <Eye size={18} />} <span>{showAnswer ? "Ẩn đáp án" : "Hiện đáp án"}</span></button>
+          <button className="practice-focus-action" type="button" onClick={resetAnswer}><RotateCcw size={18} /><span>Làm lại</span></button>
+          <button className="practice-focus-action primary" type="button" onClick={advancePractice}>
+            <kbd>Enter</kbd><span>{!checked && !showAnswer ? "Kiểm tra" : isChunkStage ? "Cụm tiếp theo" : currentIndex === total - 1 ? "Hoàn thành" : "Tiếp tục"}</span> <ArrowRight size={18} />
           </button>
           <button className="practice-round-nav" type="button" onClick={() => currentIndex === total - 1 ? setShowSummary(true) : goTo(currentIndex + 1)} aria-label="Câu tiếp theo"><ArrowRight size={20} /></button>
         </div>
@@ -667,7 +735,7 @@ function UnitPractice({ unit, onBack }: UnitPracticeProps) {
             </div>
             <label className="practice-settings-section-label">Tốc độ phát</label>
             <div className="practice-settings-speed" role="group" aria-label="Tốc độ phát">
-              {[0.8, 1, 1.2].map(value => (
+              {[0.5, 0.8, 1, 2].map(value => (
                 <button key={value} type="button" className={speed === value ? "active" : ""} onClick={() => { stopAudio(); setSpeed(value); }}>{value}×</button>
               ))}
             </div>
@@ -679,6 +747,17 @@ function UnitPractice({ unit, onBack }: UnitPracticeProps) {
               <label className="practice-settings-option">
                 <span><Eye size={18}/> Hiển thị phiên âm IPA</span>
                 <input type="checkbox" checked={showIpa} onChange={event => setShowIpa(event.target.checked)} />
+              </label>
+              <label className="practice-settings-option">
+                <span><EyeOff size={18}/> Ẩn tiếng Việt (nghe và nhập lại)</span>
+                <input type="checkbox" checked={hideVietnamese} onChange={event => {
+                  setHideVietnamese(event.target.checked);
+                  setChunkIndex(0);
+                  setAnswer("");
+                  setChecked(false);
+                  setShowAnswer(false);
+                  stopAudio();
+                }} />
               </label>
             </div>
             <label className="practice-settings-section-label">Giọng đọc</label>
@@ -695,7 +774,7 @@ function UnitPractice({ unit, onBack }: UnitPracticeProps) {
               </div>
             </div>
             <div className="practice-settings-footer">
-              <button type="button" onClick={() => { setSpeed(1); setVoiceType("US"); setFontScale(100); setAutoSpeak(false); setShowIpa(true); }}>Đặt lại cài đặt gốc</button>
+              <button type="button" onClick={() => { setSpeed(1); setVoiceType("US"); setFontScale(100); setAutoSpeak(false); setShowIpa(true); setHideVietnamese(false); setChunkIndex(0); setAnswer(""); setChecked(false); setShowAnswer(false); }}>Đặt lại cài đặt gốc</button>
               <button type="button" className="primary" onClick={() => setShowSettings(false)}>Xong</button>
             </div>
           </section>
