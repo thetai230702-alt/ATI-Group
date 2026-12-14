@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft, ArrowRight, Volume2, Pause, Eye, EyeOff,
   CheckCircle2, RotateCcw, BookmarkPlus, X, List,
-  Settings2, Maximize, Minimize,
+  Settings2, Maximize, Minimize, Star, TrendingUp, Flame,
 } from "lucide-react";
 import type { Unit } from "../types/unit";
 import { auth, db } from "../firebase";
@@ -25,6 +25,31 @@ function normalizeText(value: string) {
 interface VocabularyChunk {
   phrase: string;
   meaning: string;
+  kind: "vocabulary" | "fragment";
+}
+
+type PracticeDifficulty = "basic" | "intermediate" | "advanced";
+const DIFFICULTY_STORAGE_KEY = "ati-unit-practice-difficulty-v1";
+
+function readPracticeDifficulty(): PracticeDifficulty {
+  try {
+    const value = localStorage.getItem(DIFFICULTY_STORAGE_KEY);
+    return value === "intermediate" || value === "advanced" ? value : "basic";
+  } catch {
+    return "basic";
+  }
+}
+
+function getInitialPracticeStage(
+  difficulty: PracticeDifficulty,
+  vocabulary: VocabularyChunk[],
+  fragments: VocabularyChunk[],
+): "vocabulary" | "fragment" | "sentence" {
+  if (difficulty === "advanced") return "sentence";
+  if (difficulty === "intermediate") return vocabulary.length || fragments.length ? "vocabulary" : "sentence";
+  if (vocabulary.length) return "vocabulary";
+  if (fragments.length) return "fragment";
+  return "sentence";
 }
 
 /**
@@ -45,7 +70,9 @@ function parseVocabularyChunks(value: string, englishSentence: string): Vocabula
       if (separator < 0) return null;
       const left = raw.slice(0, separator).trim();
       const meaning = raw.slice(separator + 1).trim();
-      // Bỏ nhãn từ loại như (v), (n), (phrase) khỏi cụm cần luyện.
+      const typeMatch = left.match(/\(([^)]*)\)\s*$/u);
+      const kind: VocabularyChunk["kind"] = /phrase|mảnh câu|chunk/i.test(typeMatch?.[1] ?? "") ? "fragment" : "vocabulary";
+      // Bỏ nhãn từ loại như (v), (n), (phrase) khỏi nội dung cần luyện.
       const phrase = left.replace(/\s*\([^)]*\)\s*$/u, "").trim();
       if (!phrase || !meaning) return null;
       const normalizedPhrase = normalizeText(phrase);
@@ -54,9 +81,27 @@ function parseVocabularyChunks(value: string, englishSentence: string): Vocabula
       const phrasePattern = new RegExp(`(^|\\s)${escaped}(?=$|\\s)`, "i");
       if (!phrasePattern.test(normalizedSentence)) return null;
       seen.add(normalizedPhrase);
-      return { phrase, meaning };
+      return { phrase, meaning, kind };
     })
     .filter((item): item is VocabularyChunk => item !== null);
+}
+
+
+
+function buildFallbackFragments(englishSentence: string, vietnameseSentence: string): VocabularyChunk[] {
+  const words = englishSentence.trim().match(/\\S+/g) ?? [];
+  if (words.length < 2) return [];
+  const groupSize = words.length <= 4 ? 2 : 3;
+  const fragments: VocabularyChunk[] = [];
+  for (let index = 0; index < words.length; index += groupSize) {
+    const phrase = words.slice(index, index + groupSize).join(" ");
+    fragments.push({
+      phrase,
+      meaning: `Dựa vào câu: ${vietnameseSentence}`,
+      kind: "fragment",
+    });
+  }
+  return fragments;
 }
 
 const START_DELAY = 180;
@@ -138,6 +183,8 @@ function UnitPractice({ unit, onBack }: UnitPracticeProps) {
   const [showIpa, setShowIpa] = useState(true);
   const [hideVietnamese, setHideVietnamese] = useState(false);
   const [chunkIndex, setChunkIndex] = useState(0);
+  const [difficulty, setDifficulty] = useState<PracticeDifficulty>(readPracticeDifficulty);
+  const [practiceStage, setPracticeStage] = useState<"vocabulary" | "fragment" | "sentence">("vocabulary");
   const [voiceType, setVoiceType] = useState<"US" | "UK">("US");
   const [playing, setPlaying] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -162,13 +209,22 @@ function UnitPractice({ unit, onBack }: UnitPracticeProps) {
   const sentence = unit.sentences[currentIndex];
   const total = unit.sentences.length;
   const targetAnswer = sentence?.english ?? "";
-  const vocabularyChunks = parseVocabularyChunks(sentence?.vocabulary ?? "", targetAnswer);
-  // Khi bật ẩn tiếng Việt, bỏ qua bước học cụm và chuyển thẳng sang nghe - chép cả câu.
-  const isChunkStage = !hideVietnamese && chunkIndex < vocabularyChunks.length;
+  const parsedChunks = parseVocabularyChunks(sentence?.vocabulary ?? "", targetAnswer);
+  const vocabularyChunks = parsedChunks.filter(item => item.kind === "vocabulary");
+  const taggedFragmentChunks = parsedChunks.filter(item => item.kind === "fragment");
+  const fragmentChunks = taggedFragmentChunks.length
+    ? taggedFragmentChunks
+    : buildFallbackFragments(targetAnswer, sentence?.vietnamese ?? "");
+  const intermediateChunks = parsedChunks;
+  const activeStageChunks = difficulty === "basic"
+    ? practiceStage === "vocabulary" ? vocabularyChunks : practiceStage === "fragment" ? fragmentChunks : []
+    : difficulty === "intermediate" && practiceStage === "vocabulary" ? intermediateChunks : [];
+  // Dictation mode and advanced mode always practise the complete sentence.
+  const isChunkStage = !hideVietnamese && activeStageChunks.length > 0 && practiceStage !== "sentence";
   const activeTargetAnswer = isChunkStage
-    ? vocabularyChunks[chunkIndex]?.phrase ?? targetAnswer
+    ? activeStageChunks[chunkIndex]?.phrase ?? targetAnswer
     : targetAnswer;
-  const activeChunk = isChunkStage ? vocabularyChunks[chunkIndex] : null;
+  const activeChunk = isChunkStage ? activeStageChunks[chunkIndex] : null;
   const hasTypedAnswer = answer.trim().length > 0;
   const isCorrect = hasTypedAnswer && normalizeText(answer) === normalizeText(activeTargetAnswer);
   const typedWords = answer.split(" ");
@@ -200,6 +256,7 @@ function UnitPractice({ unit, onBack }: UnitPracticeProps) {
     setShowAnswer(false);
     setChecked(false);
     setChunkIndex(0);
+    setPracticeStage(getInitialPracticeStage(difficulty, vocabularyChunks, fragmentChunks));
     setPlaying(false);
     setPaused(false);
     setAudioMessage("");
@@ -212,7 +269,7 @@ function UnitPractice({ unit, onBack }: UnitPracticeProps) {
       wordInputRefs.current[0]?.focus({ preventScroll: true });
     }, 80);
     return () => window.clearTimeout(focusTimer);
-  }, [currentIndex, unit.unitNumber, hideVietnamese]);
+  }, [currentIndex, unit.unitNumber, hideVietnamese, difficulty]);
 
   function stopAudio() {
     runIdRef.current += 1;
@@ -484,7 +541,16 @@ function UnitPractice({ unit, onBack }: UnitPracticeProps) {
     }
     if (isChunkStage) {
       stopAudio();
-      setChunkIndex(index => index + 1);
+      const isLastChunkInStage = chunkIndex >= activeStageChunks.length - 1;
+      if (!isLastChunkInStage) {
+        setChunkIndex(index => index + 1);
+      } else if (difficulty === "basic" && practiceStage === "vocabulary" && fragmentChunks.length > 0) {
+        setPracticeStage("fragment");
+        setChunkIndex(0);
+      } else {
+        setPracticeStage("sentence");
+        setChunkIndex(0);
+      }
       setAnswer("");
       setChecked(false);
       setShowAnswer(false);
@@ -499,6 +565,7 @@ function UnitPractice({ unit, onBack }: UnitPracticeProps) {
     stopAudio();
     setCurrentIndex(0);
     setChunkIndex(0);
+    setPracticeStage(getInitialPracticeStage(difficulty, vocabularyChunks, fragmentChunks));
     setAnswer("");
     setChecked(false);
     setShowAnswer(false);
@@ -604,7 +671,7 @@ function UnitPractice({ unit, onBack }: UnitPracticeProps) {
 
         <section className="practice-focus-card" style={{ "--practice-font-scale": fontScale / 100 } as import("react").CSSProperties}>
           <div className="practice-focus-prompt-label">
-            {hideVietnamese ? "NGHE CÂU TIẾNG ANH VÀ NHẬP LẠI" : isChunkStage ? `HỌC CỤM TỪ ${chunkIndex + 1}/${vocabularyChunks.length}` : "DỊCH CÂU SAU SANG TIẾNG ANH"}
+            {hideVietnamese ? "NGHE CÂU TIẾNG ANH VÀ NHẬP LẠI" : isChunkStage ? `${practiceStage === "fragment" ? "HỌC MẢNH CÂU" : "HỌC TỪ VỰNG"} ${chunkIndex + 1}/${activeStageChunks.length}` : "DỊCH CÂU SAU SANG TIẾNG ANH"}
           </div>
           {!hideVietnamese && (
             <div className="practice-focus-prompt">
@@ -619,14 +686,14 @@ function UnitPractice({ unit, onBack }: UnitPracticeProps) {
           )}
           <div className="practice-focus-divider" />
 
-          {!hideVietnamese && vocabularyChunks.length > 0 && (
+          {!hideVietnamese && (vocabularyChunks.length > 0 || fragmentChunks.length > 0) && (
             <div className="practice-chunk-progress" aria-live="polite">
-              {isChunkStage ? `Cụm ${chunkIndex + 1}/${vocabularyChunks.length} · Sau đó luyện toàn bộ câu` : "Bước cuối · Ghép và nhập toàn bộ câu"}
+              {isChunkStage ? `${practiceStage === "fragment" ? "Mảnh câu" : "Từ vựng"} ${chunkIndex + 1}/${activeStageChunks.length} · ${difficulty === "basic" && practiceStage === "vocabulary" && fragmentChunks.length ? "Tiếp theo: mảnh câu" : "Sau đó luyện toàn bộ câu"}` : "Bước cuối · Nhập toàn bộ câu"}
             </div>
           )}
           <div className="practice-focus-input-wrap practice-letter-input-wrap practice-word-slots-wrap">
             <label id="practice-sentence-answer-label">
-              {isChunkStage ? "NHẬP LẠI CỤM TỪ" : hideVietnamese ? "NHẬP LẠI CÂU BẠN NGHE ĐƯỢC" : "CÂU TRẢ LỜI TIẾNG ANH"}
+              {isChunkStage ? (practiceStage === "fragment" ? "NHẬP LẠI MẢNH CÂU" : "NHẬP LẠI TỪ VỰNG") : hideVietnamese ? "NHẬP LẠI CÂU BẠN NGHE ĐƯỢC" : "CÂU TRẢ LỜI TIẾNG ANH"}
             </label>
             <div className="practice-word-slots" role="group" aria-labelledby="practice-sentence-answer-label">
               {targetWords.map((targetWord, index) => {
@@ -692,7 +759,7 @@ function UnitPractice({ unit, onBack }: UnitPracticeProps) {
 
           {showAnswer && (
             <div className="practice-inline-answer">
-              <span>{isChunkStage ? "ĐÁP ÁN CỤM TỪ" : "ĐÁP ÁN TIẾNG ANH THAM KHẢO"}</span>
+              <span>{isChunkStage ? (practiceStage === "fragment" ? "ĐÁP ÁN MẢNH CÂU" : "ĐÁP ÁN TỪ VỰNG") : "ĐÁP ÁN TIẾNG ANH THAM KHẢO"}</span>
               <h3 className="practice-selectable-answer">
                 {activeTargetAnswer.split(/(\s+)/).map((part, index) => {
                   if (!part.trim()) return <span key={index}>{part}</span>;
@@ -717,7 +784,7 @@ function UnitPractice({ unit, onBack }: UnitPracticeProps) {
           <button className="practice-focus-action" type="button" onClick={() => setShowAnswer(value => !value)}><kbd>Alt</kbd>{showAnswer ? <EyeOff size={18} /> : <Eye size={18} />} <span>{showAnswer ? "Ẩn đáp án" : "Hiện đáp án"}</span></button>
           <button className="practice-focus-action" type="button" onClick={resetAnswer}><RotateCcw size={18} /><span>Làm lại</span></button>
           <button className="practice-focus-action primary" type="button" onClick={advancePractice}>
-            <kbd>Enter</kbd><span>{!checked && !showAnswer ? "Kiểm tra" : isChunkStage ? "Cụm tiếp theo" : currentIndex === total - 1 ? "Hoàn thành" : "Tiếp tục"}</span> <ArrowRight size={18} />
+            <kbd>Enter</kbd><span>{!checked && !showAnswer ? "Kiểm tra" : isChunkStage ? (chunkIndex < activeStageChunks.length - 1 ? "Tiếp tục" : difficulty === "basic" && practiceStage === "vocabulary" && fragmentChunks.length ? "Sang mảnh câu" : "Luyện cả câu") : currentIndex === total - 1 ? "Hoàn thành" : "Tiếp tục"}</span> <ArrowRight size={18} />
           </button>
           <button className="practice-round-nav" type="button" onClick={() => currentIndex === total - 1 ? setShowSummary(true) : goTo(currentIndex + 1)} aria-label="Câu tiếp theo"><ArrowRight size={20} /></button>
         </div>
@@ -732,6 +799,36 @@ function UnitPractice({ unit, onBack }: UnitPracticeProps) {
             <div className="practice-settings-head">
               <h2 id="practice-settings-title">Cài đặt luyện tập</h2>
               <button type="button" onClick={() => setShowSettings(false)} aria-label="Đóng cài đặt"><X size={20}/></button>
+            </div>
+            <label className="practice-settings-section-label">Độ khó</label>
+            <div className="practice-difficulty-options" role="group" aria-label="Chọn độ khó luyện tập">
+              <button type="button" className={`practice-difficulty-card ${difficulty === "basic" ? "selected" : ""}`} onClick={() => {
+                setDifficulty("basic");
+                localStorage.setItem(DIFFICULTY_STORAGE_KEY, "basic");
+                setPracticeStage(getInitialPracticeStage("basic", vocabularyChunks, fragmentChunks));
+                setChunkIndex(0); setAnswer(""); setChecked(false); setShowAnswer(false); stopAudio();
+              }} aria-pressed={difficulty === "basic"}>
+                <span className="practice-difficulty-icon"><Star size={23}/></span>
+                <span className="practice-difficulty-copy"><strong>Cơ bản</strong><small>Từ vựng → Mảnh câu → Câu hoàn chỉnh</small></span>
+              </button>
+              <button type="button" className={`practice-difficulty-card ${difficulty === "intermediate" ? "selected" : ""}`} onClick={() => {
+                setDifficulty("intermediate");
+                localStorage.setItem(DIFFICULTY_STORAGE_KEY, "intermediate");
+                setPracticeStage(getInitialPracticeStage("intermediate", vocabularyChunks, fragmentChunks));
+                setChunkIndex(0); setAnswer(""); setChecked(false); setShowAnswer(false); stopAudio();
+              }} aria-pressed={difficulty === "intermediate"}>
+                <span className="practice-difficulty-icon"><TrendingUp size={23}/></span>
+                <span className="practice-difficulty-copy"><strong>Trung cấp</strong><small>Từ vựng → Câu hoàn chỉnh</small></span>
+              </button>
+              <button type="button" className={`practice-difficulty-card ${difficulty === "advanced" ? "selected" : ""}`} onClick={() => {
+                setDifficulty("advanced");
+                localStorage.setItem(DIFFICULTY_STORAGE_KEY, "advanced");
+                setPracticeStage("sentence");
+                setChunkIndex(0); setAnswer(""); setChecked(false); setShowAnswer(false); stopAudio();
+              }} aria-pressed={difficulty === "advanced"}>
+                <span className="practice-difficulty-icon"><Flame size={23}/></span>
+                <span className="practice-difficulty-copy"><strong>Nâng cao</strong><small>Câu hoàn chỉnh</small></span>
+              </button>
             </div>
             <label className="practice-settings-section-label">Tốc độ phát</label>
             <div className="practice-settings-speed" role="group" aria-label="Tốc độ phát">
@@ -774,7 +871,13 @@ function UnitPractice({ unit, onBack }: UnitPracticeProps) {
               </div>
             </div>
             <div className="practice-settings-footer">
-              <button type="button" onClick={() => { setSpeed(1); setVoiceType("US"); setFontScale(100); setAutoSpeak(false); setShowIpa(true); setHideVietnamese(false); setChunkIndex(0); setAnswer(""); setChecked(false); setShowAnswer(false); }}>Đặt lại cài đặt gốc</button>
+              <button type="button" onClick={() => {
+                setSpeed(1); setVoiceType("US"); setFontScale(100); setAutoSpeak(false); setShowIpa(true); setHideVietnamese(false);
+                setDifficulty("basic");
+                try { localStorage.setItem(DIFFICULTY_STORAGE_KEY, "basic"); } catch { /* Keep current session setting. */ }
+                setPracticeStage(getInitialPracticeStage("basic", vocabularyChunks, fragmentChunks));
+                setChunkIndex(0); setAnswer(""); setChecked(false); setShowAnswer(false); stopAudio();
+              }}>Đặt lại cài đặt gốc</button>
               <button type="button" className="primary" onClick={() => setShowSettings(false)}>Xong</button>
             </div>
           </section>
