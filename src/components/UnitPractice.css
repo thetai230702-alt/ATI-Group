@@ -1866,3 +1866,174 @@
   .practice-answer-panel .practice-analysis-pos{font-size:10px}
   .practice-answer-panel-translation{font-size:clamp(20px,5vw,29px)}
 }
+
+
+/* ATI viewport-fit refinement: keep the exercise centered without page scrolling.
+   The global app header remains visible; the practice workspace fills the remaining viewport. */
+.practice-page.practice-focus-mode{
+  --ati-brand:#0878bd;
+  --ati-brand-deep:#07558c;
+  --ati-brand-soft:#e8f4fb;
+  --ati-brand-line:#a9d1e8;
+  height:calc(100dvh - 108px);
+  min-height:540px;
+  max-height:calc(100dvh - 108px);
+  padding:0 14px 10px !important;
+  overflow:hidden !important;
+  background:linear-gradient(145deg,#f3f9fd 0%,#ffffff 52%,#edf6fc 100%) !important;
+  border:1px solid var(--ati-brand-line) !important;
+  box-shadow:0 8px 26px rgba(7,85,140,.10),inset 0 1px 0 #fff !important;
+}
+.practice-page.practice-focus-mode .practice-focus-header{
+  flex:0 0 auto;
+  margin-top:7px !important;
+  min-height:68px !important;
+  padding:8px 14px !important;
+  border-color:#c4dfef !important;
+  background:linear-gradient(105deg,#fafdff 0%,#e8f4fb 55%,#dceefa 100%) !important;
+}
+.practice-page.practice-focus-mode > .practice-focus-stage{
+  flex:1 1 auto !important;
+  height:calc(100% - 78px);
+  min-height:0 !important;
+  margin:8px 0 0 !important;
+  padding:12px 18px 94px !important;
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:center !important;
+  align-items:center !important;
+  gap:clamp(8px,2vh,20px) !important;
+  overflow:hidden !important;
+  border:4px solid var(--ati-brand-line) !important;
+  border-radius:25px !important;
+  background:linear-gradient(180deg,#ffffff 0%,#fbfdff 100%) !important;
+  box-shadow:0 5px 18px rgba(7,85,140,.08),inset 0 0 0 1px #fff !important;
+}
+.practice-page.practice-focus-mode .practice-focus-topline{
+  flex:0 0 auto;
+  min-height:54px !important;
+  align-items:center !important;
+}
+.practice-page.practice-focus-mode .practice-focus-level,
+.practice-page.practice-focus-mode .practice-focus-prompt-label{
+  border-color:#c5e1f1 !important;
+  background:linear-gradient(180deg,#eef8fe,#dceefa) !important;
+  color:var(--ati-brand-deep) !important;
+}
+.practice-page.practice-focus-mode .practice-focus-stats>span{
+  background:linear-gradient(145deg,#1689ca,#0866a5) !important;
+  color:#fff !important;
+  box-shadow:0 5px 13px rgba(7,85,140,.18) !important;
+}
+.practice-page.practice-focus-mode .practice-focus-stats>span+span{
+  background:linear-gradient(145deg,#e5f3fb,#c8e4f5) !important;
+  color:var(--ati-brand-deep) !important;
+}
+.practice-page.practice-focus-mode .practice-focus-card{
+  flex:1 1 auto !important;
+  min-height:0 !important;
+  width:min(100%,1000px) !important;
+  margin:0 auto !important;
+  padding:8px 18px !important;
+  justify-content:center !important;
+  gap:clamp(8px,1.5vh,16px);
+}
+.practice-page.practice-focus-mode .practice-focus-prompt{
+  color:#123f63 !important;
+}
+.practice-page.practice-focus-mode .practice-focus-divider{
+  background:#c9dfed !important;
+}
+.practice-page.practice-focus-mode .practice-word-slot{
+  border-bottom-color:#1679b8 !important;
+  color:#123f63 !important;
+}
+.practice-page.practice-focus-mode .practice-word-slot:focus{
+  border-bottom-color:#07558c !important;
+  background:linear-gradient(180deg,transparent 68%,rgba(22,121,184,.10)) !important;
+}
+.practice-page.practice-focus-mode .practice-focus-controls{
+  border-color:#c5dfef !important;
+  background:rgba(248,252,255,.97) !important;
+  box-shadow:0 7px 22px rgba(7,85,140,.14),inset 0 1px 0 #fff !important;
+}
+.practice-page.practice-focus-mode .practice-round-nav,
+.practice-page.practice-focus-mode .practice-focus-action{
+  border-color:#c7deed !important;
+  color:#155b89 !important;
+  background:linear-gradient(180deg,#fff,#f1f8fd) !important;
+}
+.practice-page.practice-focus-mode .practice-focus-action.primary{
+  border-color:#0878bd !important;
+  background:linear-gradient(180deg,#fafdff,#e5f3fb) !important;
+  color:#07558c !important;
+  box-shadow:0 0 0 2px #d9edf9,0 3px 9px rgba(7,85,140,.13) !important;
+}
+.practice-page.practice-focus-mode .practice-focus-action kbd{
+  border-color:#c6dce9 !important;
+  color:#164f76 !important;
+  background:#fff !important;
+}
+.practice-page.practice-focus-mode .practice-focus-action svg{
+  color:#0878bd !important;
+}
+.practice-page.practice-focus-mode .practice-answer-panel{
+  border-color:#b8d9ed !important;
+  background:rgba(249,253,255,.98) !important;
+  box-shadow:0 12px 34px rgba(7,85,140,.18),inset 0 1px 0 #fff !important;
+}
+.practice-page.practice-focus-mode .practice-answer-panel-label{
+  color:#176b9f !important;
+}
+.practice-page.practice-focus-mode .practice-answer-panel-close{
+  color:#155b89 !important;
+}
+.practice-page.practice-focus-mode .practice-answer-panel-close:hover{
+  background:#e3f1fa !important;
+}
+@media(max-height:700px) and (min-width:701px){
+  .practice-page.practice-focus-mode{
+    height:calc(100dvh - 102px);
+    min-height:0;
+    max-height:calc(100dvh - 102px);
+  }
+  .practice-page.practice-focus-mode .practice-focus-header{min-height:58px !important}
+  .practice-page.practice-focus-mode > .practice-focus-stage{
+    padding:6px 14px 82px !important;
+    gap:5px !important;
+  }
+  .practice-page.practice-focus-mode .practice-focus-card{padding:4px 12px !important}
+  .practice-page.practice-focus-mode .practice-focus-prompt{font-size:clamp(25px,3.2vw,40px)}
+}
+@media(max-width:700px){
+  .practice-page.practice-focus-mode{
+    height:calc(100dvh - 76px);
+    min-height:0;
+    max-height:calc(100dvh - 76px);
+    padding:0 7px 7px !important;
+    border-radius:17px !important;
+  }
+  .practice-page.practice-focus-mode .practice-focus-header{
+    min-height:58px !important;
+    margin-top:5px !important;
+    padding:6px 8px !important;
+  }
+  .practice-page.practice-focus-mode > .practice-focus-stage{
+    height:calc(100% - 65px);
+    margin-top:6px !important;
+    padding:8px 7px 84px !important;
+    gap:7px !important;
+    border-width:3px !important;
+    border-radius:18px !important;
+  }
+  .practice-page.practice-focus-mode .practice-focus-topline{min-height:46px !important}
+  .practice-page.practice-focus-mode .practice-focus-card{
+    padding:5px 3px !important;
+  }
+  .practice-page.practice-focus-mode .practice-focus-prompt{
+    font-size:clamp(24px,7vw,34px) !important;
+  }
+  .practice-page.practice-focus-mode .practice-focus-controls{
+    bottom:max(8px,env(safe-area-inset-bottom)) !important;
+  }
+}

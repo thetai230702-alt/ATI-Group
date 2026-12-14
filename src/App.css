@@ -3013,3 +3013,80 @@ body { background: var(--ati-bg); color: var(--ati-ink); }
   background: #20364a;
   border-color: #35516a;
 }
+
+
+/* ATI FIXED VIEWPORT — sentence practice occupies the space below the fixed topbar.
+   Scope all overflow/height rules to the practice route so other modules are unaffected. */
+html:has(.practice-page.practice-focus-mode),
+body:has(.practice-page.practice-focus-mode),
+#root:has(.practice-page.practice-focus-mode) {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden !important;
+}
+body:has(.practice-page.practice-focus-mode) {
+  height: 100dvh;
+  overscroll-behavior: none;
+}
+.app-container:has(.practice-page.practice-focus-mode) {
+  height: 100dvh;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+.main-content:has(.practice-page.practice-focus-mode) {
+  height: 100dvh !important;
+  min-height: 0 !important;
+  max-height: 100dvh !important;
+  padding-top: 88px !important;
+  padding-bottom: 0 !important;
+  overflow: hidden !important;
+  overscroll-behavior: none;
+}
+.page-content:has(.practice-page.practice-focus-mode) {
+  height: calc(100dvh - 88px) !important;
+  min-height: 0 !important;
+  max-height: calc(100dvh - 88px) !important;
+  padding: 0 2px !important;
+  margin: 0 auto !important;
+  overflow: hidden !important;
+}
+.page-content:has(.practice-page.practice-focus-mode) > .practice-page.practice-focus-mode {
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+  margin: 0 auto !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+/* Prevent flex children from expanding the viewport and creating a document scrollbar. */
+.practice-page.practice-focus-mode,
+.practice-page.practice-focus-mode > .practice-focus-stage {
+  min-height: 0 !important;
+}
+.practice-page.practice-focus-mode > .practice-focus-stage {
+  flex: 1 1 0 !important;
+  height: auto !important;
+  max-height: none !important;
+}
+.practice-page.practice-focus-mode .practice-focus-card {
+  min-height: 0 !important;
+}
+
+/* The unit list/map may scroll inside its own panel; the page itself never scrolls. */
+.practice-page.practice-focus-mode .practice-focus-map {
+  max-height: min(32dvh, 260px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Header height follows the responsive topbar height used by the app shell. */
+@media (max-width: 700px) {
+  .main-content:has(.practice-page.practice-focus-mode) {
+    padding-top: 78px !important;
+  }
+  .page-content:has(.practice-page.practice-focus-mode) {
+    height: calc(100dvh - 78px) !important;
+    max-height: calc(100dvh - 78px) !important;
+  }
+}

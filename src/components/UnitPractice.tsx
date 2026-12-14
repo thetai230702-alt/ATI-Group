@@ -239,6 +239,9 @@ function UnitPractice({ unit, onBack }: UnitPracticeProps) {
   const activeChunk = isChunkStage ? activeStageChunks[chunkIndex] : null;
   const hasTypedAnswer = answer.trim().length > 0;
   const isCorrect = hasTypedAnswer && normalizeText(answer) === normalizeText(activeTargetAnswer);
+  // Once the full sentence is correct, the analysis panel already shows its Vietnamese meaning.
+  // Hide the original prompt to avoid displaying the same translation twice.
+  const showTranslationPrompt = !hideVietnamese && !(checked && isCorrect && !isChunkStage);
   const typedWords = answer.split(" ");
   const targetWords = activeTargetAnswer.trim().split(/\s+/);
 
@@ -682,10 +685,12 @@ function UnitPractice({ unit, onBack }: UnitPracticeProps) {
         </div>
 
         <section className="practice-focus-card" style={{ "--practice-font-scale": fontScale / 100 } as import("react").CSSProperties}>
-          <div className="practice-focus-prompt-label">
-            {hideVietnamese ? "NGHE CÂU TIẾNG ANH VÀ NHẬP LẠI" : isChunkStage ? `${practiceStage === "fragment" ? "HỌC MẢNH CÂU" : "HỌC TỪ VỰNG"} ${chunkIndex + 1}/${activeStageChunks.length}` : "DỊCH CÂU SAU SANG TIẾNG ANH"}
-          </div>
-          {!hideVietnamese && (
+          {(hideVietnamese || showTranslationPrompt || isChunkStage) && (
+            <div className="practice-focus-prompt-label">
+              {hideVietnamese ? "NGHE CÂU TIẾNG ANH VÀ NHẬP LẠI" : isChunkStage ? `${practiceStage === "fragment" ? "HỌC MẢNH CÂU" : "HỌC TỪ VỰNG"} ${chunkIndex + 1}/${activeStageChunks.length}` : "DỊCH CÂU SAU SANG TIẾNG ANH"}
+            </div>
+          )}
+          {showTranslationPrompt && (
             <div className="practice-focus-prompt">
               {isChunkStage ? activeChunk?.meaning : sentence.vietnamese}
             </div>
@@ -698,7 +703,7 @@ function UnitPractice({ unit, onBack }: UnitPracticeProps) {
           )}
           <div className="practice-focus-divider" />
 
-          {!hideVietnamese && (vocabularyChunks.length > 0 || fragmentChunks.length > 0) && (
+          {showTranslationPrompt && (vocabularyChunks.length > 0 || fragmentChunks.length > 0) && (
             <div className="practice-chunk-progress" aria-live="polite">
               {isChunkStage ? `${practiceStage === "fragment" ? "Mảnh câu" : "Từ vựng"} ${chunkIndex + 1}/${activeStageChunks.length} · ${difficulty === "basic" && practiceStage === "vocabulary" && fragmentChunks.length ? "Tiếp theo: mảnh câu" : "Sau đó luyện toàn bộ câu"}` : "Bước cuối · Nhập toàn bộ câu"}
             </div>
