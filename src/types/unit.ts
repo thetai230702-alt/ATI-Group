@@ -5,6 +5,7 @@ export interface Sentence {
   english: string;
   ipa: string;
   vocabulary: string;
+  wordAnalysis?: Array<{ text: string; ipa: string; partOfSpeech: string }>;
 }
 
 export interface Unit {

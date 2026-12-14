@@ -165,6 +165,18 @@ function readUnitPracticeProgress(unitNumber: number): Record<number, boolean> {
   } catch { return {}; }
 }
 
+function getWordAnalysisTone(partOfSpeech: string): string {
+  if (/đại từ/i.test(partOfSpeech)) return "pronoun";
+  if (/động từ/i.test(partOfSpeech)) return "verb";
+  if (/mạo từ|từ hạn định/i.test(partOfSpeech)) return "article";
+  if (/danh từ/i.test(partOfSpeech)) return "noun";
+  if (/tính từ/i.test(partOfSpeech)) return "adjective";
+  if (/trạng từ/i.test(partOfSpeech)) return "adverb";
+  if (/giới từ/i.test(partOfSpeech)) return "preposition";
+  if (/liên từ/i.test(partOfSpeech)) return "conjunction";
+  return "other";
+}
+
 interface VocabularyTopicOption {
   id: string;
   name: string;
@@ -691,6 +703,25 @@ function UnitPractice({ unit, onBack }: UnitPracticeProps) {
               {isChunkStage ? `${practiceStage === "fragment" ? "Mảnh câu" : "Từ vựng"} ${chunkIndex + 1}/${activeStageChunks.length} · ${difficulty === "basic" && practiceStage === "vocabulary" && fragmentChunks.length ? "Tiếp theo: mảnh câu" : "Sau đó luyện toàn bộ câu"}` : "Bước cuối · Nhập toàn bộ câu"}
             </div>
           )}
+          {checked && isCorrect && !isChunkStage ? (
+            <div className="practice-correct-analysis" aria-live="polite">
+              <div className="practice-correct-analysis-words">
+                {(sentence.wordAnalysis?.length
+                  ? sentence.wordAnalysis
+                  : targetAnswer.trim().split(/\s+/).map(text => ({ text, ipa: "", partOfSpeech: "Từ loại khác" }))
+                ).map((word, index) => (
+                  <div className={`practice-analysis-word ${getWordAnalysisTone(word.partOfSpeech)}`} key={`${index}-${word.text}`}>
+                    <span className="practice-analysis-ipa">{word.ipa || " "}</span>
+                    <span className="practice-analysis-token">{word.text}</span>
+                    <span className="practice-analysis-underline" />
+                    <span className="practice-analysis-pos">{word.partOfSpeech}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="practice-analysis-translation">{sentence.vietnamese}</div>
+              <div className="practice-analysis-success"><CheckCircle2 size={17} /> Chính xác</div>
+            </div>
+          ) : (
           <div className="practice-focus-input-wrap practice-letter-input-wrap practice-word-slots-wrap">
             <label id="practice-sentence-answer-label">
               {isChunkStage ? (practiceStage === "fragment" ? "NHẬP LẠI MẢNH CÂU" : "NHẬP LẠI TỪ VỰNG") : hideVietnamese ? "NHẬP LẠI CÂU BẠN NGHE ĐƯỢC" : "CÂU TRẢ LỜI TIẾNG ANH"}
@@ -755,23 +786,51 @@ function UnitPractice({ unit, onBack }: UnitPracticeProps) {
               })}
             </div>
           </div>
+          )}
 
 
           {showAnswer && (
-            <div className="practice-inline-answer">
-              <span>{isChunkStage ? (practiceStage === "fragment" ? "ĐÁP ÁN MẢNH CÂU" : "ĐÁP ÁN TỪ VỰNG") : "ĐÁP ÁN TIẾNG ANH THAM KHẢO"}</span>
-              <h3 className="practice-selectable-answer">
-                {activeTargetAnswer.split(/(\s+)/).map((part, index) => {
-                  if (!part.trim()) return <span key={index}>{part}</span>;
-                  const cleanWord = part.replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, "");
-                  if (!cleanWord) return <span key={index}>{part}</span>;
-                  const punctuationStart = part.match(/^[^A-Za-z]+/)?.[0] ?? "";
-                  const punctuationEnd = part.match(/[^A-Za-z]+$/)?.[0] ?? "";
-                  return <span key={index}>{punctuationStart}<button type="button" className="practice-word-pick" onClick={() => openVocabularyPicker(cleanWord)} title={`Thêm "${cleanWord}" vào Từ vựng của tôi`}>{cleanWord}</button>{punctuationEnd}</span>;
-                })}
-              </h3>
+            <div className="practice-answer-panel" role="dialog" aria-label="Đáp án câu tiếng Anh">
+              <button type="button" className="practice-answer-panel-close" onClick={() => setShowAnswer(false)} aria-label="Đóng đáp án" title="Đóng">
+                <X size={19} />
+              </button>
+              <div className="practice-answer-panel-label">
+                {isChunkStage ? (practiceStage === "fragment" ? "ĐÁP ÁN MẢNH CÂU" : "ĐÁP ÁN TỪ VỰNG") : "ĐÁP ÁN THAM KHẢO"}
+              </div>
+              {!isChunkStage ? (
+                <div className="practice-answer-analysis-words">
+                  {(sentence.wordAnalysis?.length
+                    ? sentence.wordAnalysis
+                    : activeTargetAnswer.trim().split(/\\s+/).map(text => ({ text, ipa: "", partOfSpeech: "Từ loại khác" }))
+                  ).map((word, index) => {
+                    const cleanWord = word.text.replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, "");
+                    return (
+                      <div className={`practice-analysis-word ${getWordAnalysisTone(word.partOfSpeech)}`} key={`answer-${index}-${word.text}`}>
+                        <span className="practice-analysis-ipa">{showIpa ? (word.ipa || " ") : " "}</span>
+                        <button type="button" className="practice-analysis-token practice-answer-token-button" onClick={() => cleanWord && openVocabularyPicker(cleanWord)} title={cleanWord ? `Thêm "${cleanWord}" vào Từ vựng của tôi` : undefined}>
+                          {word.text}
+                        </button>
+                        <span className="practice-analysis-underline" />
+                        <span className="practice-analysis-pos">{word.partOfSpeech || "Từ loại khác"}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+              ) : (
+                <h3 className="practice-selectable-answer">
+                  {activeTargetAnswer.split(/(\\s+)/).map((part, index) => {
+                    if (!part.trim()) return <span key={index}>{part}</span>;
+                    const cleanWord = part.replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, "");
+                    if (!cleanWord) return <span key={index}>{part}</span>;
+                    const punctuationStart = part.match(/^[^A-Za-z]+/)?.[0] ?? "";
+                    const punctuationEnd = part.match(/[^A-Za-z]+$/)?.[0] ?? "";
+                    return <span key={index}>{punctuationStart}<button type="button" className="practice-word-pick" onClick={() => openVocabularyPicker(cleanWord)} title={`Thêm "${cleanWord}" vào Từ vựng của tôi`}>{cleanWord}</button>{punctuationEnd}</span>;
+                  })}
+                </h3>
+              )}
+              <div className="practice-answer-panel-translation">{sentence.vietnamese}</div>
               {!isChunkStage && <p className="practice-word-pick-hint">Nhấn vào từ bạn chưa biết để thêm vào Từ vựng của tôi.</p>}
-              {showIpa && !isChunkStage && sentence.ipa && <p><strong>IPA:</strong> {sentence.ipa}</p>}
+              {showIpa && !isChunkStage && sentence.ipa && <p className="practice-answer-panel-full-ipa"><strong>IPA cả câu:</strong> {sentence.ipa}</p>}
             </div>
           )}
         </section>
