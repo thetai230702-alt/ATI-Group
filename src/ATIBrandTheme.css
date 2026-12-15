@@ -1,0 +1,62 @@
+/* ATI Group olive identity — centralized brand layer */
+:root {
+  --ati-brand: #4E7C3A;
+  --ati-brand-dark: #3F672F;
+  --ati-brand-deep: #345526;
+  --ati-brand-light: #CDE8A8;
+  --ati-brand-soft: #EDF5E4;
+  --ati-brand-pale: #F8FBF3;
+  --ati-brand-border: #DCE9CE;
+  --ati-brand-ink: #263A20;
+  --ati-blue-950: #345526;
+  --ati-blue-800: #3F672F;
+  --ati-blue-700: #4E7C3A;
+  --ati-blue-600: #65964C;
+  --ati-blue-100: #EDF5E4;
+  --ati-blue-50: #F8FBF3;
+  --ati-ui-blue: #4E7C3A;
+  --ati-ui-blue-deep: #3F672F;
+  --ati-ui-blue-soft: #EDF5E4;
+  --ati-ink: #263A20;
+  --ati-ui-ink: #263A20;
+  --ati-line: #DCE9CE;
+  --ati-ui-border: #DCE9CE;
+  --ntt-green: #4E7C3A;
+  --ntt-green-dark: #3F672F;
+  --ntt-green-soft: #EDF5E4;
+  --grammar-brand: #4E7C3A;
+  --grammar-brand-dark: #3F672F;
+  --grammar-brand-soft: #EDF5E4;
+  --grammar-brand-pale: #F8FBF3;
+  accent-color: #4E7C3A;
+}
+body, .app-container { background: #F8FBF3; color: #263A20; }
+.topbar {
+  background: linear-gradient(108deg, #345526 0%, #4E7C3A 62%, #78A85D 100%) !important;
+  box-shadow: 0 7px 24px rgba(52,85,38,.18) !important;
+}
+.sidebar { border-right-color: #DCE9CE !important; }
+.sidebar :is(.module-heading, .menu-item.active) {
+  color: #3F672F !important; background: #EDF5E4 !important; border-color: #DCE9CE !important;
+}
+.sidebar .menu-icon { color: #4E7C3A !important; background: #F2F7EB !important; border-color: #E1EAD8 !important; }
+.sidebar .menu-item.active .menu-icon { color: #fff !important; background: #4E7C3A !important; border-color: #4E7C3A !important; }
+.page-content :is(button, a, [role="button"]):is(.primary, .primary-button, .btn-primary, .active, [aria-pressed="true"]) {
+  --brand-action: #4E7C3A;
+}
+.page-content :is(input,select,textarea):focus {
+  border-color: #78A85D !important;
+  box-shadow: 0 0 0 3px rgba(78,124,58,.14) !important;
+}
+.page-content :is(.practice-progress-fill, .units-progress-fill, .progress-fill, .checklist-progress-fill) {
+  background: linear-gradient(90deg,#CDE8A8,#4E7C3A) !important;
+}
+.page-content :is(.practice-question-number,.practice-answer-language,.practice-level-badge,.units-tag,.checklist-filter.active) {
+  color: #3F672F !important; background: #EDF5E4 !important; border-color: #DCE9CE !important;
+}
+.public-home { --ati-blue:#4E7C3A !important; --ati-deep:#345526 !important; }
+.public-hero { background: linear-gradient(115deg,#FBFDF8 0%,#F2F7EB 55%,#E8F1DE 100%) !important; }
+.public-primary-cta { background: linear-gradient(120deg,#4E7C3A,#3F672F) !important; box-shadow: 0 12px 24px rgba(78,124,58,.2) !important; }
+.auth-showcase { background: radial-gradient(ellipse at 22% 82%,rgba(205,232,168,.28),transparent 38%),linear-gradient(135deg,#fff 0%,#F8FBF3 52%,#EDF5E4 100%) !important; }
+.auth-showcase::before { background: repeating-linear-gradient(0deg,transparent 0 48px,rgba(78,124,58,.10) 49px,transparent 50px),repeating-linear-gradient(90deg,transparent 0 64px,rgba(78,124,58,.08) 65px,transparent 66px) !important; }
+.auth-showcase-grid { background: radial-gradient(circle at 16% 42%,#78A85D 0 3px,transparent 4px),radial-gradient(circle at 34% 28%,#78A85D 0 3px,transparent 4px),radial-gradient(circle at 52% 56%,#78A85D 0 3px,transparent 4px),radial-gradient(circle at 72% 34%,#78A85D 0 3px,transparent 4px),radial-gradient(circle at 86% 68%,#78A85D 0 3px,transparent 4px) !important; }

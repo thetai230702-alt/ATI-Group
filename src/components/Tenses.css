@@ -11,7 +11,7 @@
   gap: 16px;
   padding: 22px 24px;
   background: #fff;
-  border: 1px solid #dfe8f3;
+  border: 1px solid #E1EAD8;
   border-radius: 14px;
   box-shadow: 0 5px 18px rgba(27,65,111,.045);
 }
@@ -22,7 +22,7 @@
   width: 52px;
   height: 52px;
   color: #fff;
-  background: linear-gradient(145deg,#68a8e0,#247bc1);
+  background: linear-gradient(145deg,#68a8e0,#65964C);
   border-radius: 14px;
 }
 .tenses-eyebrow {
@@ -63,7 +63,7 @@
   padding: 7px 12px;
   color: #637b96;
   background: #fff;
-  border: 1px solid #dce6f2;
+  border: 1px solid #E1EAD8;
   border-radius: 8px;
   font-size: 11px;
   font-weight: 750;
@@ -81,20 +81,20 @@
 }
 .tenses-filters button.active {
   color: #fff;
-  background: linear-gradient(110deg,#15569a,#287bc1);
-  border-color: #216eae;
+  background: linear-gradient(110deg,#456F34,#65964C);
+  border-color: #4E7C3A;
 }
 .tenses-filters button.active span { color: #175d9c; background: #fff; }
 .tenses-expand-button:hover,.tenses-filters button:not(.active):hover {
   color: #175d9c;
   border-color: #aac7e5;
-  background: #f4f9ff;
+  background: #F8FBF3;
 }
 .tenses-list { display: flex; flex-direction: column; gap: 10px; }
 .tense-card {
   overflow: hidden;
   background: #fff;
-  border: 1px solid #dfe8f3;
+  border: 1px solid #E1EAD8;
   border-radius: 12px;
   box-shadow: 0 4px 14px rgba(27,65,111,.035);
 }
@@ -118,7 +118,7 @@
   width: 36px;
   height: 36px;
   color: #1c67a6;
-  background: #edf5ff;
+  background: #F2F7EB;
   border-radius: 9px;
   font-size: 11px;
   font-weight: 900;
@@ -183,12 +183,12 @@
   color: #526d89;
   font-size: 10px;
 }
-.tense-signals > strong svg { color: #287bc1; }
+.tense-signals > strong svg { color: #65964C; }
 .tense-signals > div { display: flex; flex-wrap: wrap; gap: 6px; }
 .tense-signals > div span {
   padding: 5px 9px;
   color: #28669c;
-  background: #edf5ff;
+  background: #F2F7EB;
   border: 1px solid #dceafa;
   border-radius: 20px;
   font-size: 10px;
@@ -196,8 +196,8 @@
 }
 .tense-example {
   padding: 12px 14px;
-  background: #f8fbff;
-  border-left: 3px solid #287bc1;
+  background: #FBFDF8;
+  border-left: 3px solid #65964C;
   border-radius: 0 9px 9px 0;
 }
 .tense-example strong { color: #173f69; font-size: 12px; }

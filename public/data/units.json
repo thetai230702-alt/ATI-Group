@@ -659,7 +659,7 @@
           {
             "text": "Nang",
             "ipa": "",
-            "partOfSpeech": "Từ loại khác"
+            "partOfSpeech": "Danh từ"
           },
           {
             "text": "University.",
@@ -1509,14 +1509,9 @@
             "partOfSpeech": "Từ loại khác"
           },
           {
-            "text": "a.",
-            "ipa": "/ə/",
-            "partOfSpeech": "Mạo từ"
-          },
-          {
-            "text": "m.",
-            "ipa": "/ɛm/",
-            "partOfSpeech": "Danh từ"
+            "text": "a.m.",
+            "ipa": "/ə/ /ɛm/",
+            "partOfSpeech": "Từ loại khác"
           }
         ]
       },
@@ -1757,13 +1752,8 @@
             "partOfSpeech": "Mạo từ"
           },
           {
-            "text": "part",
-            "ipa": "/pɑːt/",
-            "partOfSpeech": "Danh từ"
-          },
-          {
-            "text": "time",
-            "ipa": "/taɪm/",
+            "text": "part-time",
+            "ipa": "/pɑːt/ /taɪm/",
             "partOfSpeech": "Danh từ"
           },
           {
@@ -1962,7 +1952,7 @@
             "partOfSpeech": "Trạng từ"
           },
           {
-            "text": "2022",
+            "text": "2022.",
             "ipa": "",
             "partOfSpeech": "Từ loại khác"
           }
@@ -3658,14 +3648,9 @@
             "partOfSpeech": "Từ loại khác"
           },
           {
-            "text": "a.",
-            "ipa": "/ə/",
-            "partOfSpeech": "Mạo từ"
-          },
-          {
-            "text": "m.",
-            "ipa": "/ɛm/",
-            "partOfSpeech": "Danh từ"
+            "text": "a.m.",
+            "ipa": "/ə/ /ɛm/",
+            "partOfSpeech": "Từ loại khác"
           }
         ]
       },
@@ -4842,14 +4827,9 @@
             "partOfSpeech": "Từ loại khác"
           },
           {
-            "text": "a.",
-            "ipa": "/ə/",
-            "partOfSpeech": "Mạo từ"
-          },
-          {
-            "text": "m.",
-            "ipa": "/ɛm/",
-            "partOfSpeech": "Danh từ"
+            "text": "a.m.",
+            "ipa": "/ə/ /ɛm/",
+            "partOfSpeech": "Từ loại khác"
           }
         ]
       },
@@ -5171,12 +5151,7 @@
             "partOfSpeech": "Danh từ"
           },
           {
-            "text": "15",
-            "ipa": "",
-            "partOfSpeech": "Từ loại khác"
-          },
-          {
-            "text": "th.",
+            "text": "15th.",
             "ipa": "",
             "partOfSpeech": "Từ loại khác"
           }
@@ -5249,13 +5224,8 @@
             "partOfSpeech": "Từ loại khác"
           },
           {
-            "text": "p.",
-            "ipa": "/piː/",
-            "partOfSpeech": "Danh từ"
-          },
-          {
-            "text": "m.",
-            "ipa": "/ɛm/",
+            "text": "p.m.",
+            "ipa": "/piː/ /ɛm/",
             "partOfSpeech": "Danh từ"
           }
         ]
@@ -5303,13 +5273,8 @@
             "partOfSpeech": "Từ loại khác"
           },
           {
-            "text": "p.",
-            "ipa": "/piː/",
-            "partOfSpeech": "Danh từ"
-          },
-          {
-            "text": "m.",
-            "ipa": "/ɛm/",
+            "text": "p.m.",
+            "ipa": "/piː/ /ɛm/",
             "partOfSpeech": "Danh từ"
           }
         ]
@@ -5361,12 +5326,7 @@
             "partOfSpeech": "Danh từ"
           },
           {
-            "text": "20",
-            "ipa": "",
-            "partOfSpeech": "Từ loại khác"
-          },
-          {
-            "text": "th.",
+            "text": "20th.",
             "ipa": "",
             "partOfSpeech": "Từ loại khác"
           }
@@ -5420,14 +5380,9 @@
             "partOfSpeech": "Từ loại khác"
           },
           {
-            "text": "a.",
-            "ipa": "/ə/",
-            "partOfSpeech": "Mạo từ"
-          },
-          {
-            "text": "m.",
-            "ipa": "/ɛm/",
-            "partOfSpeech": "Danh từ"
+            "text": "a.m.",
+            "ipa": "/ə/ /ɛm/",
+            "partOfSpeech": "Từ loại khác"
           }
         ]
       },
@@ -5679,7 +5634,7 @@
             "partOfSpeech": "Trạng từ"
           },
           {
-            "text": "2023",
+            "text": "2023.",
             "ipa": "",
             "partOfSpeech": "Từ loại khác"
           }
@@ -6046,12 +6001,7 @@
             "partOfSpeech": "Danh từ"
           },
           {
-            "text": "2",
-            "ipa": "",
-            "partOfSpeech": "Từ loại khác"
-          },
-          {
-            "text": "nd.",
+            "text": "2nd.",
             "ipa": "",
             "partOfSpeech": "Từ loại khác"
           }
@@ -6085,7 +6035,7 @@
             "partOfSpeech": "Giới từ"
           },
           {
-            "text": "2000",
+            "text": "2000.",
             "ipa": "",
             "partOfSpeech": "Từ loại khác"
           }
@@ -10957,7 +10907,7 @@
           {
             "text": "others.",
             "ipa": "",
-            "partOfSpeech": "Từ loại khác"
+            "partOfSpeech": "Động từ"
           }
         ]
       },
@@ -11187,7 +11137,7 @@
           {
             "text": "older",
             "ipa": "",
-            "partOfSpeech": "Từ loại khác"
+            "partOfSpeech": "Danh từ"
           },
           {
             "text": "brother",
@@ -12524,7 +12474,7 @@
           {
             "text": "older",
             "ipa": "",
-            "partOfSpeech": "Từ loại khác"
+            "partOfSpeech": "Danh từ"
           },
           {
             "text": "brother",
@@ -13657,7 +13607,7 @@
           {
             "text": "best",
             "ipa": "",
-            "partOfSpeech": "Từ loại khác"
+            "partOfSpeech": "Danh từ"
           },
           {
             "text": "friend",
@@ -16795,7 +16745,7 @@
           {
             "text": "prices",
             "ipa": "",
-            "partOfSpeech": "Từ loại khác"
+            "partOfSpeech": "Động từ"
           },
           {
             "text": "are",
@@ -17149,7 +17099,7 @@
           {
             "text": "prices",
             "ipa": "",
-            "partOfSpeech": "Từ loại khác"
+            "partOfSpeech": "Động từ"
           },
           {
             "text": "and",
@@ -24172,7 +24122,7 @@
             "partOfSpeech": "Trạng từ"
           },
           {
-            "text": "2018",
+            "text": "2018.",
             "ipa": "",
             "partOfSpeech": "Từ loại khác"
           }
@@ -29040,13 +28990,8 @@
             "partOfSpeech": "Mạo từ"
           },
           {
-            "text": "full",
-            "ipa": "/ˈfʊl/",
-            "partOfSpeech": "Danh từ"
-          },
-          {
-            "text": "time",
-            "ipa": "/taɪm/",
+            "text": "full-time",
+            "ipa": "/ˈfʊl/ /taɪm/",
             "partOfSpeech": "Danh từ"
           },
           {
@@ -29667,7 +29612,7 @@
             "partOfSpeech": "Trạng từ"
           },
           {
-            "text": "2020",
+            "text": "2020.",
             "ipa": "",
             "partOfSpeech": "Từ loại khác"
           }
@@ -29723,7 +29668,7 @@
           {
             "text": "opportunities",
             "ipa": "",
-            "partOfSpeech": "Từ loại khác"
+            "partOfSpeech": "Danh từ"
           },
           {
             "text": "to",
@@ -31312,7 +31257,7 @@
           {
             "text": "days",
             "ipa": "",
-            "partOfSpeech": "Từ loại khác"
+            "partOfSpeech": "Danh từ"
           },
           {
             "text": "to",
@@ -32307,7 +32252,7 @@
           {
             "text": "made",
             "ipa": "",
-            "partOfSpeech": "Từ loại khác"
+            "partOfSpeech": "Tính từ"
           },
           {
             "text": "some",
@@ -32709,7 +32654,7 @@
           {
             "text": "days.",
             "ipa": "",
-            "partOfSpeech": "Từ loại khác"
+            "partOfSpeech": "Danh từ"
           }
         ]
       },
@@ -33096,14 +33041,9 @@
             "partOfSpeech": "Tính từ sở hữu"
           },
           {
-            "text": "r",
-            "ipa": "/ˈɑːr/",
-            "partOfSpeech": "Danh từ"
-          },
-          {
-            "text": "sum",
-            "ipa": "/sʌm/",
-            "partOfSpeech": "Danh từ"
+            "text": "résumé.",
+            "ipa": "",
+            "partOfSpeech": "Từ loại khác"
           }
         ]
       },
@@ -34396,14 +34336,9 @@
             "partOfSpeech": "Từ loại khác"
           },
           {
-            "text": "a.",
-            "ipa": "/ə/",
-            "partOfSpeech": "Mạo từ"
-          },
-          {
-            "text": "m.",
-            "ipa": "/ɛm/",
-            "partOfSpeech": "Danh từ"
+            "text": "a.m.",
+            "ipa": "/ə/ /ɛm/",
+            "partOfSpeech": "Từ loại khác"
           }
         ]
       },
@@ -34564,7 +34499,7 @@
           {
             "text": "days.",
             "ipa": "",
-            "partOfSpeech": "Từ loại khác"
+            "partOfSpeech": "Danh từ"
           }
         ]
       },
@@ -35044,7 +34979,7 @@
           {
             "text": "clients",
             "ipa": "",
-            "partOfSpeech": "Từ loại khác"
+            "partOfSpeech": "Động từ"
           },
           {
             "text": "and",
@@ -35843,13 +35778,8 @@
             "partOfSpeech": "Tính từ"
           },
           {
-            "text": "time",
-            "ipa": "/taɪm/",
-            "partOfSpeech": "Danh từ"
-          },
-          {
-            "text": "management",
-            "ipa": "/ˈmænɪdʒmənt/",
+            "text": "time-management",
+            "ipa": "/taɪm/ /ˈmænɪdʒmənt/",
             "partOfSpeech": "Danh từ"
           },
           {
@@ -36040,12 +35970,7 @@
             "partOfSpeech": "Giới từ / dấu hiệu nguyên mẫu"
           },
           {
-            "text": "Wi",
-            "ipa": "",
-            "partOfSpeech": "Danh từ"
-          },
-          {
-            "text": "Fi.",
+            "text": "Wi-Fi.",
             "ipa": "",
             "partOfSpeech": "Danh từ"
           }
@@ -37977,7 +37902,7 @@
           {
             "text": "can't",
             "ipa": "",
-            "partOfSpeech": "Từ loại khác"
+            "partOfSpeech": "Động từ"
           },
           {
             "text": "log",
@@ -39033,13 +38958,8 @@
             "partOfSpeech": "Từ loại khác"
           },
           {
-            "text": "p.",
-            "ipa": "/piː/",
-            "partOfSpeech": "Danh từ"
-          },
-          {
-            "text": "m.",
-            "ipa": "/ɛm/",
+            "text": "p.m.",
+            "ipa": "/piː/ /ɛm/",
             "partOfSpeech": "Danh từ"
           }
         ]
@@ -40329,13 +40249,8 @@
             "partOfSpeech": "Tính từ sở hữu"
           },
           {
-            "text": "long",
-            "ipa": "/lɒŋ/",
-            "partOfSpeech": "Danh từ"
-          },
-          {
-            "text": "term",
-            "ipa": "/tɜːm/",
+            "text": "long-term",
+            "ipa": "/lɒŋ/ /tɜːm/",
             "partOfSpeech": "Danh từ"
           },
           {
@@ -40874,7 +40789,7 @@
           {
             "text": "can't",
             "ipa": "",
-            "partOfSpeech": "Từ loại khác"
+            "partOfSpeech": "Động từ"
           },
           {
             "text": "hear",
@@ -40957,7 +40872,7 @@
           {
             "text": "clients",
             "ipa": "",
-            "partOfSpeech": "Từ loại khác"
+            "partOfSpeech": "Động từ"
           },
           {
             "text": "to",
@@ -41571,7 +41486,7 @@
           {
             "text": "made",
             "ipa": "",
-            "partOfSpeech": "Từ loại khác"
+            "partOfSpeech": "Tính từ"
           },
           {
             "text": "many",
@@ -41631,7 +41546,7 @@
           {
             "text": "days.",
             "ipa": "",
-            "partOfSpeech": "Từ loại khác"
+            "partOfSpeech": "Danh từ"
           }
         ]
       },
@@ -43301,7 +43216,7 @@
           {
             "text": "tickets.",
             "ipa": "",
-            "partOfSpeech": "Từ loại khác"
+            "partOfSpeech": "Động từ"
           }
         ]
       },
@@ -43338,13 +43253,8 @@
             "partOfSpeech": "Từ loại khác"
           },
           {
-            "text": "p.",
-            "ipa": "/piː/",
-            "partOfSpeech": "Danh từ"
-          },
-          {
-            "text": "m.",
-            "ipa": "/ɛm/",
+            "text": "p.m.",
+            "ipa": "/piː/ /ɛm/",
             "partOfSpeech": "Danh từ"
           }
         ]
@@ -43858,7 +43768,7 @@
           {
             "text": "made",
             "ipa": "",
-            "partOfSpeech": "Từ loại khác"
+            "partOfSpeech": "Tính từ"
           },
           {
             "text": "me",
@@ -47029,7 +46939,7 @@
             "partOfSpeech": "Giới từ"
           },
           {
-            "text": "2022",
+            "text": "2022.",
             "ipa": "",
             "partOfSpeech": "Từ loại khác"
           }
@@ -47781,13 +47691,8 @@
             "partOfSpeech": "Danh từ"
           },
           {
-            "text": "check",
-            "ipa": "/tʃɛk/",
-            "partOfSpeech": "Danh từ"
-          },
-          {
-            "text": "up.",
-            "ipa": "/ʌp/",
+            "text": "check-up.",
+            "ipa": "/tʃɛk/ /ʌp/",
             "partOfSpeech": "Danh từ"
           }
         ]
@@ -48116,7 +48021,7 @@
           {
             "text": "days,",
             "ipa": "",
-            "partOfSpeech": "Từ loại khác"
+            "partOfSpeech": "Danh từ"
           },
           {
             "text": "I",
@@ -49824,14 +49729,9 @@
             "partOfSpeech": "Danh từ"
           },
           {
-            "text": "check",
-            "ipa": "/tʃɛk/",
+            "text": "check-up",
+            "ipa": "/tʃɛk/ /ʌp/",
             "partOfSpeech": "Danh từ"
-          },
-          {
-            "text": "up",
-            "ipa": "/ʌp/",
-            "partOfSpeech": "Trạng từ"
           },
           {
             "text": "every",
@@ -50283,7 +50183,7 @@
           {
             "text": "yourself",
             "ipa": "",
-            "partOfSpeech": "Từ loại khác"
+            "partOfSpeech": "Động từ"
           },
           {
             "text": "from",
@@ -52649,7 +52549,7 @@
           {
             "text": "colorful",
             "ipa": "",
-            "partOfSpeech": "Từ loại khác"
+            "partOfSpeech": "Danh từ"
           },
           {
             "text": "lights.",
@@ -52806,7 +52706,7 @@
           {
             "text": "tourists",
             "ipa": "",
-            "partOfSpeech": "Từ loại khác"
+            "partOfSpeech": "Danh từ"
           },
           {
             "text": "every",
@@ -53020,19 +52920,9 @@
             "partOfSpeech": "Động từ"
           },
           {
-            "text": "trick",
-            "ipa": "/trɪk/",
-            "partOfSpeech": "Danh từ"
-          },
-          {
-            "text": "or",
-            "ipa": "/ɔːr/",
-            "partOfSpeech": "Liên từ"
-          },
-          {
-            "text": "treating",
-            "ipa": "/ˈtriːtɪŋ/",
-            "partOfSpeech": "Động từ"
+            "text": "trick-or-treating",
+            "ipa": "/trɪk/ /ɔːr/ /ˈtriːtɪŋ/",
+            "partOfSpeech": "Từ loại khác"
           },
           {
             "text": "on",
@@ -53312,7 +53202,7 @@
           {
             "text": "colorful.",
             "ipa": "",
-            "partOfSpeech": "Từ loại khác"
+            "partOfSpeech": "Danh từ"
           }
         ]
       },
@@ -53715,7 +53605,7 @@
           {
             "text": "best",
             "ipa": "",
-            "partOfSpeech": "Từ loại khác"
+            "partOfSpeech": "Danh từ"
           },
           {
             "text": "wishes.",
@@ -53791,7 +53681,7 @@
         "vocabulary": "",
         "wordAnalysis": [
           {
-            "text": "Teachers",
+            "text": "Teachers'",
             "ipa": "",
             "partOfSpeech": "Từ loại khác"
           },
@@ -53860,14 +53750,9 @@
             "partOfSpeech": "Giới từ"
           },
           {
-            "text": "Mid",
-            "ipa": "/mɪd/",
-            "partOfSpeech": "Tính từ"
-          },
-          {
-            "text": "Autumn",
-            "ipa": "/ˈɔːtəm/",
-            "partOfSpeech": "Danh từ"
+            "text": "Mid-Autumn",
+            "ipa": "/mɪd/ /ˈɔːtəm/",
+            "partOfSpeech": "Từ loại khác"
           },
           {
             "text": "night,",
@@ -54972,7 +54857,7 @@
             "partOfSpeech": "Từ loại khác"
           },
           {
-            "text": "animals",
+            "text": "animals'",
             "ipa": "",
             "partOfSpeech": "Từ loại khác"
           },
@@ -55139,14 +55024,9 @@
             "partOfSpeech": "Động từ"
           },
           {
-            "text": "orange",
-            "ipa": "/ˈɒrɪndʒ/",
-            "partOfSpeech": "Danh từ"
-          },
-          {
-            "text": "red",
-            "ipa": "/red/",
-            "partOfSpeech": "Tính từ"
+            "text": "orange-red",
+            "ipa": "/ˈɒrɪndʒ/ /red/",
+            "partOfSpeech": "Từ loại khác"
           },
           {
             "text": "and",
@@ -55247,7 +55127,7 @@
             "partOfSpeech": "Động từ"
           },
           {
-            "text": "farmers",
+            "text": "farmers'",
             "ipa": "",
             "partOfSpeech": "Từ loại khác"
           },
@@ -55696,7 +55576,7 @@
           {
             "text": "hardworking",
             "ipa": "",
-            "partOfSpeech": "Từ loại khác"
+            "partOfSpeech": "Tính từ"
           },
           {
             "text": "bees",
@@ -56151,7 +56031,7 @@
           {
             "text": "hundreds",
             "ipa": "",
-            "partOfSpeech": "Từ loại khác"
+            "partOfSpeech": "Danh từ"
           },
           {
             "text": "of",
@@ -56267,14 +56147,9 @@
             "partOfSpeech": "Danh từ"
           },
           {
-            "text": "clean",
-            "ipa": "/kliːn/",
-            "partOfSpeech": "Tính từ"
-          },
-          {
-            "text": "up",
-            "ipa": "/ʌp/",
-            "partOfSpeech": "Trạng từ"
+            "text": "clean-up",
+            "ipa": "/kliːn/ /ʌp/",
+            "partOfSpeech": "Từ loại khác"
           },
           {
             "text": "campaign",
@@ -57016,7 +56891,7 @@
           {
             "text": "off",
             "ipa": "",
-            "partOfSpeech": "Từ loại khác"
+            "partOfSpeech": "Động từ"
           },
           {
             "text": "the",
@@ -58509,7 +58384,7 @@
           {
             "text": "employees.",
             "ipa": "",
-            "partOfSpeech": "Từ loại khác"
+            "partOfSpeech": "Danh từ"
           }
         ]
       },
@@ -58991,7 +58866,7 @@
           {
             "text": "lessons",
             "ipa": "",
-            "partOfSpeech": "Từ loại khác"
+            "partOfSpeech": "Động từ"
           },
           {
             "text": "to",
@@ -61111,14 +60986,9 @@
             "partOfSpeech": "Mạo từ"
           },
           {
-            "text": "ten",
-            "ipa": "/ten/",
-            "partOfSpeech": "Số từ"
-          },
-          {
-            "text": "minute",
-            "ipa": "/ˈmɪnɪt/",
-            "partOfSpeech": "Danh từ"
+            "text": "ten-minute",
+            "ipa": "/ten/ /ˈmɪnɪt/",
+            "partOfSpeech": "Từ loại khác"
           },
           {
             "text": "break",
@@ -61738,7 +61608,7 @@
           {
             "text": "solutions",
             "ipa": "",
-            "partOfSpeech": "Từ loại khác"
+            "partOfSpeech": "Danh từ"
           },
           {
             "text": "for",
@@ -61861,7 +61731,7 @@
           {
             "text": "members",
             "ipa": "",
-            "partOfSpeech": "Từ loại khác"
+            "partOfSpeech": "Danh từ"
           },
           {
             "text": "at",
@@ -62675,14 +62545,9 @@
             "partOfSpeech": "Động từ"
           },
           {
-            "text": "eco",
-            "ipa": "",
-            "partOfSpeech": "Từ loại khác"
-          },
-          {
-            "text": "friendly",
+            "text": "eco-friendly",
             "ipa": "/ˈfrɛndli/",
-            "partOfSpeech": "Tính từ"
+            "partOfSpeech": "Từ loại khác"
           },
           {
             "text": "materials.",
@@ -63028,7 +62893,7 @@
           {
             "text": "directions",
             "ipa": "",
-            "partOfSpeech": "Từ loại khác"
+            "partOfSpeech": "Động từ"
           },
           {
             "text": "to",
@@ -65830,7 +65695,7 @@
           {
             "text": "members.",
             "ipa": "",
-            "partOfSpeech": "Từ loại khác"
+            "partOfSpeech": "Danh từ"
           }
         ]
       },
@@ -66719,13 +66584,8 @@
             "partOfSpeech": "Tính từ"
           },
           {
-            "text": "ocean",
-            "ipa": "/ˈəʊʃn/",
-            "partOfSpeech": "Danh từ"
-          },
-          {
-            "text": "view",
-            "ipa": "/ˈvjuː/",
+            "text": "ocean-view",
+            "ipa": "/ˈəʊʃn/ /ˈvjuː/",
             "partOfSpeech": "Danh từ"
           },
           {
@@ -66770,7 +66630,7 @@
           {
             "text": "tickets",
             "ipa": "",
-            "partOfSpeech": "Từ loại khác"
+            "partOfSpeech": "Động từ"
           },
           {
             "text": "online",
@@ -66837,14 +66697,9 @@
             "partOfSpeech": "Tính từ"
           },
           {
-            "text": "check",
-            "ipa": "/tʃɛk/",
+            "text": "check-up",
+            "ipa": "/tʃɛk/ /ʌp/",
             "partOfSpeech": "Danh từ"
-          },
-          {
-            "text": "up",
-            "ipa": "/ʌp/",
-            "partOfSpeech": "Trạng từ"
           },
           {
             "text": "appointment",
@@ -66970,14 +66825,9 @@
             "partOfSpeech": "Mạo từ"
           },
           {
-            "text": "self",
-            "ipa": "/self/",
-            "partOfSpeech": "Tính từ"
-          },
-          {
-            "text": "driving",
-            "ipa": "/ˈdraɪvɪŋ/",
-            "partOfSpeech": "Động từ"
+            "text": "self-driving",
+            "ipa": "/self/ /ˈdraɪvɪŋ/",
+            "partOfSpeech": "Từ loại khác"
           },
           {
             "text": "car",
@@ -67127,7 +66977,7 @@
             "partOfSpeech": "Mạo từ"
           },
           {
-            "text": "20",
+            "text": "20%",
             "ipa": "",
             "partOfSpeech": "Từ loại khác"
           },
@@ -67373,14 +67223,9 @@
             "partOfSpeech": "Mạo từ"
           },
           {
-            "text": "round",
-            "ipa": "/raʊnd/",
-            "partOfSpeech": "Tính từ"
-          },
-          {
-            "text": "trip",
-            "ipa": "/trɪp/",
-            "partOfSpeech": "Danh từ"
+            "text": "round-trip",
+            "ipa": "/raʊnd/ /trɪp/",
+            "partOfSpeech": "Từ loại khác"
           },
           {
             "text": "ticket",
@@ -67614,14 +67459,9 @@
             "partOfSpeech": "Từ loại khác"
           },
           {
-            "text": "check",
-            "ipa": "/tʃɛk/",
-            "partOfSpeech": "Danh từ"
-          },
-          {
-            "text": "in",
-            "ipa": "/ɪn/",
-            "partOfSpeech": "Giới từ"
+            "text": "check-in",
+            "ipa": "/tʃɛk/ /ɪn/",
+            "partOfSpeech": "Từ loại khác"
           },
           {
             "text": "and",
@@ -67629,14 +67469,9 @@
             "partOfSpeech": "Liên từ"
           },
           {
-            "text": "check",
-            "ipa": "/tʃɛk/",
-            "partOfSpeech": "Danh từ"
-          },
-          {
-            "text": "out",
-            "ipa": "/aʊt/",
-            "partOfSpeech": "Trạng từ"
+            "text": "check-out",
+            "ipa": "/tʃɛk/ /aʊt/",
+            "partOfSpeech": "Từ loại khác"
           },
           {
             "text": "times.",
@@ -67867,7 +67702,7 @@
           {
             "text": "tickets",
             "ipa": "",
-            "partOfSpeech": "Từ loại khác"
+            "partOfSpeech": "Động từ"
           },
           {
             "text": "in",
@@ -68018,12 +67853,7 @@
             "partOfSpeech": "Danh từ"
           },
           {
-            "text": "VN",
-            "ipa": "",
-            "partOfSpeech": "Từ loại khác"
-          },
-          {
-            "text": "123",
+            "text": "VN123.",
             "ipa": "",
             "partOfSpeech": "Từ loại khác"
           }
@@ -68293,14 +68123,9 @@
             "partOfSpeech": "Giới từ / dấu hiệu nguyên mẫu"
           },
           {
-            "text": "pre",
-            "ipa": "",
-            "partOfSpeech": "Từ loại khác"
-          },
-          {
-            "text": "book",
+            "text": "pre-book",
             "ipa": "/bʊk/",
-            "partOfSpeech": "Danh từ"
+            "partOfSpeech": "Từ loại khác"
           },
           {
             "text": "an",
@@ -68308,13 +68133,8 @@
             "partOfSpeech": "Mạo từ"
           },
           {
-            "text": "English",
-            "ipa": "/ˈɪŋɡlɪʃ/",
-            "partOfSpeech": "Danh từ"
-          },
-          {
-            "text": "speaking",
-            "ipa": "/ˈspikin/",
+            "text": "English-speaking",
+            "ipa": "/ˈɪŋɡlɪʃ/ /ˈspikin/",
             "partOfSpeech": "Danh từ"
           },
           {
@@ -68379,14 +68199,9 @@
             "partOfSpeech": "Từ loại khác"
           },
           {
-            "text": "check",
-            "ipa": "/tʃɛk/",
-            "partOfSpeech": "Danh từ"
-          },
-          {
-            "text": "in",
-            "ipa": "/ɪn/",
-            "partOfSpeech": "Giới từ"
+            "text": "check-in",
+            "ipa": "/tʃɛk/ /ɪn/",
+            "partOfSpeech": "Từ loại khác"
           },
           {
             "text": "counter",
@@ -68666,7 +68481,7 @@
           {
             "text": "shoes",
             "ipa": "",
-            "partOfSpeech": "Từ loại khác"
+            "partOfSpeech": "Danh từ"
           },
           {
             "text": "and",
@@ -68733,7 +68548,7 @@
             "partOfSpeech": "Danh từ"
           },
           {
-            "text": "15",
+            "text": "15,",
             "ipa": "",
             "partOfSpeech": "Từ loại khác"
           },
@@ -68871,14 +68686,9 @@
             "partOfSpeech": "Mạo từ"
           },
           {
-            "text": "duty",
-            "ipa": "/ˈdjuːti/",
-            "partOfSpeech": "Danh từ"
-          },
-          {
-            "text": "free",
-            "ipa": "/ˈfri/",
-            "partOfSpeech": "Tính từ"
+            "text": "duty-free",
+            "ipa": "/ˈdjuːti/ /ˈfri/",
+            "partOfSpeech": "Từ loại khác"
           },
           {
             "text": "area?",
@@ -68900,12 +68710,7 @@
             "partOfSpeech": "Danh từ"
           },
           {
-            "text": "VN",
-            "ipa": "",
-            "partOfSpeech": "Từ loại khác"
-          },
-          {
-            "text": "456",
+            "text": "VN456",
             "ipa": "",
             "partOfSpeech": "Từ loại khác"
           },
@@ -69300,7 +69105,7 @@
             "partOfSpeech": "Danh từ"
           },
           {
-            "text": "9",
+            "text": "9.",
             "ipa": "",
             "partOfSpeech": "Từ loại khác"
           }
@@ -69929,7 +69734,7 @@
             "partOfSpeech": "Động từ"
           },
           {
-            "text": "passengers",
+            "text": "passengers'",
             "ipa": "",
             "partOfSpeech": "Từ loại khác"
           },
@@ -70015,7 +69820,7 @@
           {
             "text": "off.",
             "ipa": "",
-            "partOfSpeech": "Từ loại khác"
+            "partOfSpeech": "Động từ"
           }
         ]
       },
@@ -70067,12 +69872,7 @@
             "partOfSpeech": "Động từ"
           },
           {
-            "text": "10",
-            "ipa": "",
-            "partOfSpeech": "Từ loại khác"
-          },
-          {
-            "text": "30",
+            "text": "10:30",
             "ipa": "",
             "partOfSpeech": "Từ loại khác"
           },
@@ -70359,12 +70159,7 @@
             "partOfSpeech": "Giới từ"
           },
           {
-            "text": "6",
-            "ipa": "",
-            "partOfSpeech": "Từ loại khác"
-          },
-          {
-            "text": "00",
+            "text": "6:00",
             "ipa": "",
             "partOfSpeech": "Từ loại khác"
           },
@@ -70374,12 +70169,7 @@
             "partOfSpeech": "Giới từ / dấu hiệu nguyên mẫu"
           },
           {
-            "text": "9",
-            "ipa": "",
-            "partOfSpeech": "Từ loại khác"
-          },
-          {
-            "text": "30",
+            "text": "9:30",
             "ipa": "",
             "partOfSpeech": "Từ loại khác"
           },
@@ -70571,14 +70361,9 @@
             "partOfSpeech": "Mạo từ"
           },
           {
-            "text": "same",
-            "ipa": "/seɪm/",
-            "partOfSpeech": "Tính từ"
-          },
-          {
-            "text": "day",
-            "ipa": "/deɪ/",
-            "partOfSpeech": "Danh từ"
+            "text": "same-day",
+            "ipa": "/seɪm/ /deɪ/",
+            "partOfSpeech": "Từ loại khác"
           },
           {
             "text": "laundry",
@@ -70738,14 +70523,9 @@
             "partOfSpeech": "Từ loại khác"
           },
           {
-            "text": "Wi",
+            "text": "Wi-Fi",
             "ipa": "",
-            "partOfSpeech": "Từ loại khác"
-          },
-          {
-            "text": "Fi",
-            "ipa": "",
-            "partOfSpeech": "Từ loại khác"
+            "partOfSpeech": "Danh từ"
           },
           {
             "text": "password,",
@@ -71230,14 +71010,9 @@
             "partOfSpeech": "Mạo từ"
           },
           {
-            "text": "wake",
-            "ipa": "/weɪk/",
-            "partOfSpeech": "Danh từ"
-          },
-          {
-            "text": "up",
-            "ipa": "/ʌp/",
-            "partOfSpeech": "Trạng từ"
+            "text": "wake-up",
+            "ipa": "/weɪk/ /ʌp/",
+            "partOfSpeech": "Từ loại khác"
           },
           {
             "text": "call",
@@ -72609,13 +72384,8 @@
             "partOfSpeech": "Mạo từ"
           },
           {
-            "text": "first",
-            "ipa": "/ˈfɜːst/",
-            "partOfSpeech": "Danh từ"
-          },
-          {
-            "text": "aid",
-            "ipa": "/eɪd/",
+            "text": "first-aid",
+            "ipa": "/ˈfɜːst/ /eɪd/",
             "partOfSpeech": "Danh từ"
           },
           {
@@ -72762,7 +72532,7 @@
             "partOfSpeech": "Động từ"
           },
           {
-            "text": "113",
+            "text": "113.",
             "ipa": "",
             "partOfSpeech": "Từ loại khác"
           }
@@ -72798,7 +72568,7 @@
           {
             "text": "off",
             "ipa": "",
-            "partOfSpeech": "Từ loại khác"
+            "partOfSpeech": "Động từ"
           },
           {
             "text": "due",
@@ -73649,7 +73419,7 @@
           {
             "text": "residents.",
             "ipa": "",
-            "partOfSpeech": "Từ loại khác"
+            "partOfSpeech": "Danh từ"
           }
         ]
       },
@@ -74234,14 +74004,9 @@
             "partOfSpeech": "Mạo từ"
           },
           {
-            "text": "first",
-            "ipa": "/ˈfɜːst/",
-            "partOfSpeech": "Danh từ"
-          },
-          {
-            "text": "footing",
-            "ipa": "/ˈfʊtɪŋ/",
-            "partOfSpeech": "Động từ"
+            "text": "first-footing",
+            "ipa": "/ˈfɜːst/ /ˈfʊtɪŋ/",
+            "partOfSpeech": "Từ loại khác"
           },
           {
             "text": "custom",
@@ -74532,7 +74297,7 @@
           {
             "text": "Ho",
             "ipa": "/həʊ/",
-            "partOfSpeech": "Từ loại khác"
+            "partOfSpeech": "Danh từ"
           },
           {
             "text": "folk",
@@ -74702,19 +74467,9 @@
             "partOfSpeech": "Tính từ"
           },
           {
-            "text": "tug",
-            "ipa": "/ˈtəɡ/",
-            "partOfSpeech": "Danh từ"
-          },
-          {
-            "text": "of",
-            "ipa": "/əv/",
-            "partOfSpeech": "Giới từ"
-          },
-          {
-            "text": "war",
-            "ipa": "/wɔː(r)/",
-            "partOfSpeech": "Danh từ"
+            "text": "tug-of-war",
+            "ipa": "/ˈtəɡ/ /əv/ /wɔː(r)/",
+            "partOfSpeech": "Từ loại khác"
           },
           {
             "text": "help",
@@ -74771,14 +74526,9 @@
             "partOfSpeech": "Động từ"
           },
           {
-            "text": "world",
-            "ipa": "/wɜːld/",
-            "partOfSpeech": "Danh từ"
-          },
-          {
-            "text": "famous",
-            "ipa": "/ˈfeɪməs/",
-            "partOfSpeech": "Tính từ"
+            "text": "world-famous",
+            "ipa": "/wɜːld/ /ˈfeɪməs/",
+            "partOfSpeech": "Từ loại khác"
           },
           {
             "text": "thanks",
@@ -74881,7 +74631,7 @@
           {
             "text": "colorful",
             "ipa": "",
-            "partOfSpeech": "Từ loại khác"
+            "partOfSpeech": "Danh từ"
           },
           {
             "text": "costumes",
@@ -74935,7 +74685,7 @@
           {
             "text": "ho",
             "ipa": "/həʊ/",
-            "partOfSpeech": "Từ loại khác"
+            "partOfSpeech": "Danh từ"
           },
           {
             "text": "folk",
@@ -75056,14 +74806,9 @@
         "vocabulary": "",
         "wordAnalysis": [
           {
-            "text": "Mid",
-            "ipa": "/mɪd/",
-            "partOfSpeech": "Tính từ"
-          },
-          {
-            "text": "Autumn",
-            "ipa": "/ˈɔːtəm/",
-            "partOfSpeech": "Danh từ"
+            "text": "Mid-Autumn",
+            "ipa": "/mɪd/ /ˈɔːtəm/",
+            "partOfSpeech": "Từ loại khác"
           },
           {
             "text": "Festival",

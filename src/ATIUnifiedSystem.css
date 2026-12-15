@@ -2,11 +2,11 @@
    Intentionally additive: feature-specific layouts and Firebase logic remain intact. */
 :root {
   --ati-blue-950: #123b67;
-  --ati-blue-800: #155b98;
-  --ati-blue-700: #1769aa;
-  --ati-blue-600: #237fc2;
-  --ati-blue-100: #eaf4fc;
-  --ati-blue-50: #f4f9fe;
+  --ati-blue-800: #456F34;
+  --ati-blue-700: #4E7C3A;
+  --ati-blue-600: #65964C;
+  --ati-blue-100: #EDF5E4;
+  --ati-blue-50: #F8FBF3;
   --ati-ink: #193653;
   --ati-muted: #72869b;
   --ati-line: #dce7f2;
@@ -68,7 +68,7 @@ body { color: var(--ati-ink); background: var(--ati-page); }
 
 /* Refined shell: blue-white ATI identity, without changing navigation structure. */
 .topbar {
-  background: linear-gradient(108deg, #123b67 0%, #1769aa 60%, #3285c5 100%);
+  background: linear-gradient(108deg, #123b67 0%, #4E7C3A 60%, #3285c5 100%);
   box-shadow: 0 7px 24px rgba(18, 59, 103, .16);
 }
 .sidebar {

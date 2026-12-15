@@ -39,6 +39,7 @@ import Sidebar, { type TabType } from "./components/Sidebar";
 import "./App.css";
 import "./ATIExperience.css";
 import "./ATIUnifiedSystem.css";
+import "./ATIBrandTheme.css";
 
 const VALID_TABS: TabType[] = [
   "dashboard",

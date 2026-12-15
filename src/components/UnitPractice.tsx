@@ -18,7 +18,10 @@ interface UnitPracticeProps {
 
 function normalizeText(value: string) {
   return value.trim().toLowerCase()
-    .replace(/[.,!?;:'"“”‘’]/g, "")
+    // Treat straight/curly apostrophes as equivalent, but keep them meaningful:
+    // "don't" must not be accepted as "dont".
+    .replace(/[’‘]/g, "'")
+    .replace(/[.,!?;:"“”]/g, "")
     .replace(/\s+/g, " ");
 }
 
@@ -88,8 +91,8 @@ function parseVocabularyChunks(value: string, englishSentence: string): Vocabula
 
 
 
-function buildFallbackFragments(englishSentence: string, vietnameseSentence: string): VocabularyChunk[] {
-  const words = englishSentence.trim().match(/\\S+/g) ?? [];
+function buildFallbackFragments(englishSentence: string): VocabularyChunk[] {
+  const words = englishSentence.trim().match(/\S+/g) ?? [];
   if (words.length < 2) return [];
   const groupSize = words.length <= 4 ? 2 : 3;
   const fragments: VocabularyChunk[] = [];
@@ -97,7 +100,7 @@ function buildFallbackFragments(englishSentence: string, vietnameseSentence: str
     const phrase = words.slice(index, index + groupSize).join(" ");
     fragments.push({
       phrase,
-      meaning: `Dựa vào câu: ${vietnameseSentence}`,
+      meaning: "",
       kind: "fragment",
     });
   }
@@ -226,8 +229,9 @@ function UnitPractice({ unit, onBack }: UnitPracticeProps) {
   const taggedFragmentChunks = parsedChunks.filter(item => item.kind === "fragment");
   const fragmentChunks = taggedFragmentChunks.length
     ? taggedFragmentChunks
-    : buildFallbackFragments(targetAnswer, sentence?.vietnamese ?? "");
-  const intermediateChunks = parsedChunks;
+    : buildFallbackFragments(targetAnswer);
+  // Trung cấp: học các mục từ vựng đã khai báo rồi chuyển thẳng sang câu hoàn chỉnh.
+  const intermediateChunks: VocabularyChunk[] = vocabularyChunks;
   const activeStageChunks = difficulty === "basic"
     ? practiceStage === "vocabulary" ? vocabularyChunks : practiceStage === "fragment" ? fragmentChunks : []
     : difficulty === "intermediate" && practiceStage === "vocabulary" ? intermediateChunks : [];
@@ -243,7 +247,7 @@ function UnitPractice({ unit, onBack }: UnitPracticeProps) {
   // Hide the original prompt to avoid displaying the same translation twice.
   const showTranslationPrompt = !hideVietnamese && !(checked && isCorrect && !isChunkStage);
   const typedWords = answer.split(" ");
-  const targetWords = activeTargetAnswer.trim().split(/\s+/);
+  const targetWords: string[] = activeTargetAnswer.trim().split(/\s+/);
 
   function clearDelay() {
     if (delayTimerRef.current !== null) {
@@ -732,7 +736,7 @@ function UnitPractice({ unit, onBack }: UnitPracticeProps) {
               {isChunkStage ? (practiceStage === "fragment" ? "NHẬP LẠI MẢNH CÂU" : "NHẬP LẠI TỪ VỰNG") : hideVietnamese ? "NHẬP LẠI CÂU BẠN NGHE ĐƯỢC" : "CÂU TRẢ LỜI TIẾNG ANH"}
             </label>
             <div className="practice-word-slots" role="group" aria-labelledby="practice-sentence-answer-label">
-              {targetWords.map((targetWord, index) => {
+              {targetWords.map((targetWord: string, index: number) => {
                 const leadingPunctuation = targetWord.match(/^[^a-z0-9]+/i)?.[0] ?? "";
                 const trailingPunctuation = targetWord.match(/[^a-z0-9]+$/i)?.[0] ?? "";
                 const cleanTarget = targetWord.replace(/^[^a-z0-9]+|[^a-z0-9]+$/gi, "") || targetWord;
@@ -753,24 +757,39 @@ function UnitPractice({ unit, onBack }: UnitPracticeProps) {
                         const parts = entered.trim().split(/\s+/).filter(Boolean);
                         const nextWords = answer ? answer.split(" ") : [];
                         if (parts.length > 1) {
-                          parts.forEach((part, partIndex) => { if (index + partIndex < targetWords.length) nextWords[index + partIndex] = part; });
-                          setAnswer(nextWords.join(" "));
+                          // Pasting a phrase/sentence replaces the remaining slots so
+                          // stale words from an earlier attempt cannot survive the paste.
+                          for (let clearIndex = index; clearIndex < targetWords.length; clearIndex += 1) {
+                            nextWords[clearIndex] = "";
+                          }
+                          parts.forEach((part, partIndex) => {
+                            if (index + partIndex < targetWords.length) nextWords[index + partIndex] = part;
+                          });
+                          setAnswer(nextWords.join(" ").trimEnd());
                           const nextIndex = Math.min(index + parts.length, targetWords.length - 1);
                           wordInputRefs.current[nextIndex]?.focus();
                         } else {
                           nextWords[index] = entered.replace(/\s/g, "");
-                          setAnswer(nextWords.join(" "));
+                          setAnswer(nextWords.join(" ").trimEnd());
                         }
                         setChecked(false);
                         setShowAnswer(false);
                       }}
                       onKeyDown={event => {
+                        if (event.nativeEvent.isComposing) return;
                         if (event.key === " " || event.key === "Spacebar") {
                           event.preventDefault();
                           wordInputRefs.current[Math.min(index + 1, targetWords.length - 1)]?.focus();
-                        } else if (event.key === "Backspace" && !typedWord && index > 0) {
+                        } else if (
+                          event.key === "Backspace" &&
+                          index > 0 &&
+                          (event.currentTarget.selectionStart === 0 || !typedWord)
+                        ) {
                           event.preventDefault();
-                          wordInputRefs.current[index - 1]?.focus();
+                          const previousInput = wordInputRefs.current[index - 1];
+                          previousInput?.focus();
+                          const previousLength = previousInput?.value.length ?? 0;
+                          previousInput?.setSelectionRange(previousLength, previousLength);
                         } else if (event.key === "Enter") {
                           event.preventDefault();
                           advancePractice();
@@ -806,8 +825,8 @@ function UnitPractice({ unit, onBack }: UnitPracticeProps) {
                 <div className="practice-answer-analysis-words">
                   {(sentence.wordAnalysis?.length
                     ? sentence.wordAnalysis
-                    : activeTargetAnswer.trim().split(/\\s+/).map(text => ({ text, ipa: "", partOfSpeech: "Từ loại khác" }))
-                  ).map((word, index) => {
+                    : activeTargetAnswer.trim().split(/\s+/).map((text: string) => ({ text, ipa: "", partOfSpeech: "Từ loại khác" }))
+                  ).map((word: { text: string; ipa: string; partOfSpeech: string }, index: number) => {
                     const cleanWord = word.text.replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, "");
                     return (
                       <div className={`practice-analysis-word ${getWordAnalysisTone(word.partOfSpeech)}`} key={`answer-${index}-${word.text}`}>
@@ -823,7 +842,7 @@ function UnitPractice({ unit, onBack }: UnitPracticeProps) {
                 </div>
               ) : (
                 <h3 className="practice-selectable-answer">
-                  {activeTargetAnswer.split(/(\\s+)/).map((part, index) => {
+                  {activeTargetAnswer.split(/(\s+)/).map((part: string, index: number) => {
                     if (!part.trim()) return <span key={index}>{part}</span>;
                     const cleanWord = part.replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, "");
                     if (!cleanWord) return <span key={index}>{part}</span>;
