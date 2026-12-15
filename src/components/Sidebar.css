@@ -1,7 +1,7 @@
 /* ATI Group — enterprise navigation */
 .sidebar {
   --ntt-green: #4E7C3A;
-  --ntt-green-dark: #2B6712;
+  --ntt-green-dark: #3F672F;
   position: fixed;
   inset: 0 auto 0 0;
   z-index: 100;
@@ -125,13 +125,13 @@
 :root {
   --ati-blue: #4E7C3A;
   --ati-blue-deep: #3F672F;
-  --ati-blue-dark: #2E6A16;
+  --ati-blue-dark: #456F34;
   --ati-blue-soft: #EDF5E4;
   --ati-orange: #CDE8A8;
   --ati-orange-soft: #EDF5E4;
   --ati-white: #FFFFFF;
-  --ati-bg: #F6FAFD;
-  --ati-ink: #274D18;
+  --ati-bg: #F8FAF6;
+  --ati-ink: #3F672F;
   --ati-muted: #79936F;
   --ati-border: #E1EAD8;
   --ntt-primary: var(--ati-blue);
@@ -145,19 +145,19 @@
   --ntt-muted: var(--ati-muted);
   --ntt-text-muted: var(--ati-muted);
   --ntt-border: var(--ati-border);
-  --ntt-focus: rgb(64, 201, 8);
+  --ntt-focus: rgba(38, 58, 32, .10);
   --ntt-shadow: 0 10px 30px rgb(38, 110, 8);
   --ntt-shadow-card: 0 10px 30px rgb(38, 110, 8);
 }
 html, body, #root { background:#FFFFFF; color:var(--ati-ink); }
 body { background:#FFFFFF; }
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-  outline:3px solid rgb(64, 201, 8);
+  outline:3px solid rgba(38, 58, 32, .10);
   outline-offset:2px;
 }
 button:not(:disabled):active { transform:translateY(0); }
 a { color:var(--ati-blue); }
-::selection { background:rgb(64, 201, 8); color:#275C12; }
+::selection { background:rgba(38, 58, 32, .10); color:#275C12; }
 
 .sidebar { background:#FFFFFF;border-right:1px solid #E1EAD8;box-shadow:5px 0 24px rgb(38, 110, 8); }
 .logo-text strong { color:#4E7C3A; }
@@ -210,7 +210,7 @@ a { color:var(--ati-blue); }
   box-shadow:none !important;
 }
 .sidebar .menu-item:focus-visible {
-  outline:2px solid rgb(64, 201, 8) !important;
+  outline:2px solid rgba(38, 58, 32, .10) !important;
   outline-offset:2px !important;
 }
 .sidebar .menu-item.active .menu-item-text small {
@@ -289,7 +289,7 @@ a { color:var(--ati-blue); }
 .sidebar .learning-nav-group .menu-item:focus-visible,
 .sidebar .learning-group-toggle:focus-visible,
 .sidebar .module-heading:focus-visible {
-  outline: 2px solid rgb(64, 201, 8);
+  outline: 2px solid rgba(38, 58, 32, .10);
   outline-offset: 2px;
 }
 .sidebar.collapsed .learning-groups { gap: 5px; }
@@ -307,7 +307,7 @@ a { color:var(--ati-blue); }
   min-height: 44px;
   background: #F5F9FC;
   border-color: #E4EDF4;
-  color: #2E6A16;
+  color: #456F34;
 }
 .sidebar .module-heading.module-active {
   background: #EDF5E4;

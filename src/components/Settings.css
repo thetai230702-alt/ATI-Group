@@ -1,16 +1,16 @@
- .ati-settings-page{max-width:1050px;margin:0 auto;padding:8px 4px 36px;color:#2C5D18}
-.ati-settings-hero{padding:26px 28px;margin-bottom:18px;border:1px solid #DCE9F3;border-radius:18px;background:radial-gradient(ellipse at 95% 10%,rgb(64, 201, 8),transparent 42%),linear-gradient(120deg,#FFFFFF,#F8FBF3);box-shadow:0 8px 24px rgb(38, 110, 8)}
+ .ati-settings-page{max-width:1050px;margin:0 auto;padding:8px 4px 36px;color:#3F672F}
+.ati-settings-hero{padding:26px 28px;margin-bottom:18px;border:1px solid #DCE9F3;border-radius:18px;background:radial-gradient(ellipse at 95% 10%,rgba(38, 58, 32, .10),transparent 42%),linear-gradient(120deg,#FFFFFF,#F8FBF3);box-shadow:0 8px 24px rgb(38, 110, 8)}
 .ati-settings-eyebrow{display:inline-flex;align-items:center;gap:7px;color:#4E7C3A;font-size:9px;font-weight:900;letter-spacing:1.5px}
 .ati-settings-hero h2{margin:11px 0 6px;color:#2B5D17;font-size:clamp(22px,3vw,30px);font-weight:900;letter-spacing:-.7px}
 .ati-settings-hero p{margin:0;color:#87A37C;font-size:12px;line-height:1.7}
-.ati-settings-section{padding:20px;margin-bottom:14px;background:#FFFFFF;border:1px solid #E1EAF2;border-radius:15px;box-shadow:0 5px 18px rgb(38, 110, 8)}
+.ati-settings-section{padding:20px;margin-bottom:14px;background:#FFFFFF;border:1px solid #E5EBDD;border-radius:15px;box-shadow:0 5px 18px rgb(38, 110, 8)}
 .ati-settings-section-title{display:flex;align-items:center;gap:12px;margin-bottom:17px}
 .ati-settings-section-icon{display:grid;place-items:center;width:39px;height:39px;flex:0 0 39px;color:#4E7C3A;background:#EDF5E4;border-radius:11px}
 .ati-settings-section-title h3{margin:0 0 4px;color:#366125;font-size:13px;font-weight:900}
 .ati-settings-section-title p{margin:0;color:#95AF8A;font-size:9px;line-height:1.5}
 .ati-theme-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .ati-theme-option{display:flex;align-items:center;gap:12px;min-width:0;padding:12px;text-align:left;color:#608352;background:#FBFDF8;border:1px solid #E2EBF3;border-radius:12px;cursor:pointer;transition:border-color .16s,background .16s,box-shadow .16s}
-.ati-theme-option.selected{background:#F2F8FD;border-color:#A9E88F;box-shadow:0 0 0 3px rgb(64, 201, 8)}
+.ati-theme-option.selected{background:#F2F8FD;border-color:#A9E88F;box-shadow:0 0 0 3px rgba(38, 58, 32, .10)}
 .ati-theme-option>svg{margin-left:auto;flex:0 0 auto;color:#4E7C3A}
 .ati-theme-preview{display:flex;flex:0 0 65px;flex-direction:column;gap:4px;width:65px;height:48px;padding:7px;border:1px solid #DCE7EF;border-radius:8px}
 .ati-theme-preview i{display:block;height:5px;border-radius:3px}

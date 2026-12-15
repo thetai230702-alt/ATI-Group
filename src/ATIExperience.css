@@ -3,12 +3,12 @@
   --ati-ui-blue: #4E7C3A;
   --ati-ui-blue-deep: #3F672F;
   --ati-ui-blue-soft: #EDF5E4;
-  --ati-ui-ink: #274B18;
-  --ati-ui-muted: #7D9B71;
-  --ati-ui-border: #DFE9F3;
+  --ati-ui-ink: #263A20;
+  --ati-ui-muted: #7C8C74;
+  --ati-ui-border: #E1E8DA;
   --ati-ui-surface: #FFFFFF;
-  --ati-ui-shadow: 0 12px 34px rgb(44, 104, 19);
-  --ati-ui-shadow-hover: 0 18px 42px rgb(44, 104, 19);
+  --ati-ui-shadow: 0 2px 8px rgba(34,48,29,.06);
+  --ati-ui-shadow-hover: 0 5px 16px rgba(34,48,29,.08);
 }
 
 .page-content > :is(
@@ -62,7 +62,7 @@
 ) {
   border-color: var(--ati-ui-border);
   border-radius: 17px;
-  box-shadow: 0 8px 25px rgb(45, 98, 24);
+  box-shadow: 0 8px 25px rgba(38, 58, 32, .10);
   transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
 }
 
@@ -101,7 +101,7 @@
 .page-content :is(input, select, textarea):focus {
   border-color: #8ADC69;
   outline: 0;
-  box-shadow: 0 0 0 3px rgb(64, 201, 8);
+  box-shadow: 0 0 0 3px rgba(38, 58, 32, .10);
 }
 
 .page-content button {
@@ -115,7 +115,7 @@
 
 .page-content button:focus-visible,
 .sidebar button:focus-visible {
-  outline: 3px solid rgb(64, 201, 8);
+  outline: 3px solid rgba(38, 58, 32, .10);
   outline-offset: 2px;
 }
 
@@ -214,7 +214,7 @@
 .sidebar {
   background: linear-gradient(180deg, #FFFFFF 0%, #FBFDF8 100%);
   border-right-color: #DCE7F2;
-  box-shadow: 10px 0 32px rgb(42, 103, 17);
+  box-shadow: 10px 0 32px rgba(38, 58, 32, .10);
 }
 
 .sidebar-brand-row {
@@ -266,7 +266,7 @@
   color: #FFFFFF;
   background: linear-gradient(145deg, #4E7C3A, #3F672F);
   border-radius: 9px;
-  box-shadow: 0 4px 10px rgb(64, 201, 8);
+  box-shadow: 0 4px 10px rgba(38, 58, 32, .10);
 }
 
 .sidebar .learning-nav-group {
@@ -315,7 +315,7 @@
   color: #FFFFFF;
   background: linear-gradient(145deg, #4DD216, #3F672F);
   border-color: transparent;
-  box-shadow: 0 4px 10px rgb(64, 201, 8);
+  box-shadow: 0 4px 10px rgba(38, 58, 32, .10);
 }
 
 .sidebar .menu-icon {
@@ -349,7 +349,7 @@
 
 @media (max-width: 768px) {
   .sidebar {
-    box-shadow: 14px 0 38px rgb(42, 103, 17);
+    box-shadow: 14px 0 38px rgba(38, 58, 32, .10);
   }
   .sidebar .menu-item {
     min-height: 45px;

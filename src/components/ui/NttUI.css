@@ -30,7 +30,7 @@
 }
 .ntt-quiet-button:hover { color:#4E7C3A; border-color:#BBE5AA; background:#F2F7EB; }
 .ntt-filter-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
-.ntt-filter-footer { display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:8px; padding-top:13px; margin-top:13px; border-top:1px solid #EDF2F8; }
+.ntt-filter-footer { display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:8px; padding-top:13px; margin-top:13px; border-top:1px solid #F2F6EE; }
 
 .ntt-status-badge {
   display:inline-flex; align-items:center; gap:6px; width:max-content; max-width:100%;
@@ -54,10 +54,10 @@
 .ntt-data-table { width:100%; border-collapse:separate; border-spacing:0; color:#426833; font-size:11px; }
 .ntt-data-table thead th {
   position:sticky; top:0; z-index:1; padding:12px 13px; color:#3B7224;
-  background:#F2F7EB; border-bottom:1px solid #D9E5F1;
+  background:#F2F7EB; border-bottom:1px solid #E5EBDD;
   font-size:9px; font-weight:900; white-space:nowrap;
 }
-.ntt-data-table tbody td { padding:11px 13px; border-bottom:1px solid #EDF1F6; background:#FFFFFF; vertical-align:middle; }
+.ntt-data-table tbody td { padding:11px 13px; border-bottom:1px solid #F2F6EE; background:#FFFFFF; vertical-align:middle; }
 .ntt-data-table tbody tr:last-child td { border-bottom:0; }
 .ntt-data-table tbody tr:hover td { background:#F8FBF3; }
 .ntt-table-empty { display:flex; flex-direction:column; align-items:center; gap:5px; padding:28px 12px; text-align:center; }

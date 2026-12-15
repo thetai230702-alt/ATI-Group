@@ -22,8 +22,8 @@
 .profile-card-heading h3 { margin:5px 0 4px; color:#264C17; font-size:18px; font-weight:850; }
 .profile-card-heading p { margin:0; color:#8EA883; font-size:11px; }
 .profile-save { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:38px; padding:0 14px; color:#FFFFFF; background:linear-gradient(110deg,#456F34,#59D028); border:1px solid #47AD1D; border-radius:9px; box-shadow:0 4px 10px rgb(74, 178, 32); font-size:11px; font-weight:800; white-space:nowrap; }
-.profile-save:hover { background:linear-gradient(110deg,#307F10,#4BB420); }
-.profile-tabs { display:flex; align-items:stretch; gap:0; padding:0 22px; border-top:1px solid #EDF1F6; border-bottom:1px solid #E7EDF5; }
+.profile-save:hover { background:linear-gradient(110deg,#4E7C3A,#65964C); }
+.profile-tabs { display:flex; align-items:stretch; gap:0; padding:0 22px; border-top:1px solid #F2F6EE; border-bottom:1px solid #E7EDF5; }
 .profile-tab { position:relative; display:flex; align-items:center; justify-content:center; gap:9px; min-height:55px; padding:0 18px; color:#749168; background:transparent; border:0; font-size:12px; font-weight:650; white-space:nowrap; transition:color .16s ease,background .16s ease; }
 .profile-tab:hover { color:#49AC21; background:#F8FBF3; }
 .profile-tab.active { color:#4E7C3A; font-weight:850; }
@@ -38,7 +38,7 @@
 .profile-field input::placeholder { color:#ADC0A5; }
 .profile-field input:focus,.profile-field select:focus { background:#FFFFFF; border-color:#74D34D; box-shadow:0 0 0 3px rgb(91, 196, 48); }
 .profile-field input[readonly] { color:#7D9A71; background:#F2F5F9; cursor:not-allowed; }
-.profile-card-footer { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:53px; padding:10px 24px; color:#94AB8B; background:#FBFCFE; border-top:1px solid #EDF1F6; font-size:9px; }
+.profile-card-footer { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:53px; padding:10px 24px; color:#94AB8B; background:#FBFCFE; border-top:1px solid #F2F6EE; font-size:9px; }
 .mobile-save { display:none; }
 @media(max-width:650px) {
   .profile-hero { align-items:flex-start; gap:11px; padding:16px; }
@@ -88,7 +88,7 @@
 .profile-sync-copy .profile-eyebrow { color:#4E7C3A; }
 .profile-sync-copy h3 {
   margin:3px 0 4px;
-  color:#274D18;
+  color:#3F672F;
   font-size:14px;
   font-weight:850;
 }
@@ -154,7 +154,7 @@
   flex:0 0 auto;
   min-height:36px;
   padding:0 12px;
-  color:#EAF5FF;
+  color:#F2F6EE;
   background:rgb(255, 255, 255);
   border:1px solid rgb(255, 255, 255);
   border-radius:9px;
@@ -171,7 +171,7 @@
 }
 .profile-hero-sync.is-syncing {
   color:#EDF7FF;
-  background:rgb(64, 201, 8);
+  background:rgba(38, 58, 32, .10);
   border-color:rgb(207, 250, 190);
 }
 .profile-hero-sync.is-offline {
@@ -241,7 +241,7 @@
 
 
 /* V57 — ATI Cloud Profile status */
-.profile-cloud-card{display:flex;align-items:center;gap:12px;padding:14px 17px;background:#F4F9FD;border:1px solid #D8E9F5;border-radius:13px}
+.profile-cloud-card{display:flex;align-items:center;gap:12px;padding:14px 17px;background:#F8FAF6;border:1px solid #D8E9F5;border-radius:13px}
 .profile-cloud-icon{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;color:#4E7C3A;background:#E4F2FC;border-radius:11px}
 .profile-cloud-card>div{flex:1;min-width:0}
 .profile-cloud-card>div strong{display:block;margin-bottom:4px;color:#3C7923;font-size:11px;font-weight:900}

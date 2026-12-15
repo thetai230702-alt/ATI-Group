@@ -1,17 +1,17 @@
 /* ATI English Master — shared visual language, phase 1.
    Intentionally additive: feature-specific layouts and Firebase logic remain intact. */
 :root {
-  --ati-blue-950: #2B6712;
-  --ati-blue-800: #456F34;
+  --ati-blue-950: #345526;
+  --ati-blue-800: #3F672F;
   --ati-blue-700: #4E7C3A;
   --ati-blue-600: #65964C;
   --ati-blue-100: #EDF5E4;
-  --ati-blue-50: #F8FBF3;
-  --ati-ink: #2A5319;
-  --ati-muted: #7E9B72;
-  --ati-line: #DCE7F2;
+  --ati-blue-50: #F8FAF6;
+  --ati-ink: #263A20;
+  --ati-muted: #7C8C74;
+  --ati-line: #E1E8DA;
   --ati-panel: #FFFFFF;
-  --ati-page: #F3F7FB;
+  --ati-page: #F4F6F1;
   --ati-radius-lg: 18px;
   --ati-radius-md: 12px;
   --ati-shadow-soft: 0 2px 8px rgba(30, 45, 25, .07);
@@ -56,20 +56,20 @@ body { color: var(--ati-ink); background: var(--ati-page); }
 .page-content :is(input, select, textarea):focus {
   border-color: #96DF78;
   outline: 0;
-  box-shadow: 0 0 0 3px rgb(81, 194, 35);
+  box-shadow: 0 0 0 3px rgba(38, 58, 32, .10);
 }
 .page-content button, .sidebar button, .topbar button {
   -webkit-tap-highlight-color: transparent;
 }
 .page-content button:focus-visible, .sidebar button:focus-visible, .topbar button:focus-visible {
-  outline: 3px solid rgb(81, 194, 35);
+  outline: 3px solid rgba(38, 58, 32, .10);
   outline-offset: 2px;
 }
 
 /* Refined shell: blue-white ATI identity, without changing navigation structure. */
 .topbar {
-  background: linear-gradient(108deg, #2B6712 0%, #4E7C3A 60%, #5DC532 100%);
-  box-shadow: 0 7px 24px rgb(43, 103, 18);
+  background: linear-gradient(108deg, #3F672F 0%, #4E7C3A 60%, #65964C 100%);
+  box-shadow: 0 7px 24px rgba(38, 58, 32, .10);
 }
 .sidebar {
   background: linear-gradient(180deg, #FFFFFF 0%, #FBFDF8 100%);

@@ -209,13 +209,13 @@
 :root {
   --ati-blue: #4E7C3A;
   --ati-blue-deep: #3F672F;
-  --ati-blue-dark: #2E6A16;
+  --ati-blue-dark: #456F34;
   --ati-blue-soft: #EDF5E4;
   --ati-orange: #CDE8A8;
   --ati-orange-soft: #EDF5E4;
   --ati-white: #FFFFFF;
-  --ati-bg: #F6FAFD;
-  --ati-ink: #274D18;
+  --ati-bg: #F8FAF6;
+  --ati-ink: #3F672F;
   --ati-muted: #79936F;
   --ati-border: #E1EAD8;
   --ntt-primary: var(--ati-blue);
@@ -229,33 +229,33 @@
   --ntt-muted: var(--ati-muted);
   --ntt-text-muted: var(--ati-muted);
   --ntt-border: var(--ati-border);
-  --ntt-focus: rgb(64, 201, 8);
+  --ntt-focus: rgba(38, 58, 32, .10);
   --ntt-shadow: 0 10px 30px rgb(38, 110, 8);
   --ntt-shadow-card: 0 10px 30px rgb(38, 110, 8);
 }
 html, body, #root { background:#FFFFFF; color:var(--ati-ink); }
 body { background:#FFFFFF; }
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-  outline:3px solid rgb(64, 201, 8);
+  outline:3px solid rgba(38, 58, 32, .10);
   outline-offset:2px;
 }
 button:not(:disabled):active { transform:translateY(0); }
 a { color:var(--ati-blue); }
-::selection { background:rgb(64, 201, 8); color:#275C12; }
+::selection { background:rgba(38, 58, 32, .10); color:#275C12; }
 
 .auth-showcase {
   background:
-    radial-gradient(ellipse at 22% 82%,rgb(64, 201, 8),transparent 40%),
+    radial-gradient(ellipse at 22% 82%,rgba(38, 58, 32, .10),transparent 40%),
     radial-gradient(ellipse at 75% 18%,rgb(255, 255, 255),transparent 48%),
     linear-gradient(135deg,#FFFFFF 0%,#FBFDF8 58%,#EEF6FC 100%);
 }
 .auth-showcase::before {
   background:
-    linear-gradient(160deg,transparent 0 38%,rgb(64, 201, 8) 38.2%,transparent 38.6%),
-    repeating-linear-gradient(0deg,transparent 0 48px,rgb(64, 201, 8) 49px,transparent 50px),
-    repeating-linear-gradient(90deg,transparent 0 64px,rgb(64, 201, 8) 65px,transparent 66px);
+    linear-gradient(160deg,transparent 0 38%,rgba(38, 58, 32, .10) 38.2%,transparent 38.6%),
+    repeating-linear-gradient(0deg,transparent 0 48px,rgba(38, 58, 32, .10) 49px,transparent 50px),
+    repeating-linear-gradient(90deg,transparent 0 64px,rgba(38, 58, 32, .10) 65px,transparent 66px);
 }
-.auth-showcase::after { border-top-color:rgb(64, 201, 8);box-shadow:0 -12px 0 -10px rgb(255, 133, 0),0 -25px 0 -23px rgb(64, 201, 8); }
+.auth-showcase::after { border-top-color:rgba(38, 58, 32, .10);box-shadow:0 -12px 0 -10px rgb(255, 133, 0),0 -25px 0 -23px rgba(38, 58, 32, .10); }
 .auth-showcase-grid {
   background:
     radial-gradient(circle at 16% 42%,#4E7C3A 0 3px,transparent 4px),
@@ -277,7 +277,7 @@ a { color:var(--ati-blue); }
 .auth-panel { background:#FFFFFF; }
 .auth-card { border-color:#E1EBF3;border-top-color:var(--ati-blue);box-shadow:0 22px 65px rgb(38, 110, 8); }
 .auth-input-wrap { color:var(--ati-blue);border-color:#DCE6EE; }
-.auth-input-wrap:focus-within { border-color:var(--ati-blue);box-shadow:0 0 0 4px rgb(64, 201, 8); }
+.auth-input-wrap:focus-within { border-color:var(--ati-blue);box-shadow:0 0 0 4px rgba(38, 58, 32, .10); }
 .auth-show-password:hover { color:var(--ati-blue); }
 .auth-remember input { accent-color:var(--ati-blue); }
 .auth-text-button,.auth-switch button { color:var(--ati-blue); }
@@ -378,7 +378,7 @@ a { color:var(--ati-blue); }
   min-width:0;flex:1;
   padding:clamp(24px,4vw,68px);
   background:
-    radial-gradient(ellipse at 100% 0%,rgb(64, 201, 8),transparent 42%),
+    radial-gradient(ellipse at 100% 0%,rgba(38, 58, 32, .10),transparent 42%),
     linear-gradient(145deg,#FFFFFF 0%,#F6FAFF 100%);
 }
 .auth-page-login .auth-card {
@@ -404,9 +404,9 @@ a { color:var(--ati-blue); }
 }
 .auth-page-login .auth-input-wrap:focus-within {
   background:#FFFFFF;border-color:#4E7C3A;
-  box-shadow:0 0 0 4px rgb(64, 201, 8);
+  box-shadow:0 0 0 4px rgba(38, 58, 32, .10);
 }
-.auth-page-login .auth-input-wrap input { height:52px;color:#274D18;font-size:14px; }
+.auth-page-login .auth-input-wrap input { height:52px;color:#3F672F;font-size:14px; }
 .auth-page-login .auth-input-wrap input::placeholder { color:#AABFA1; }
 .auth-page-login .auth-show-password { color:#88A27D; }
 .auth-page-login .auth-show-password:hover { color:#4E7C3A; }
@@ -444,8 +444,8 @@ a { color:var(--ati-blue); }
 /* Registration shares the same ATI palette and refined form controls. */
 .auth-page:not(.auth-page-login) {
   background:
-    radial-gradient(ellipse at 12% 15%,rgb(64, 201, 8),transparent 38%),
-    linear-gradient(135deg,#F4F9FD,#FFFFFF 58%,#FFF7EF);
+    radial-gradient(ellipse at 12% 15%,rgba(38, 58, 32, .10),transparent 38%),
+    linear-gradient(135deg,#F8FAF6,#FFFFFF 58%,#FFF7EF);
 }
 .auth-page:not(.auth-page-login) .auth-card {
   border:1px solid #E1EBF3;border-top:3px solid #4E7C3A;
@@ -476,8 +476,8 @@ a { color:var(--ati-blue); }
   .auth-page-login .auth-panel {
     min-height:100svh;padding:24px 16px;
     background:
-      radial-gradient(ellipse at 50% 0%,rgb(64, 201, 8),transparent 42%),
-      linear-gradient(145deg,#F4F9FD,#FFFFFF 72%);
+      radial-gradient(ellipse at 50% 0%,rgba(38, 58, 32, .10),transparent 42%),
+      linear-gradient(145deg,#F8FAF6,#FFFFFF 72%);
   }
   .auth-page-login .auth-card {
     max-width:460px;padding:30px 25px;border-radius:20px;
@@ -515,19 +515,19 @@ a { color:var(--ati-blue); }
 }
 .auth-page:not(.auth-page-login) .auth-field>input,
 .auth-page:not(.auth-page-login) .auth-password-wrapper {
-  min-height:48px;padding:0 13px;color:#274D18;background:#FBFDF8;
+  min-height:48px;padding:0 13px;color:#3F672F;background:#FBFDF8;
   border:1px solid #E1EAD8;border-radius:10px;font:inherit;font-size:14px;
 }
 .auth-page:not(.auth-page-login) .auth-field>input:focus,
 .auth-page:not(.auth-page-login) .auth-password-wrapper:focus-within {
   outline:0;border-color:#4E7C3A;background:#FFFFFF;
-  box-shadow:0 0 0 4px rgb(64, 201, 8);
+  box-shadow:0 0 0 4px rgba(38, 58, 32, .10);
 }
 .auth-page:not(.auth-page-login) .auth-password-wrapper {
   display:flex;align-items:center;padding-right:8px;
 }
 .auth-page:not(.auth-page-login) .auth-password-wrapper input {
-  min-width:0;flex:1;height:46px;padding:0;border:0;outline:0;background:transparent;color:#274D18;font:inherit;font-size:14px;
+  min-width:0;flex:1;height:46px;padding:0;border:0;outline:0;background:transparent;color:#3F672F;font:inherit;font-size:14px;
 }
 .auth-page:not(.auth-page-login) .auth-password-wrapper input:focus { box-shadow:none; }
 .auth-page:not(.auth-page-login) .auth-back-home {

@@ -1,7 +1,7 @@
 .statistics-page{display:grid;gap:18px;color:#2C541B}
 .statistics-hero{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:25px 28px;border:1px solid #DCE8F5;border-radius:16px;background:radial-gradient(circle at 88% 12%,#E7F3FF 0,transparent 32%),linear-gradient(120deg,#FFFFFF,#F6FAFF);box-shadow:0 7px 22px rgb(51, 111, 27)}
 .statistics-eyebrow{display:flex;align-items:center;gap:7px;color:#59B832;font-size:10px;font-weight:850;letter-spacing:1px}
-.statistics-hero h2{margin:10px 0 5px;color:#2D6217;font-size:25px;letter-spacing:-.6px}
+.statistics-hero h2{margin:10px 0 5px;color:#3F672F;font-size:25px;letter-spacing:-.6px}
 .statistics-hero p{margin:0;color:#7E9D71;font-size:13px;line-height:1.6}
 .statistics-hero-mark{width:112px;height:112px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:7px solid #E3FAD9;border-top-color:#65964C;border-right-color:#65964C;border-radius:50%;color:#4FB824}
 .statistics-hero-mark strong{font-size:22px;color:#368317}.statistics-hero-mark small{font-size:10px;color:#7E9D71}

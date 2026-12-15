@@ -6,7 +6,7 @@
   max-width:1600px;
   margin:0 auto;
   padding:4px 2px 28px;
-  color:#2C5F17;
+  color:#3F672F;
 }
 .dashboard-welcome-premium {
   position:relative;
@@ -59,7 +59,7 @@
 .welcome-book-stack span {font-size:9px;font-weight:900;letter-spacing:1.1px}
 .welcome-headphones {position:absolute;right:26px;bottom:10px;width:80px;height:80px;display:grid;place-items:center;color:#3AB707;background:linear-gradient(145deg,#FFFFFF,#E6FFDC);border:1px solid #D5FAC6;border-radius:22px;box-shadow:0 9px 18px rgb(57, 158, 16);transform:rotate(8deg)}
 .welcome-pencil {position:absolute;right:7px;top:4px;width:37px;height:37px;display:grid;place-items:center;color:#F18B20;background:#FFF7E9;border:1px solid #F8DFBA;border-radius:12px}
-.welcome-orbit {position:absolute;border:1px solid rgb(64, 201, 8);border-radius:50%}
+.welcome-orbit {position:absolute;border:1px solid rgba(38, 58, 32, .10);border-radius:50%}
 .welcome-orbit-one {width:215px;height:100px;transform:rotate(-18deg)}
 .welcome-orbit-two {width:170px;height:125px;transform:rotate(35deg)}
 .dashboard-kpi-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
@@ -111,11 +111,11 @@
 .dashboard-goal-list {display:flex;flex-direction:column;gap:8px}
 .dashboard-goal-list>div {display:flex;align-items:center;gap:9px;padding:9px 8px;border:1px solid #EDF2F7;border-radius:11px}
 .goal-icon {width:31px;height:31px;flex:0 0 31px;display:grid;place-items:center;border-radius:9px}
-.goal-blue {color:#4E7C3A;background:#EAF5FF}.goal-purple {color:#7CD856;background:#F2EDFF}.goal-orange {color:#DF8627;background:#FFF3E4}
+.goal-blue {color:#4E7C3A;background:#F2F6EE}.goal-purple {color:#7CD856;background:#F2EDFF}.goal-orange {color:#DF8627;background:#FFF3E4}
 .dashboard-goal-list p {display:flex;flex-direction:column;gap:3px;min-width:0;flex:1;margin:0}
 .dashboard-goal-list p strong {color:#477434;font-size:9px;font-weight:850}
 .dashboard-goal-list p small {color:#9BB491;font-size:8px}
-.dashboard-goal-list button {display:grid;place-items:center;width:25px;height:25px;color:#4E7C3A;background:#F1F8FF;border:0;border-radius:7px;cursor:pointer}
+.dashboard-goal-list button {display:grid;place-items:center;width:25px;height:25px;color:#4E7C3A;background:#F8FAF6;border:0;border-radius:7px;cursor:pointer}
 .dashboard-bottom-grid {display:grid;grid-template-columns:1.12fr .88fr;gap:14px;align-items:stretch}
 .dashboard-shortcuts-panel .dashboard-panel-heading {flex-wrap:wrap}
 .dashboard-module-search {display:flex;align-items:center;gap:6px;width:190px;padding:7px 9px;color:#8AAB7D;background:#F8FBF3;border:1px solid #E2EDF6;border-radius:8px}
@@ -125,7 +125,7 @@
 .dashboard-quick-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .dashboard-quick-card {display:flex;align-items:center;gap:9px;min-width:0;padding:10px;text-align:left;background:#FBFDF8;border:1px solid #EDF2F7;border-radius:11px;cursor:pointer;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
 .dashboard-quick-card:hover {transform:translateY(-2px);border-color:#D6F6C9;box-shadow:0 5px 13px rgb(62, 151, 25)}
-.dashboard-quick-icon {width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;color:#4E7C3A;background:#EAF5FF;border-radius:10px}
+.dashboard-quick-icon {width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;color:#4E7C3A;background:#F2F6EE;border-radius:10px}
 .dashboard-quick-copy {display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
 .dashboard-quick-copy strong {color:#477434;font-size:9px;font-weight:850}
 .dashboard-quick-copy em {color:#9BB491;font-size:8px;font-style:normal;line-height:1.4}

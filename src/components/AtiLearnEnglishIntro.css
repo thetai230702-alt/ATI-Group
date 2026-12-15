@@ -1,7 +1,7 @@
 .ati-learn-intro{width:100%;max-width:1180px;margin:0 auto;padding:4px 0 34px;color:#2E6019}
 .ati-learn-hero{position:relative;overflow:hidden;padding:clamp(25px,4vw,48px);border:1px solid #DCE9F7;border-radius:22px;background:radial-gradient(circle at 90% 10%,rgb(140, 235, 101),transparent 34%),linear-gradient(135deg,#F3F9FF,#FFFFFF 68%);box-shadow:0 12px 34px rgb(51, 111, 27)}
 .ati-learn-eyebrow{display:flex;align-items:center;gap:8px;color:#65964C;font-size:11px;font-weight:900;letter-spacing:1.4px}
-.ati-learn-hero h1{max-width:760px;margin:15px 0 10px;color:#2D6217;font-size:clamp(28px,4vw,43px);font-weight:900;letter-spacing:-1.1px;line-height:1.16}
+.ati-learn-hero h1{max-width:760px;margin:15px 0 10px;color:#3F672F;font-size:clamp(28px,4vw,43px);font-weight:900;letter-spacing:-1.1px;line-height:1.16}
 .ati-learn-hero>p{max-width:720px;margin:0;color:#7C9D6F;font-size:15px;line-height:1.8}
 .ati-learn-hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-top:25px}
 .ati-learn-hero-actions button{display:inline-flex;align-items:center;gap:9px;padding:12px 17px;border:1px solid #45A51E;border-radius:10px;background:linear-gradient(110deg,#456F34,#65964C);color:#FFFFFF;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 5px 14px rgb(74, 178, 32)}
