@@ -63,7 +63,7 @@ function Information({ language = "vi" }: { language?: "vi" | "en" }) {
         <div className="information-hero-grid" aria-hidden="true" />
         <div className="information-hero-copy">
           <div className="information-hero-brand">
-            <img src="/ati-approved-logo.png" alt="ATI" />
+            <img src="/ati-logo-transparent.png" alt="ATI" />
             <div>
               <span>ATI GROUP</span>
               <small>TECHNOLOGY - AI</small>
@@ -91,7 +91,7 @@ function Information({ language = "vi" }: { language?: "vi" | "en" }) {
           <div className="information-chip chip-gear"><Cog size={28} /></div>
           <div className="information-chip chip-factory"><Factory size={27} /></div>
           <div className="information-visual-core">
-            <img src="/ati-approved-logo.png" alt="" />
+            <img src="/ati-logo-transparent.png" alt="" />
           </div>
           <div className="information-visual-caption">ENGINEERING THE FUTURE</div>
         </div>

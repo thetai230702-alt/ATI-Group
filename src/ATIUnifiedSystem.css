@@ -1,21 +1,21 @@
 /* ATI English Master — shared visual language, phase 1.
    Intentionally additive: feature-specific layouts and Firebase logic remain intact. */
 :root {
-  --ati-blue-950: #123b67;
+  --ati-blue-950: #2B6712;
   --ati-blue-800: #456F34;
   --ati-blue-700: #4E7C3A;
   --ati-blue-600: #65964C;
   --ati-blue-100: #EDF5E4;
   --ati-blue-50: #F8FBF3;
-  --ati-ink: #193653;
-  --ati-muted: #72869b;
-  --ati-line: #dce7f2;
-  --ati-panel: #ffffff;
-  --ati-page: #f3f7fb;
+  --ati-ink: #2A5319;
+  --ati-muted: #7E9B72;
+  --ati-line: #DCE7F2;
+  --ati-panel: #FFFFFF;
+  --ati-page: #F3F7FB;
   --ati-radius-lg: 18px;
   --ati-radius-md: 12px;
-  --ati-shadow-soft: 0 10px 30px rgba(24, 67, 108, .065);
-  --ati-shadow-hover: 0 15px 36px rgba(24, 67, 108, .11);
+  --ati-shadow-soft: 0 2px 8px rgba(30, 45, 25, .07);
+  --ati-shadow-hover: 0 5px 16px rgba(30, 45, 25, .08);
 }
 
 html { scroll-behavior: smooth; }
@@ -54,26 +54,26 @@ body { color: var(--ati-ink); background: var(--ati-page); }
   transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
 }
 .page-content :is(input, select, textarea):focus {
-  border-color: #78b2df;
+  border-color: #96DF78;
   outline: 0;
-  box-shadow: 0 0 0 3px rgba(35, 127, 194, .13);
+  box-shadow: 0 0 0 3px rgb(81, 194, 35);
 }
 .page-content button, .sidebar button, .topbar button {
   -webkit-tap-highlight-color: transparent;
 }
 .page-content button:focus-visible, .sidebar button:focus-visible, .topbar button:focus-visible {
-  outline: 3px solid rgba(35, 127, 194, .25);
+  outline: 3px solid rgb(81, 194, 35);
   outline-offset: 2px;
 }
 
 /* Refined shell: blue-white ATI identity, without changing navigation structure. */
 .topbar {
-  background: linear-gradient(108deg, #123b67 0%, #4E7C3A 60%, #3285c5 100%);
-  box-shadow: 0 7px 24px rgba(18, 59, 103, .16);
+  background: linear-gradient(108deg, #2B6712 0%, #4E7C3A 60%, #5DC532 100%);
+  box-shadow: 0 7px 24px rgb(43, 103, 18);
 }
 .sidebar {
-  background: linear-gradient(180deg, #fff 0%, #fbfdff 100%);
-  border-right-color: #dfe9f3;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FBFDF8 100%);
+  border-right-color: #DFE9F3;
 }
 .sidebar :is(button, a) { transition: background .16s ease, color .16s ease, border-color .16s ease; }
 

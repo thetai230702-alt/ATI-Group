@@ -33,20 +33,20 @@
 body, .app-container { background: #F8FBF3; color: #263A20; }
 .topbar {
   background: linear-gradient(108deg, #345526 0%, #4E7C3A 62%, #78A85D 100%) !important;
-  box-shadow: 0 7px 24px rgba(52,85,38,.18) !important;
+  box-shadow: 0 7px 24px rgb(52, 85, 38) !important;
 }
 .sidebar { border-right-color: #DCE9CE !important; }
 .sidebar :is(.module-heading, .menu-item.active) {
   color: #3F672F !important; background: #EDF5E4 !important; border-color: #DCE9CE !important;
 }
 .sidebar .menu-icon { color: #4E7C3A !important; background: #F2F7EB !important; border-color: #E1EAD8 !important; }
-.sidebar .menu-item.active .menu-icon { color: #fff !important; background: #4E7C3A !important; border-color: #4E7C3A !important; }
+.sidebar .menu-item.active .menu-icon { color: #FFFFFF !important; background: #4E7C3A !important; border-color: #4E7C3A !important; }
 .page-content :is(button, a, [role="button"]):is(.primary, .primary-button, .btn-primary, .active, [aria-pressed="true"]) {
   --brand-action: #4E7C3A;
 }
 .page-content :is(input,select,textarea):focus {
   border-color: #78A85D !important;
-  box-shadow: 0 0 0 3px rgba(78,124,58,.14) !important;
+  box-shadow: 0 0 0 3px rgb(78, 124, 58) !important;
 }
 .page-content :is(.practice-progress-fill, .units-progress-fill, .progress-fill, .checklist-progress-fill) {
   background: linear-gradient(90deg,#CDE8A8,#4E7C3A) !important;
@@ -56,7 +56,275 @@ body, .app-container { background: #F8FBF3; color: #263A20; }
 }
 .public-home { --ati-blue:#4E7C3A !important; --ati-deep:#345526 !important; }
 .public-hero { background: linear-gradient(115deg,#FBFDF8 0%,#F2F7EB 55%,#E8F1DE 100%) !important; }
-.public-primary-cta { background: linear-gradient(120deg,#4E7C3A,#3F672F) !important; box-shadow: 0 12px 24px rgba(78,124,58,.2) !important; }
-.auth-showcase { background: radial-gradient(ellipse at 22% 82%,rgba(205,232,168,.28),transparent 38%),linear-gradient(135deg,#fff 0%,#F8FBF3 52%,#EDF5E4 100%) !important; }
-.auth-showcase::before { background: repeating-linear-gradient(0deg,transparent 0 48px,rgba(78,124,58,.10) 49px,transparent 50px),repeating-linear-gradient(90deg,transparent 0 64px,rgba(78,124,58,.08) 65px,transparent 66px) !important; }
+.public-primary-cta { background: linear-gradient(120deg,#4E7C3A,#3F672F) !important; box-shadow: 0 12px 24px rgb(78, 124, 58) !important; }
+.auth-showcase { background: radial-gradient(ellipse at 22% 82%,rgb(205, 232, 168),transparent 38%),linear-gradient(135deg,#FFFFFF 0%,#F8FBF3 52%,#EDF5E4 100%) !important; }
+.auth-showcase::before { background: repeating-linear-gradient(0deg,transparent 0 48px,rgb(78, 124, 58) 49px,transparent 50px),repeating-linear-gradient(90deg,transparent 0 64px,rgb(78, 124, 58) 65px,transparent 66px) !important; }
 .auth-showcase-grid { background: radial-gradient(circle at 16% 42%,#78A85D 0 3px,transparent 4px),radial-gradient(circle at 34% 28%,#78A85D 0 3px,transparent 4px),radial-gradient(circle at 52% 56%,#78A85D 0 3px,transparent 4px),radial-gradient(circle at 72% 34%,#78A85D 0 3px,transparent 4px),radial-gradient(circle at 86% 68%,#78A85D 0 3px,transparent 4px) !important; }
+
+
+/* Complete ATI olive-green visual system */
+:root {
+  color-scheme: light;
+  --ati-brand: #4E7C3A;
+  --ati-brand-hover: #3F672F;
+  --ati-brand-pressed: #345526;
+  --ati-brand-light: #CDE8A8;
+  --ati-brand-tint: #EDF5E4;
+  --ati-surface: #FFFFFF;
+  --ati-surface-soft: #F8FBF3;
+  --ati-border: #DCE9CE;
+  --ati-text: #263A20;
+  --ati-muted: #71836A;
+  --ati-focus: rgba(78,124,58,.22);
+}
+:where(button, a, [role="button"], input, select, textarea) {
+  accent-color: var(--ati-brand);
+}
+:where(button, .btn, .button, [role="button"]).primary,
+:where(button, .btn, .button, [role="button"]).primary-button,
+:where(button, .btn, .button, [role="button"]).btn-primary {
+  color: #fff !important;
+  border-color: var(--ati-brand) !important;
+  background: var(--ati-brand) !important;
+}
+:where(button, .btn, .button, [role="button"]).primary:hover,
+:where(button, .btn, .button, [role="button"]).primary-button:hover,
+:where(button, .btn, .button, [role="button"]).btn-primary:hover {
+  background: var(--ati-brand-hover) !important;
+  border-color: var(--ati-brand-hover) !important;
+}
+:where(input, select, textarea):focus-visible,
+:where(button, a, [role="button"]):focus-visible {
+  outline: 3px solid var(--ati-focus) !important;
+  outline-offset: 2px;
+}
+:where(.active, [aria-current="page"], [aria-selected="true"], [aria-pressed="true"]) {
+  --active-brand: var(--ati-brand);
+}
+:where(.sidebar, .sidebar-logo, .sidebar-footer, .topbar-logo-button,
+       .auth-logo, .auth-mobile-brand, .public-brand, .public-art-core,
+       .ati-core, .ati-footer-mark, .ati-quick-logo-image) img {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none;
+  object-fit: contain;
+}
+:where(.sidebar-logo, .sidebar-footer, .topbar-logo-button,
+       .auth-logo, .auth-mobile-brand, .public-brand, .public-art-core,
+       .ati-core, .ati-footer-mark) {
+  background-image: none;
+}
+img[src*="ati-logo"],
+img[src*="ati-approved-logo"],
+img[src*="ati-favicon"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  object-fit: contain;
+}
+.sidebar .ntt-mark,
+.sidebar .sidebar-footer-mark,
+.topbar .topbar-ati-logo,
+.auth-page .auth-logo,
+.public-brand img,
+.public-art-core img,
+.ati-core img,
+.ati-footer-mark img,
+.ati-quick-logo-image {
+  background: transparent !important;
+  padding: 0;
+  border: 0;
+}
+.sidebar .ntt-mark { width: 58px; height: 46px; object-fit: contain; }
+.sidebar .sidebar-footer-mark { object-fit: contain; }
+.topbar .topbar-ati-logo { object-fit: contain; }
+.auth-page .auth-logo { object-fit: contain; }
+.public-brand img { object-fit: contain; }
+.public-art-core img { object-fit: contain; }
+.page-content :where(.card, .panel, .section-card, .settings-card) {
+  border-color: var(--ati-border);
+}
+::selection { color: #263A20; background: #CDE8A8; }
+
+
+/* ATI visual refinement: restrained depth, no green glow.
+   The previous palette conversion made several RGB shadow colors opaque.
+   This layer replaces those shadows with subtle neutral elevation. */
+:root {
+  --ati-shadow-xs: 0 1px 3px rgba(30, 45, 25, .06);
+  --ati-shadow-sm: 0 2px 8px rgba(30, 45, 25, .07);
+  --ati-shadow-md: 0 5px 16px rgba(30, 45, 25, .08);
+  --ati-shadow-lg: 0 10px 26px rgba(30, 45, 25, .10);
+}
+
+/* App shell: clean edges instead of colored halos. */
+.topbar,
+.sidebar,
+.main-content,
+.app-container {
+  box-shadow: none !important;
+  filter: none !important;
+}
+.topbar {
+  background: #4E7C3A !important;
+  border-bottom: 1px solid rgba(255,255,255,.16);
+}
+.sidebar {
+  background: #FFFFFF !important;
+  border-right: 1px solid #E5EBDD !important;
+}
+
+/* Main dashboard: soft, quiet surfaces and a restrained brand illustration. */
+.ati-overview-hero {
+  background: linear-gradient(110deg, #FFFFFF 0%, #FBFDF8 68%, #F2F7EB 100%) !important;
+  border: 1px solid #E5EBDD !important;
+  box-shadow: var(--ati-shadow-md) !important;
+}
+.ati-overview-hero::before {
+  background: linear-gradient(100deg, rgba(255,255,255,.42), transparent 58%) !important;
+}
+.ati-overview-hero-art {
+  filter: none !important;
+}
+.ati-orbit {
+  border-color: rgba(78,124,58,.22) !important;
+  box-shadow: none !important;
+}
+.ati-core {
+  background: #FFFFFF !important;
+  border: 1px solid #E5EBDD !important;
+  box-shadow: var(--ati-shadow-sm) !important;
+}
+.ati-node {
+  border: 1px solid #E5EBDD !important;
+  box-shadow: var(--ati-shadow-sm) !important;
+}
+.ati-overview-summary article,
+.ati-overview-section,
+.ati-module-card,
+.dashboard-kpi-card,
+.dashboard-panel,
+.page-content :is(.card, .panel, .section-card, .settings-card) {
+  box-shadow: var(--ati-shadow-sm) !important;
+}
+.ati-module-card:hover,
+.dashboard-kpi-card:hover,
+.page-content :is(.card, .panel, .section-card, .settings-card):hover {
+  box-shadow: var(--ati-shadow-md) !important;
+}
+.ati-module-action,
+.ati-hero-primary-action,
+.public-primary-cta {
+  box-shadow: 0 2px 7px rgba(30,45,25,.12) !important;
+}
+.ati-module-action:hover,
+.ati-hero-primary-action:hover,
+.public-primary-cta:hover {
+  box-shadow: 0 3px 10px rgba(30,45,25,.14) !important;
+}
+
+/* Remove glow-like shadows from active navigation, icon chips and controls. */
+.sidebar .menu-item.active,
+.sidebar .menu-icon,
+.sidebar .module-heading-icon,
+.practice-focus-controls,
+.practice-focus-action,
+.practice-question-dot.current,
+.ati-summary-icon,
+.ati-module-icon {
+  box-shadow: none !important;
+}
+.page-content :is(input, select, textarea):focus,
+.page-content :is(input, select, textarea):focus-visible {
+  box-shadow: 0 0 0 2px rgba(78,124,58,.13) !important;
+}
+:where(button, a, [role="button"]):focus-visible {
+  outline: 2px solid rgba(78,124,58,.38) !important;
+  outline-offset: 2px;
+}
+
+/* No decorative green drop-shadow filters anywhere in the light theme. */
+body:not(.ati-theme-dark) img,
+body:not(.ati-theme-dark) svg,
+body:not(.ati-theme-dark) .page-content > * {
+  filter: none;
+}
+
+
+/* FINAL HEADER COLOR STANDARD — one consistent ATI olive tone */
+.topbar {
+  background: #4E7C3A !important;
+  background-image: none !important;
+  color: #FFFFFF !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(255,255,255,.18) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 2px 8px rgba(30,45,25,.10) !important;
+}
+.topbar::before,
+.topbar::after {
+  background: none !important;
+  opacity: 0 !important;
+}
+.topbar-brand,
+.topbar-left,
+.topbar-page-info,
+.topbar-right {
+  color: #FFFFFF !important;
+}
+.topbar-logo-button,
+.topbar-logo-button:hover {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.topbar-ati-logo {
+  background: transparent !important;
+  filter: brightness(0) invert(1) !important;
+  opacity: .96;
+  object-fit: contain;
+}
+.topbar-page-info h1,
+.topbar-page-info p,
+.topbar-context,
+.topbar-context span,
+.topbar-breadcrumb,
+.topbar-breadcrumb > span {
+  color: #FFFFFF !important;
+}
+.topbar-right {
+  border-left-color: rgba(255,255,255,.22) !important;
+}
+.topbar :is(input, .topbar-search, .topbar-search-box) {
+  color: #263A20 !important;
+  background: #FFFFFF !important;
+  border: 1px solid #DCE9CE !important;
+  box-shadow: none !important;
+}
+.topbar :is(button, .topbar-tab, .topbar-icon-button, .topbar-language-button) {
+  color: #3F672F !important;
+  background: #FFFFFF !important;
+  border: 1px solid #E1EAD8 !important;
+  box-shadow: none !important;
+}
+.topbar :is(button, .topbar-tab, .topbar-icon-button, .topbar-language-button):hover {
+  color: #345526 !important;
+  background: #F2F7EB !important;
+  border-color: #CDE8A8 !important;
+  transform: none !important;
+}
+.topbar :is(.active, [aria-current="page"], [aria-pressed="true"]) {
+  color: #345526 !important;
+  background: #CDE8A8 !important;
+  border-color: #CDE8A8 !important;
+}
+.topbar .topbar-avatar {
+  color: #FFFFFF !important;
+  background: #3F672F !important;
+  border: 2px solid #FFFFFF !important;
+}
+.topbar .topbar-user-info strong {
+  color: #FFFFFF !important;
+}
+.topbar .topbar-user-info span {
+  color: rgba(255,255,255,.78) !important;
+}

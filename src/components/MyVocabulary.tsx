@@ -58,19 +58,19 @@ interface VocabularyWord {
 }
 
 const COLORS = {
-  primary: "#216eae",
-  primaryLight: "#edf5ff",
-  text: "#20243a",
-  muted: "#777d91",
-  border: "#e8e9f1",
-  background: "#f8f9fd",
-  green: "#16a36a",
-  red: "#e05260",
+  primary: "#4AAE21",
+  primaryLight: "#EDF5FF",
+  text: "#283A20",
+  muted: "#7F9177",
+  border: "#E8E9F1",
+  background: "#F8F9FD",
+  green: "#16A36A",
+  red: "#E05260",
 };
 
 const buttonStyle = (
   background: string,
-  color = "#ffffff"
+  color = "#FFFFFF"
 ): React.CSSProperties => ({
   display: "inline-flex",
   alignItems: "center",
@@ -94,12 +94,12 @@ const inputStyle: React.CSSProperties = {
   outline: "none",
   fontSize: 14,
   boxSizing: "border-box",
-  background: "#ffffff",
+  background: "#FFFFFF",
   color: COLORS.text,
 };
 
 const cardStyle: React.CSSProperties = {
-  background: "#ffffff",
+  background: "#FFFFFF",
   border: `1px solid ${COLORS.border}`,
   borderRadius: 16,
   padding: 20,
@@ -792,7 +792,7 @@ function MyVocabulary({ language = "vi" }: { language?: "vi" | "en" }) {
             padding: 13,
             marginBottom: 16,
             borderRadius: 10,
-            background: "#fff0f0",
+            background: "#FFF0F0",
             color: COLORS.red,
             fontSize: 13,
           }}
@@ -878,7 +878,7 @@ function MyVocabulary({ language = "vi" }: { language?: "vi" | "en" }) {
                   </button>
 
                   <button
-                    style={buttonStyle("#eef0f5", COLORS.text)}
+                    style={buttonStyle("#EEF0F5", COLORS.text)}
                     onClick={resetTopicForm}
                   >
                     {language === "en" ? 'Cancel' : 'Hủy'}
@@ -961,7 +961,7 @@ function MyVocabulary({ language = "vi" }: { language?: "vi" | "en" }) {
                         }}
                         style={{
                           border: 0,
-                          background: "#f3f4f8",
+                          background: "#F3F4F8",
                           borderRadius: 8,
                           padding: 8,
                           cursor: "pointer",
@@ -978,7 +978,7 @@ function MyVocabulary({ language = "vi" }: { language?: "vi" | "en" }) {
                         }}
                         style={{
                           border: 0,
-                          background: "#fff0f0",
+                          background: "#FFF0F0",
                           color: COLORS.red,
                           borderRadius: 8,
                           padding: 8,
@@ -1030,7 +1030,7 @@ function MyVocabulary({ language = "vi" }: { language?: "vi" | "en" }) {
               setError("");
             }}
             style={{
-              ...buttonStyle("#eef0f5", COLORS.text),
+              ...buttonStyle("#EEF0F5", COLORS.text),
               marginBottom: 18,
             }}
           >
@@ -1095,7 +1095,7 @@ function MyVocabulary({ language = "vi" }: { language?: "vi" | "en" }) {
             </button>
 
             <button
-              style={buttonStyle("#e8f4ff", COLORS.primary)}
+              style={buttonStyle("#E8F4FF", COLORS.primary)}
               onClick={() => {
                 window.speechSynthesis?.cancel();
                 setListeningScope("unit");
@@ -1113,7 +1113,7 @@ function MyVocabulary({ language = "vi" }: { language?: "vi" | "en" }) {
             </button>
 
             <button
-              style={buttonStyle("#eeeaff", COLORS.primary)}
+              style={buttonStyle("#EEEAFF", COLORS.primary)}
               onClick={() => setShowBulkForm(!showBulkForm)}
             >
               <Layers size={16} />
@@ -1139,7 +1139,7 @@ function MyVocabulary({ language = "vi" }: { language?: "vi" | "en" }) {
                 <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
                 <button
                   onClick={() => setShowStudySettings(value => !value)}
-                  style={buttonStyle(showStudySettings ? COLORS.primary : "#f0f1f6", showStudySettings ? "#fff" : COLORS.text)}
+                  style={buttonStyle(showStudySettings ? COLORS.primary : "#F0F1F6", showStudySettings ? "#FFFFFF" : COLORS.text)}
                   aria-expanded={showStudySettings}
                 >
                   <Settings size={17} /> Cài đặt
@@ -1183,8 +1183,8 @@ function MyVocabulary({ language = "vi" }: { language?: "vi" | "en" }) {
               >
                 <button
                   style={buttonStyle(
-                    studyMode === "flashcard" ? COLORS.primary : "#f0f1f6",
-                    studyMode === "flashcard" ? "#fff" : COLORS.text
+                    studyMode === "flashcard" ? COLORS.primary : "#F0F1F6",
+                    studyMode === "flashcard" ? "#FFFFFF" : COLORS.text
                   )}
                   onClick={() => {
                     setStudyMode("flashcard");
@@ -1198,8 +1198,8 @@ function MyVocabulary({ language = "vi" }: { language?: "vi" | "en" }) {
 
                 <button
                   style={buttonStyle(
-                    studyMode === "typing" ? COLORS.primary : "#f0f1f6",
-                    studyMode === "typing" ? "#fff" : COLORS.text
+                    studyMode === "typing" ? COLORS.primary : "#F0F1F6",
+                    studyMode === "typing" ? "#FFFFFF" : COLORS.text
                   )}
                   onClick={() => {
                     setStudyMode("typing");
@@ -1214,8 +1214,8 @@ function MyVocabulary({ language = "vi" }: { language?: "vi" | "en" }) {
 
                 <button
                   style={buttonStyle(
-                    studyMode === "quiz" ? COLORS.primary : "#f0f1f6",
-                    studyMode === "quiz" ? "#fff" : COLORS.text
+                    studyMode === "quiz" ? COLORS.primary : "#F0F1F6",
+                    studyMode === "quiz" ? "#FFFFFF" : COLORS.text
                   )}
                   onClick={() => {
                     setStudyMode("quiz");
@@ -1236,8 +1236,8 @@ function MyVocabulary({ language = "vi" }: { language?: "vi" | "en" }) {
                   <div
                     className="mv-study-card-face"
                     style={{
-                      background: "linear-gradient(135deg, #f5f2ff, #eef5ff)",
-                      border: "1px solid #e7e2ff",
+                      background: "linear-gradient(135deg, #F5F2FF, #EEF5FF)",
+                      border: "1px solid #E7E2FF",
                       borderRadius: 18,
                       padding: "35px 20px",
                       textAlign: "center",
@@ -1387,17 +1387,17 @@ function MyVocabulary({ language = "vi" }: { language?: "vi" | "en" }) {
                             const isCorrect =
                               choice.english === currentWord.english;
 
-                            let background = "#ffffff";
+                            let background = "#FFFFFF";
                             let color = COLORS.text;
 
                             if (quizResult !== null && isCorrect) {
-                              background = "#e5f8ee";
+                              background = "#E5F8EE";
                               color = COLORS.green;
                             } else if (
                               selectedChoice === choice.english &&
                               quizResult === false
                             ) {
-                              background = "#fff0f0";
+                              background = "#FFF0F0";
                               color = COLORS.red;
                             }
 
@@ -1451,7 +1451,7 @@ function MyVocabulary({ language = "vi" }: { language?: "vi" | "en" }) {
 
                     <div style={{ display: "flex", gap: 8 }}>
                       <button
-                        style={buttonStyle("#f0f1f6", COLORS.text)}
+                        style={buttonStyle("#F0F1F6", COLORS.text)}
                         onClick={previousWord}
                       >
                         <ChevronLeft size={17} />
@@ -1459,7 +1459,7 @@ function MyVocabulary({ language = "vi" }: { language?: "vi" | "en" }) {
                       </button>
 
                       <button
-                        style={buttonStyle("#eeeaff", COLORS.primary)}
+                        style={buttonStyle("#EEEAFF", COLORS.primary)}
                         onClick={shuffleStudy}
                       >
                         <RotateCcw size={16} />
@@ -1486,7 +1486,7 @@ function MyVocabulary({ language = "vi" }: { language?: "vi" | "en" }) {
                   >
                     <button
                       style={buttonStyle(
-                        currentWord.remembered ? "#e5f8ee" : "#f0f1f6",
+                        currentWord.remembered ? "#E5F8EE" : "#F0F1F6",
                         currentWord.remembered ? COLORS.green : COLORS.text
                       )}
                       onClick={() => toggleRemembered(currentWord)}
@@ -1515,7 +1515,7 @@ function MyVocabulary({ language = "vi" }: { language?: "vi" | "en" }) {
                       <p>{selectedTopic.name} · {listeningWords.length} từ</p>
                     </div>
                     <div className="mv-listening-header-actions">
-                      <button type="button" style={buttonStyle(showListeningSettings ? COLORS.primary : "#f0f1f6", showListeningSettings ? "#fff" : COLORS.text)} onClick={() => setShowListeningSettings(v => !v)}>
+                      <button type="button" style={buttonStyle(showListeningSettings ? COLORS.primary : "#F0F1F6", showListeningSettings ? "#FFFFFF" : COLORS.text)} onClick={() => setShowListeningSettings(v => !v)}>
                         <Settings size={17} /> Cài đặt
                       </button>
                       <button type="button" aria-label="Đóng luyện nghe" onClick={() => { window.speechSynthesis?.cancel(); setListeningActive(false); setListeningPaused(false); setShowListening(false); setShowListeningSettings(false); }} className="mv-listening-close"><X size={20}/></button>
@@ -1567,8 +1567,8 @@ function MyVocabulary({ language = "vi" }: { language?: "vi" | "en" }) {
                         {listeningPaused ? <Play size={17}/> : listeningActive ? <Pause size={17}/> : <Play size={17}/>}
                         {listeningPaused ? "Tiếp tục" : listeningActive ? "Tạm dừng" : "Bắt đầu nghe"}
                       </button>
-                      <button type="button" style={buttonStyle("#e8f4ff", COLORS.primary)} onClick={() => { window.speechSynthesis?.cancel(); setListeningIndex(0); setListeningPaused(false); setListeningActive(true); setListenRunKey(v => v + 1); }}><RotateCcw size={16}/> Nghe lại từ đầu</button>
-                      <button type="button" style={buttonStyle("#f0f1f6", COLORS.text)} onClick={() => { window.speechSynthesis?.cancel(); setListeningActive(false); setListeningPaused(false); }}>Dừng</button>
+                      <button type="button" style={buttonStyle("#E8F4FF", COLORS.primary)} onClick={() => { window.speechSynthesis?.cancel(); setListeningIndex(0); setListeningPaused(false); setListeningActive(true); setListenRunKey(v => v + 1); }}><RotateCcw size={16}/> Nghe lại từ đầu</button>
+                      <button type="button" style={buttonStyle("#F0F1F6", COLORS.text)} onClick={() => { window.speechSynthesis?.cancel(); setListeningActive(false); setListeningPaused(false); }}>Dừng</button>
                     </div>
                   </div>
                 </section>
@@ -1607,7 +1607,7 @@ function MyVocabulary({ language = "vi" }: { language?: "vi" | "en" }) {
                 </button>
 
                 <button
-                  style={buttonStyle("#eef0f5", COLORS.text)}
+                  style={buttonStyle("#EEF0F5", COLORS.text)}
                   onClick={() => setShowBulkForm(false)}
                 >
                   Đóng
@@ -1734,7 +1734,7 @@ function MyVocabulary({ language = "vi" }: { language?: "vi" | "en" }) {
 
               {editingWordId && (
                 <button
-                  style={buttonStyle("#eef0f5", COLORS.text)}
+                  style={buttonStyle("#EEF0F5", COLORS.text)}
                   onClick={resetWordForm}
                 >
                   <X size={16} />
@@ -1757,7 +1757,7 @@ function MyVocabulary({ language = "vi" }: { language?: "vi" | "en" }) {
                 {words.length > 0 && (
                   <button
                     onClick={() => { setSearch(""); setStatusFilter("all"); }}
-                    style={{ ...buttonStyle("#edf5ff", COLORS.primary), marginTop: 12 }}
+                    style={{ ...buttonStyle("#EDF5FF", COLORS.primary), marginTop: 12 }}
                   >
                     Xóa bộ lọc
                   </button>
@@ -1802,7 +1802,7 @@ function MyVocabulary({ language = "vi" }: { language?: "vi" | "en" }) {
                           <span
                             style={{
                               fontSize: 10,
-                              background: "#e5f8ee",
+                              background: "#E5F8EE",
                               color: COLORS.green,
                               padding: "3px 7px",
                               borderRadius: 20,
@@ -1824,7 +1824,7 @@ function MyVocabulary({ language = "vi" }: { language?: "vi" | "en" }) {
                         onClick={() => speak(word.english)}
                         style={{
                           border: 0,
-                          background: "#eeeaff",
+                          background: "#EEEAFF",
                           color: COLORS.primary,
                           padding: 9,
                           borderRadius: 8,
@@ -1839,7 +1839,7 @@ function MyVocabulary({ language = "vi" }: { language?: "vi" | "en" }) {
                         onClick={() => editWord(word)}
                         style={{
                           border: 0,
-                          background: "#f0f1f6",
+                          background: "#F0F1F6",
                           padding: 9,
                           borderRadius: 8,
                           cursor: "pointer",
@@ -1853,7 +1853,7 @@ function MyVocabulary({ language = "vi" }: { language?: "vi" | "en" }) {
                         onClick={() => removeWord(word)}
                         style={{
                           border: 0,
-                          background: "#fff0f0",
+                          background: "#FFF0F0",
                           color: COLORS.red,
                           padding: 9,
                           borderRadius: 8,

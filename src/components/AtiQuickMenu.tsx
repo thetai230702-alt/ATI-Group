@@ -139,7 +139,7 @@ export default function AtiQuickMenu({ onNavigate }: Props) {
       {expanded && !dictionaryOpen && <div className="ati-quick-actions" aria-label="ATI Quick Menu"><button type="button" onClick={() => openDictionary()}><span className="ati-quick-action-icon"><BookA size={18}/></span><span>Từ điển nhanh</span><ChevronRight size={15}/></button></div>}
       <button type="button" className={`ati-quick-launcher ${expanded ? "is-open" : ""}`} aria-label={expanded ? "Thu gọn ATI Quick Menu" : "Mở ATI Quick Menu"} aria-expanded={expanded} onPointerDown={onLauncherPointerDown} onPointerMove={onLauncherPointerMove} onPointerUp={onLauncherPointerUp} onPointerCancel={onLauncherPointerUp} onClick={() => { if (draggedRef.current) { draggedRef.current = false; return; } setExpanded(value => !value); setDictionaryOpen(false); }}>
         <span className="ati-quick-grip" aria-hidden="true"><i/><i/><i/><i/><i/><i/></span>
-        <img className="ati-quick-logo-image" src={`${import.meta.env.BASE_URL}ati-approved-logo.png`} alt="ATI" draggable={false}/>
+        <img className="ati-quick-logo-image" src={`${import.meta.env.BASE_URL}ati-logo-transparent.png`} alt="ATI" draggable={false}/>
       </button>
     </div>
   );

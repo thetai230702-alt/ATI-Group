@@ -3,17 +3,17 @@
   flex-direction: column;
   gap: 18px;
   width: 100%;
-  color: #1b2e49;
+  color: #28491B;
 }
 .tenses-intro {
   display: flex;
   align-items: center;
   gap: 16px;
   padding: 22px 24px;
-  background: #fff;
+  background: #FFFFFF;
   border: 1px solid #E1EAD8;
   border-radius: 14px;
-  box-shadow: 0 5px 18px rgba(27,65,111,.045);
+  box-shadow: 0 5px 18px rgb(51, 111, 27);
 }
 .tenses-intro-icon {
   display: grid;
@@ -21,25 +21,25 @@
   flex: 0 0 52px;
   width: 52px;
   height: 52px;
-  color: #fff;
-  background: linear-gradient(145deg,#68a8e0,#65964C);
+  color: #FFFFFF;
+  background: linear-gradient(145deg,#8BE068,#65964C);
   border-radius: 14px;
 }
 .tenses-eyebrow {
-  color: #2875b5;
+  color: #51B528;
   font-size: 9px;
   font-weight: 900;
   letter-spacing: 1.2px;
 }
 .tenses-intro h2 {
   margin: 4px 0 5px;
-  color: #17365f;
+  color: #2C5F17;
   font-size: 21px;
   font-weight: 850;
 }
 .tenses-intro p {
   margin: 0;
-  color: #7e8fa5;
+  color: #89A57E;
   font-size: 12px;
   line-height: 1.6;
 }
@@ -61,8 +61,8 @@
   gap: 7px;
   min-height: 34px;
   padding: 7px 12px;
-  color: #637b96;
-  background: #fff;
+  color: #729663;
+  background: #FFFFFF;
   border: 1px solid #E1EAD8;
   border-radius: 8px;
   font-size: 11px;
@@ -75,28 +75,28 @@
   height: 18px;
   padding: 0 4px;
   color: inherit;
-  background: #edf4fb;
+  background: #F2F7EB;
   border-radius: 20px;
   font-size: 9px;
 }
 .tenses-filters button.active {
-  color: #fff;
+  color: #FFFFFF;
   background: linear-gradient(110deg,#456F34,#65964C);
   border-color: #4E7C3A;
 }
-.tenses-filters button.active span { color: #175d9c; background: #fff; }
+.tenses-filters button.active span { color: #3E9C17; background: #FFFFFF; }
 .tenses-expand-button:hover,.tenses-filters button:not(.active):hover {
-  color: #175d9c;
-  border-color: #aac7e5;
+  color: #3E9C17;
+  border-color: #BBE5AA;
   background: #F8FBF3;
 }
 .tenses-list { display: flex; flex-direction: column; gap: 10px; }
 .tense-card {
   overflow: hidden;
-  background: #fff;
+  background: #FFFFFF;
   border: 1px solid #E1EAD8;
   border-radius: 12px;
-  box-shadow: 0 4px 14px rgba(27,65,111,.035);
+  box-shadow: 0 4px 14px rgb(51, 111, 27);
 }
 .tense-card-trigger {
   display: flex;
@@ -105,46 +105,46 @@
   min-height: 66px;
   gap: 13px;
   padding: 12px 16px;
-  color: #1b2e49;
-  background: #fff;
+  color: #28491B;
+  background: #FFFFFF;
   border: 0;
   text-align: left;
 }
-.tense-card-trigger:hover { background: #f7faff; }
+.tense-card-trigger:hover { background: #F8FBF3; }
 .tense-number {
   display: grid;
   place-items: center;
   flex: 0 0 36px;
   width: 36px;
   height: 36px;
-  color: #1c67a6;
+  color: #44A61C;
   background: #F2F7EB;
   border-radius: 9px;
   font-size: 11px;
   font-weight: 900;
 }
 .tense-trigger-copy { display: flex; flex: 1; flex-direction: column; gap: 4px; }
-.tense-trigger-copy strong { color: #17365f; font-size: 13px; font-weight: 850; }
-.tense-trigger-copy small { color: #8798ad; font-size: 10px; }
-.tense-chevron { color: #7790aa; transition: transform .18s ease; }
+.tense-trigger-copy strong { color: #2C5F17; font-size: 13px; font-weight: 850; }
+.tense-trigger-copy small { color: #92AD87; font-size: 10px; }
+.tense-chevron { color: #86AA77; transition: transform .18s ease; }
 .tense-card.is-open .tense-chevron { transform: rotate(180deg); }
 .tense-card-content {
   display: flex;
   flex-direction: column;
   gap: 15px;
   padding: 0 18px 18px 65px;
-  border-top: 1px solid #edf2f8;
+  border-top: 1px solid #EDF2F8;
 }
 .tense-usage {
   display: flex;
   align-items: flex-start;
   gap: 8px;
   margin: 14px 0 0;
-  color: #536d89;
+  color: #638953;
   font-size: 11px;
   line-height: 1.65;
 }
-.tense-usage svg { flex: 0 0 auto; margin-top: 1px; color: #e39a35; }
+.tense-usage svg { flex: 0 0 auto; margin-top: 1px; color: #E39A35; }
 .tense-formula-grid {
   display: grid;
   grid-template-columns: repeat(3,minmax(0,1fr));
@@ -156,19 +156,19 @@
   gap: 8px;
   min-width: 0;
   padding: 12px;
-  background: #f7faff;
-  border: 1px solid #e6eef7;
+  background: #F8FBF3;
+  border: 1px solid #E6EEF7;
   border-radius: 9px;
 }
 .tense-formula-grid span {
-  color: #7e8fa5;
+  color: #89A57E;
   font-size: 9px;
   font-weight: 850;
   text-transform: uppercase;
   letter-spacing: .45px;
 }
 .tense-formula-grid code {
-  color: #1c5e98;
+  color: #40981C;
   font-family: inherit;
   font-size: 11px;
   font-weight: 800;
@@ -180,16 +180,16 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  color: #526d89;
+  color: #628952;
   font-size: 10px;
 }
 .tense-signals > strong svg { color: #65964C; }
 .tense-signals > div { display: flex; flex-wrap: wrap; gap: 6px; }
 .tense-signals > div span {
   padding: 5px 9px;
-  color: #28669c;
+  color: #4A9C28;
   background: #F2F7EB;
-  border: 1px solid #dceafa;
+  border: 1px solid #DCEAFA;
   border-radius: 20px;
   font-size: 10px;
   font-weight: 700;
@@ -200,9 +200,9 @@
   border-left: 3px solid #65964C;
   border-radius: 0 9px 9px 0;
 }
-.tense-example strong { color: #173f69; font-size: 12px; }
-.tense-example p { margin: 5px 0 0; color: #7b8da2; font-size: 11px; }
-.tenses-note { margin: 0; color: #8999ac; font-size: 10px; line-height: 1.6; }
+.tense-example strong { color: #2F6917; font-size: 12px; }
+.tense-example p { margin: 5px 0 0; color: #86A27B; font-size: 11px; }
+.tenses-note { margin: 0; color: #93AC89; font-size: 10px; line-height: 1.6; }
 @media(max-width:700px) {
   .tenses-intro { align-items: flex-start; padding: 17px; }
   .tenses-intro-icon { flex-basis: 44px; width: 44px; height: 44px; }

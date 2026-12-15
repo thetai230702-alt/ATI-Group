@@ -191,7 +191,7 @@ function Sidebar({ activeTab, onTabChange, collapsed, onToggle, language = "vi" 
           title={collapsed ? "Mở rộng thanh bên" : "Thu gọn thanh bên"}
           aria-label={collapsed ? "Mở rộng thanh bên" : "Thu gọn thanh bên"}
         >
-          <img className="ntt-mark" src="/ati-approved-logo.png" alt="ATI" />
+          <img className="ntt-mark" src="/ati-logo-transparent.png" alt="ATI" />
           {!collapsed && (
             <span className="logo-text">
               <strong>GROUP</strong>
@@ -333,7 +333,7 @@ function Sidebar({ activeTab, onTabChange, collapsed, onToggle, language = "vi" 
 
       {!collapsed && (
         <div className="sidebar-footer">
-          <img className="sidebar-footer-mark" src="/ati-approved-logo.png" alt="ATI" />
+          <img className="sidebar-footer-mark" src="/ati-logo-transparent.png" alt="ATI" />
           <div className="sidebar-footer-text">
             <strong>ATI Group</strong>
             <p>{isEnglish ? "Develop without limits." : "Phát triển không giới hạn."}</p>

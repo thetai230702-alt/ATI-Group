@@ -224,7 +224,7 @@ function Dashboard({ displayName, onNavigate, language = "vi" }: DashboardProps)
           <div className="ati-orbit orbit-a" />
           <div className="ati-orbit orbit-b" />
           <div className="ati-orbit orbit-c" />
-          <div className="ati-core"><img src="/ati-approved-logo.png" alt="" /></div>
+          <div className="ati-core"><img src="/ati-logo-transparent.png" alt="" /></div>
           <span className="ati-node node-ai"><Bot size={21} /></span>
           <span className="ati-node node-tech"><Cpu size={20} /></span>
           <span className="ati-node node-build"><Workflow size={20} /></span>
@@ -397,7 +397,7 @@ function Dashboard({ displayName, onNavigate, language = "vi" }: DashboardProps)
       </section>
 
       <footer className="ati-overview-footer">
-        <div className="ati-footer-mark"><img src="/ati-approved-logo.png" alt="ATI" /></div>
+        <div className="ati-footer-mark"><img src="/ati-logo-transparent.png" alt="ATI" /></div>
         <div><strong>ATI Group</strong><p>Technology - AI</p></div>
         <span>{language === "en" ? "Connecting technology · Creating the future" : "Kết nối công nghệ - Kiến tạo tương lai"}</span>
       </footer>

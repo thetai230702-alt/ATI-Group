@@ -452,7 +452,7 @@ function App() {
         <div className="auth-loading-card">
           <img
             className="auth-loading-logo"
-            src="/ati-approved-logo.png"
+            src="/ati-logo-transparent.png"
             alt="ATI Group"
           />
           <span className="auth-loading-title">ATI GROUP</span>
@@ -493,7 +493,7 @@ function App() {
               aria-label="ATI – Trang chủ"
               title="ATI – Trang chủ"
             >
-              <img className="topbar-ati-logo" src="/ati-approved-logo.png" alt="ATI" />
+              <img className="topbar-ati-logo" src="/ati-logo-transparent.png" alt="ATI" />
             </button>
             <div className="topbar-page-info">
               <h1>{pageTitles[activeTab]}</h1>

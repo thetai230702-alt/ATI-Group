@@ -102,7 +102,7 @@ function Login({ onSwitch, onBack }: LoginProps) {
         <div className="auth-showcase-glow auth-showcase-glow-two" />
 
         <div className="auth-showcase-brand">
-          <img src="/ati-approved-logo.png" alt="ATI Group" />
+          <img src="/ati-logo-transparent.png" alt="ATI Group" />
           <span className="auth-brand-divider" />
           <div className="auth-brand-caption">
             <strong>TECHNOLOGY - AI</strong>
@@ -133,7 +133,7 @@ function Login({ onSwitch, onBack }: LoginProps) {
       <section className="auth-panel">
         <div className="auth-card">
           <div className="auth-mobile-brand">
-            <img src="/ati-approved-logo.png" alt="ATI Group" />
+            <img src="/ati-logo-transparent.png" alt="ATI Group" />
             <span>ATI GROUP</span>
           </div>
 

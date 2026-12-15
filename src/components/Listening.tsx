@@ -636,7 +636,7 @@ function Listening({ language = "vi" }: { language?: "vi" | "en" }) {
     if (!focusMode) return;
     const previousBackground = document.body.style.background;
     const previousOverflow = document.body.style.overflow;
-    document.body.style.background = "#080d1c";
+    document.body.style.background = "#0E1C08";
     document.body.style.overflow = "hidden";
     const handleFullscreenChange = () => {
       if (!document.fullscreenElement) setFocusMode(false);

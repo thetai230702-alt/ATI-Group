@@ -80,7 +80,7 @@ function Register({ onSwitch, onBack }: RegisterProps) {
 
       <div className="auth-card">
         <div className="auth-brand">
-          <img className="auth-logo" src="/ati-approved-logo.png" alt="ATI" />
+          <img className="auth-logo" src="/ati-logo-transparent.png" alt="ATI" />
           
         </div>
 
